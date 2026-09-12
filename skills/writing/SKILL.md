@@ -42,7 +42,7 @@ the chain of thought and can return an outright refusal — a real API error, no
 whether the skill is reached for at all, and skills under-trigger more often than they
 over-trigger. Name the situations plainly, including the words the user actually uses.
 
-**Match the house style.** Everything he reads is governed by `~/.claude/output-styles/plain.md`
+**Match the house style.** Everything the user reads is governed by `~/.claude/output-styles/plain.md`
 — everyday words, short sentences, say who does what. An instruction file that ignores it
 teaches the model to ignore it.
 

@@ -28,7 +28,7 @@ getting it wrong is expensive and getting it vague is worse.
 another open question waits. Settling one usually reveals two more — that is the map working,
 not the map failing.
 
-**Settle a question by grilling it, not by deciding it for him.** Use `/grill` on the open
+**Settle a question by grilling it, not by deciding it on the user's behalf.** Use `/grill` on the open
 question: numbered, with your recommendation on each. Write the answer into `MAP.md` as one
 line, and move the detail under the question it settled.
 
