@@ -183,13 +183,18 @@ B. Dark mode
   1. Follow the phone's setting (recommended)
   2. Always dark
 
-Reply with the letter and number for each question. Example: A 1 B 2
+Reply with the letter and number for each question, or the letter and your own words.
+Example: A 1 B bottom left, but smaller
 ```
 
 - One short section per question: a letter, then its title in a few plain words. Questions are
   lettered from A in each block and options are numbered, even when there is only one question,
   so the reader can see what each answer is for. Never ask a yes/no question, in this block
   or anywhere else: do the work and report it. Every question offers named choices.
+- The reader can always answer in their own words, because the options are guesses and the right
+  answer may not be among them. Text after a letter is the answer to that question and replaces
+  the options; take it as written instead of mapping it to the nearest option. The last line of
+  every block says so.
 - The recommended option first, marked "(recommended)". At most 4 options.
 - Ask only what the reader must decide. Anything the reader already said, or that is your own job
   (merging, pushing, deploying, cleaning up), is never a question.
