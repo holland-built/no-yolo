@@ -23,8 +23,8 @@ assumptions in the summary so the user can still object.
 
 Ask in rounds. Each round holds every question you can ask now without guessing at an answer you
 have not heard yet; a question that depends on another open question waits for a later round.
-Use the "Waiting on you" shape from the output style: numbered options, your recommended option
-first and marked, so the user can accept everything by replying with 1s. Explain any term the
+Use the "Waiting on you" shape from the output style: lettered questions with numbered options, your
+recommended option first and marked, so the user can answer with pairs such as `A 1 B 2`. Explain any term the
 user may not know in the question itself.
 
 The user can end it at any time ("enough", "let's build"), and that ends it; do not argue for more

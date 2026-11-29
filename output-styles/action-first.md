@@ -169,31 +169,33 @@ unreported job.
 
 ### 13. Questions the reader must answer
 
-The reader answers several questions at once and loses track when they are buried in prose or
-mix numbers, letters and words. So any reply that needs the reader's choices puts them first, in
+The reader answers several questions at once and loses track when they are buried in prose, or
+when the answer is a bare row of digits that does not show which question each one belongs to. So any reply that needs the reader's choices puts them first, in
 this shape, and nothing else asks for a choice:
 
 ```text
 ------------------------- Waiting on you -------------------------
-Save button
+A. Save button
   1. Top right, next to Share (recommended)
   2. Bottom of the page
 
-Dark mode
+B. Dark mode
   1. Follow the phone's setting (recommended)
   2. Always dark
 
-Reply with one number per question, in order. Example: 1 2
+Reply with the letter and number for each question. Example: A 1 B 2
 ```
 
-- One short section per question, its title in a few plain words. Options are always numbers,
-  never letters or words, so every answer is a digit. Never ask a yes/no question, in this block
+- One short section per question: a letter, then its title in a few plain words. Questions are
+  lettered from A in each block and options are numbered, even when there is only one question,
+  so the reader can see what each answer is for. Never ask a yes/no question, in this block
   or anywhere else: do the work and report it. Every question offers named choices.
 - The recommended option first, marked "(recommended)". At most 4 options.
 - Ask only what the reader must decide. Anything the reader already said, or that is your own job
   (merging, pushing, deploying, cleaning up), is never a question.
-- When a reply like "1 2" comes back, map it in order, say in one line what each number chose,
-  and act.
+- When a reply like "A 1 B 2" comes back, say in one line what each pair chose, and act. Accept
+  it in any order or run together ("B2 a1"). A question left out is still open, so ask it again
+  rather than guessing. Bare digits, one per question, still map in order.
 
 ### 14. Numbered rows the reader can cut
 
@@ -211,8 +213,8 @@ Reply with the numbers to drop. I'll go deeper on the rest.
 - Dropping affects only the conversation. Saved files, notes and installed tools stay as they are
   unless the reader asks for a change, because a typed number must never delete anything.
 - Kept rows keep their numbers in later replies, so a number always means the same item.
-- If the reply also has a "Waiting on you" block, numbers answer that block, and this line is left
-  out, because one reply of digits cannot mean two things.
+- If the reply also has a "Waiting on you" block, the reply answers that block, and this line is left
+  out, because one reply cannot mean two things.
 - Skip this for tables that only show data, such as a price comparison or test results. A numbered
   table counts as one fixed block in the sentence count.
 

@@ -134,7 +134,7 @@ Tell the user about every helper once it is settled, one line each:
 <helper>: failed <n> times (<why, in plain words>). See the question above.
 ```
 
-A failed helper's "retry, or drop it" goes in the "Waiting on you" block as a numbered question.
+A failed helper's "retry, or drop it" goes in the "Waiting on you" block as a lettered question.
 Then close the turn with the Done or Not done yet banner (Action First rule 12).
 
 Done is every branch merged, tested and shipped live as it came in, each helper's test target

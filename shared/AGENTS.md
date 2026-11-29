@@ -137,9 +137,9 @@ reading and loses the thread across tabs, tiny previews or sideways scrolling.
 - The page fills the whole browser width and never scrolls sideways at any window size.
 - The current version comes first, when one exists. The numbered choices sit beside it only while
   every one stays readable at normal text size. Otherwise they stack underneath it at full width.
-- Each decision is a numbered section with numbered choices, picked by clicking on the page.
-- The page keeps a visible answer in section order, such as `1 1 1`, with a button that copies it.
-  The user can paste that answer into the chat or type the same numbers there, and either one
+- Each decision is a lettered section with numbered choices, picked by clicking on the page.
+- The page keeps a visible answer in section order, such as `A 1 B 1 C 1`, with a button that copies it.
+  The user can paste that answer into the chat or type the same letters and numbers there, and either one
   counts as the pick.
 
 **Mockup first, then build exactly to it.** Any change to how a page looks starts with a mockup
