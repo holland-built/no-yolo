@@ -20,6 +20,13 @@ When the user gives a screenshot or link as a reference, write one line on what 
 (density, spacing, type) and what to leave (its layout, its brand), and hold every variant to it.
 Never ask for a reference, because that hands the user a chore.
 
+When the visual direction is open and an outside example would help, choose one yourself if the
+user supplied none. Pick a relevant example from
+[Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md). Use one idea from it, such as
+spacing, density, or type hierarchy, in exactly one variant. Develop the other variants from the
+project brief so the user can see what the outside reference adds. Follow the project's
+established design rules and any approved mockup.
+
 Compare the variants as static layouts. Add decorative animation only after the user has picked,
 because motion hides a weak layout. Keep feedback that a control needs to work, such as a focus
 ring or a pressed state, and build motion early only when it is the point of the page.
