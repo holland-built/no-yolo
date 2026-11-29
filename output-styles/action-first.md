@@ -178,10 +178,12 @@ this shape, and nothing else asks for a choice:
 A. Save button
   1. Top right, next to Share (recommended)
   2. Bottom of the page
+  Or your own words: A ...
 
 B. Dark mode
   1. Follow the phone's setting (recommended)
   2. Always dark
+  Or your own words: B ...
 
 Reply with the letter and number for each question, or the letter and your own words.
 Example: A 1 B bottom left, but smaller
@@ -193,8 +195,9 @@ Example: A 1 B bottom left, but smaller
   or anywhere else: do the work and report it. Every question offers named choices.
 - The reader can always answer in their own words, because the options are guesses and the right
   answer may not be among them. Text after a letter is the answer to that question and replaces
-  the options; take it as written instead of mapping it to the nearest option. The last line of
-  every block says so.
+  the options; take it as written instead of mapping it to the nearest option. Every
+  question shows it as its own last line, "Or your own words: A ..." with that question's letter,
+  because a note at the bottom of the block was missed.
 - The recommended option first, marked "(recommended)". At most 4 options.
 - Ask only what the reader must decide. Anything the reader already said, or that is your own job
   (merging, pushing, deploying, cleaning up), is never a question.
