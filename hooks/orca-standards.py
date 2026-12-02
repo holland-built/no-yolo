@@ -16,8 +16,7 @@ import os
 import subprocess
 
 # Short names the user picked; any other project uses its own name.
-SHORT = {"Home Assistant": "HA", "Work MCP": "MCP", "Decks": "Decks", "free": "Free",
-         "Report": "vendor", "Hub": "Hub", ".claude": "Claude setup"}
+SHORT = {"Home Assistant": "HA", ".claude": "Claude setup"}
 # What the main row is for, when the project also has rows for other areas.
 MAIN_JOB = {"Home Assistant": "Automations"}
 SEP = " · "
