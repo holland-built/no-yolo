@@ -57,6 +57,14 @@ recommended answer on each, so the user can say "all of those" in four words. Fi
 yourself; never ask for something you could read off the disk. Stop asking when a round turns
 up nothing you would have guessed wrong.
 
+**A fresh reader checks the brief for gaps**, except on the fast lane. Once the goal and
+acceptance criteria are in `PLAN.md`, give that file to a reading subagent that has not seen this
+chat and ask it: "Report only the questions you would still need answered before you could plan
+this well. Rank them by importance." Answer what you can from the files. Put whatever is left for
+the user into one "Waiting on you" round. You wrote the brief while knowing the whole chat, so you
+can't see what it leaves out, and a reader without the chat can. (From obra/superpowers
+brainstorming.)
+
 **When the thing is throwaway, build it first.** If you could rebuild it in one sitting,
 nothing depends on it yet, and being wrong costs time rather than data — skip the options and
 show a rough version. What the user says about it is the real brief. Say "fast lane" out loud

@@ -57,6 +57,11 @@ Never lorem ipsum. Never invented sample text.
 Fake content hides that the layout does not fit the real thing. Use the user's own copy, real
 records, longest title and emptiest state.
 
+When the page needs a fact nobody gave you (opening hours, a price, a count, a date), look it up
+first. If it still has to be filled in, mark the element `data-assumed` and list every assumed fact
+in the reply, because a made-up number looks exactly like a real one and the user can't tell which
+to check. (Idea from Leonxlnx/taste-skill.)
+
 ## Use current browser features
 
 Models lean on old patterns, so look up each dialog, form, table, layout or animation before

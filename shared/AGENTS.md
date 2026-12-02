@@ -104,6 +104,11 @@ covers. Run the full test suite once per batch, after the changes are combined a
 ship. The user wants every part checked and the answer fast, and model review is the slowest
 check there is.
 
+**A check counts only if it ran after the last change.** Before saying something works, passes
+or is done, make sure the check that proves it ran after your final edit. A pass from before that
+edit proves nothing about the code as it is now, and the user acts on the claim. This covers
+config edits, slides and notes too, not just code.
+
 **Before rebuilding something, collect the corrections it already earned.** Gather the user's
 repeated corrections from saved notes and past chats into a must-have list, and use it as the
 acceptance test in a fresh chat, because a clean start otherwise repeats every old mistake.

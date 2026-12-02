@@ -27,6 +27,11 @@ Use the "Waiting on you" shape from the output style: lettered questions with nu
 recommended option first and marked, so the user can answer with pairs such as `A 1 B 2`. Explain any term the
 user may not know in the question itself.
 
+The first round asks why the user wants this, unless they already said, and what would make it a
+failure even if it technically works. Offer your best guesses as the options. The reason settles
+later choices you would otherwise guess, and the failure case becomes something the finished work
+is checked against. (Both from obra/superpowers brainstorming.)
+
 The user can end it at any time ("enough", "let's build"), and that ends it; do not argue for more
 rounds. Otherwise it ends when nothing is left that you would otherwise have to guess.
 
