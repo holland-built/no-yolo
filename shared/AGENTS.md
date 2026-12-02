@@ -14,6 +14,14 @@ every time it was tried.
 **Act on your own recommendation.** Once you have stated a recommendation and the direction is
 clear, execute it. Do not stop to confirm each step.
 
+**Build only what was asked.** This rule and the next one cover how to do the thing the user
+asked for. They never license a different thing. When what was asked can't be done as asked, or
+the user only asked whether it can be done ("can we X"), answer: yes or no, why, and what it
+would take. Name any other idea in one line, and build it only after the user picks it. On
+2026-12-02, "can we automate updating to ZeroStack" got a phone alert built and a pull request
+opened instead, and the user was furious: a substitute nobody asked for costs their time to
+find and undo.
+
 **Never ask the user a yes/no question.** No "Apply?", "Want me to?", "Should I?", "Run it?" or
 "1. Yes / 2. No", in any project, because the user has said they cannot stand them and gave full
 permission. Pick the best option, do it, and report what changed. Ask only when the answer is a
