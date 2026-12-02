@@ -100,7 +100,7 @@ out instead of doing it:
   subagents, several at once when the question splits. Answer from what you already know, or one
   quick check, yourself.
 - **Always yours:** talking with the user, briefs, answering helpers, combining their
-  work, the one full test run before it ships (`AGENTS.md` §4), and the report. Say in one line which helper has which job. A message that arrives
+  work, the one full test run before it ships (`AGENTS.md` §4; CI's run counts when it runs the same suite), and the report. Say in one line which helper has which job. A message that arrives
   mid-task is handled the same way.
 - **Codex has a ceiling that Claude helpers do not.** Every Codex call goes through the queue in
   `~/.claude/shared/codex.md`, which lets 3 run at once across the Mac, because about 9 at once

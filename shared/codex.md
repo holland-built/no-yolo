@@ -21,7 +21,9 @@ python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-o
 ```
 
 `codex-exec.py` runs `codex exec --ephemeral` with no input attached, through a queue that lets at
-most 3 Codex calls run at once across every chat on this Mac, and stops a call after 15 minutes.
+most 3 Codex calls run at once across every chat on this Mac, gives up after 2 minutes waiting for
+a slot, and stops a call after 15 minutes. The wait is short because a full queue almost always
+means OpenAI is throttling, and on 2026-12-02 four 20-minute waits all ended in failure anyway.
 Call Codex only this way: about 9 chats calling at once drew OpenAI's "429 Too Many Requests" on
 2026-11-25 and every call hung, and `--ephemeral` keeps one-off reviews out of the Codex app's
 list, which had filled with thousands. A call that waits prints "Codex queue: … waiting", which is

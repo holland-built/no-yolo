@@ -25,7 +25,9 @@ HOME = os.path.expanduser("~")
 SLOT_DIR = os.path.join(HOME, ".claude/state/codex-slots")
 MAX_PARALLEL = int(os.environ.get("CODEX_MAX_PARALLEL", "3"))
 TIME_LIMIT_MINUTES = 15
-QUEUE_LIMIT_MINUTES = 20
+# A full queue gives up fast: on 2026-12-02 OpenAI was throttling Codex and every call
+# waited 20 minutes for a slot, then failed anyway. Failing in 2 lets the chat carry on.
+QUEUE_LIMIT_MINUTES = 2
 
 
 def take_slot():

@@ -110,7 +110,9 @@ files you changed, picture comparisons) before asking a model to look, then spen
 on what those checks flag, on the diff, and on any part the change reaches that no machine check
 covers. Run the full test suite once per batch, after the changes are combined and before they
 ship. The user wants every part checked and the answer fast, and model review is the slowest
-check there is.
+check there is. When the pull request's CI runs that same full suite, CI's run is the full run:
+locally run the tests for the changed files and the merge, not the whole suite again, because a
+duplicate local run cost about 13 minutes per release on 2026-12-02 and caught nothing CI missed.
 
 **A check counts only if it ran after the last change.** Before saying something works, passes
 or is done, make sure the check that proves it ran after your final edit. A pass from before that

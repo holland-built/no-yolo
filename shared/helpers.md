@@ -92,7 +92,9 @@ main chat when a helper reports, asks, or fails.
   unshipped for over an hour behind one question.
 - **Finished work:** first commit or finish your own current step, so the merge lands on a clean
   tree. Read the diff, merge the helper's branch into yours, and run the tests. Codex's review of
-  that diff gets the brief's check list, names any check or obvious case no test covers, and ends
+  that diff (or a safety-review subagent's, when Codex is unavailable) runs on each helper's branch
+  as it reports, not on the combined branch later, because reviews held until after combining
+  sent fixes back to helpers in extra rounds on 2026-12-02. The review gets the brief's check list, names any check or obvious case no test covers, and ends
   with its Set aside list; an uncovered one goes back to the same helper with SendMessage unless
   you decline it in one line with a reason. When several helpers have reported, merge them all
   and run the tests once; if that fails, test branch by branch to find the bad one. A clean merge
