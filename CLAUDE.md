@@ -115,6 +115,13 @@ out instead of doing it:
 that is already settled. Wait only when nothing left is independent, when carrying on would be
 unsafe, or when it would waste real work if an answer came back different.
 
+**Watch for a condition, never wait for a clock.** A check that has to wait for something (a fault
+to come back, a build, a release) polls every few minutes and reports the moment the thing
+happens, and the reply says what it is watching for, not an hour to come back. On 2026-12-03 a
+Woody sound check was set for "8:05 and 10:15" and the owner had to ask six times what we were
+waiting on. When a step needs the main chat by hand (a clash between two fixes, a blocked
+tester), make it automatic the second time it happens, because each manual step is a wait.
+
 ## 6. Confer With Codex
 
 Get a second opinion where being wrong is
