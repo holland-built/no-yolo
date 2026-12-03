@@ -4,7 +4,7 @@
     "openai-codex": { "repo": "openai/codex-plugin-cc", "ref": "db52e28f4d9ded852ab3942cea316258ae4ef346", "licence": "Apache-2.0" },
     "claude-plugins-official": { "repo": "anthropics/claude-plugins-official", "follows": "Anthropic's own branch, because Claude Code does not allow a pinned ref on this reserved name", "licence": "Apache-2.0" },
     "cc-marketplace": { "repo": "kenryu42/cc-marketplace", "ref": "6a6b0a9f4b86d2b8230a1d06872fdd61dcace990", "licence": "MIT" },
-    "last30days-skill": { "repo": "mvanhorn/last30days-skill", "ref": "e63f8e8732f1b934449b363f211b3654531b8ef2", "licence": "MIT" }
+    "last30days-skill": { "repo": "mvanhorn/last30days-skill", "ref": "f9dadcaf1797cf5ed38f2c1eb50841f37c2d46c7", "licence": "MIT" }
   },
   "plugins": [
     "codex@openai-codex",
@@ -16,7 +16,7 @@
     { "name": "humanizer", "repo": "blader/humanizer", "ref": "a32f24407364c74c812b43c15926d638bee1e072", "licence": "MIT" },
     { "name": "find-skills", "repo": "vercel-labs/skills", "ref": "57217cf86ba38148a57af9e90d14a4c049558330", "licence": "MIT" },
     { "name": "frontend-design", "repo": "anthropics/skills", "ref": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba", "licence": "Apache-2.0" },
-    { "name": "diagram-design", "repo": "cathrynlavery/diagram-design", "ref": "0eeda75a708f419560d5e032693618bb9954f17b", "licence": "MIT" },
+    { "name": "diagram-design", "repo": "cathrynlavery/diagram-design", "ref": "8a6398c954b61fd98e0a7cfbd4f384ec10e1b7d6", "licence": "MIT" },
     { "name": "better-interface", "repo": "jakubkrehel/skills", "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578", "licence": "MIT" },
     { "name": "better-accessibility", "repo": "jakubkrehel/skills", "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578", "licence": "MIT" },
     { "name": "better-layout", "repo": "jakubkrehel/skills", "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578", "licence": "MIT" },
@@ -25,6 +25,6 @@
     { "name": "better-colors", "repo": "jakubkrehel/skills", "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578", "licence": "MIT" },
     { "name": "better-ui", "repo": "jakubkrehel/skills", "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578", "licence": "MIT" },
     { "name": "better-motion", "repo": "jakubkrehel/skills", "ref": "672ae44ace6aaed65b86cbb1e2fd6fbea0e79578", "licence": "MIT" },
-    {"name": "impeccable", "repo": "pbakaus/impeccable", "ref": "2fc5e1459efbbf06d92c7306517c286bf12490cf", "licence": "Apache-2.0"}
+    {"name": "impeccable", "repo": "pbakaus/impeccable", "ref": "1fa36c1d1b478d7bb3bc8ec51c9a5e94ce2e7b61", "licence": "Apache-2.0"}
   ]
 }
