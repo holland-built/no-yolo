@@ -4,14 +4,28 @@ Read by Claude when `~/.claude/CLAUDE.md` §6 sends it here: before calling Code
 the start of a big job. Skills point here instead of copying these commands, so a model change
 means editing one file.
 
-## The roles and how to call each
+## Who does which job
 
-| Role | Who | How |
-|---|---|---|
-| Reviewer: routine second opinions, the check list before building, final diff review | `gpt-6.1-sol` | the command below |
-| Structure, speed, computer use, spreadsheets; big-job planner | `gpt-6-astra` | the command below with `-c model=gpt-6-astra` |
-| Thinking a problem through, design; big-job planner; referee | Fable | Agent tool, `subagent_type: "Plan"`, `model: "fable"`, effort as the job says (this rule authorises it) |
-| Cheap read-and-report work (search, check, list) | Haiku | Agent tool, `model: "haiku"`; a stronger model checks its result; never work that writes, never unclear or cut-off work, because a cheaper model guesses at a gap instead of asking |
+Run `python3 -I ~/.claude/shared/usage-pick.py` when a job starts. It compares how much of each
+plan's weekly and 5-hour limit Claude and Codex have used, and names a builder: the side with more
+room builds, the other checks, reviews and designs, so neither runs out mid-week (2026-12-03, the
+user: "use the one that has the least amount of tokens to build, use the other one to do the
+checking"). This table is the one place for model, effort and time limit; skills point here.
+
+| Job | Who | Effort | Time limit (min) |
+|---|---|---|---|
+| Build, when the pick is Claude | Claude helper in its own copy (`helpers.md`), session model | session default | small fix 20, normal 25, new server piece 35 |
+| Build, when the pick is Codex | `gpt-6-astra`, command below with `--sandbox workspace-write -C <copy>` and `CODEX_TIME_LIMIT_MINUTES` set | medium | same as above |
+| Check list before building, final diff review, routine second opinion | the side that is not building: `gpt-6.1-sol` (command below) when Claude builds; a Claude helper when Codex builds | medium | 15 |
+| Design, thinking a problem through, big-job plan, referee for any choice | Fable: Agent tool, `subagent_type: "Plan"`, `model: "fable"` (this rule authorises it) | medium; low for a step check | 15 |
+| Structure, speed, computer use, spreadsheets; second big-job planner | `gpt-6-astra` | medium | 15 |
+| Read and report (search, list, count, check a fact) | Haiku: Agent tool, `model: "haiku"`; a stronger model checks its result; never work that writes or unclear work, because a cheaper model guesses at a gap instead of asking | low | 10 |
+| Research or diagnosis | either side, the one not building | medium | 15 |
+
+Fable referees and designs whichever side builds, because the referee must not be one of the two
+sides. Every brief, Claude or Codex, carries its limit as a line `Time limit: N minutes`. The watchdog
+(below) alerts on the Mac and the phone when a helper runs past it, and the main chat stops waiting
+on that helper and carries on with the rest.
 
 Treat models as colleagues matched to roles, not a ranking.
 
@@ -21,7 +35,7 @@ python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-o
 ```
 
 `codex-exec.py` runs `codex exec --ephemeral` with no input attached, through a queue that lets at
-most 3 Codex calls run at once across every chat on this Mac, gives up after 2 minutes waiting for
+most 8 Codex calls run at once across every chat on this Mac (raised from 3 by the user on 2026-12-03; a timeout or full queue posts a Mac notification), gives up after 2 minutes waiting for
 a slot, and stops a call after 15 minutes. The wait is short because a full queue almost always
 means OpenAI is throttling, and on 2026-12-02 four 20-minute waits all ended in failure anyway.
 Call Codex only this way: about 9 chats calling at once drew OpenAI's "429 Too Many Requests" on
@@ -51,6 +65,14 @@ search or a missing network is a blocker to clear, not a reason for more effort.
 
 `/codex:review` takes `--model` but silently discards `--effort` (it runs at whatever
 `config.toml` says). `codex exec` and `/codex:rescue` carry both. The Stop gate carries neither.
+
+## Time limits
+
+The owner does not want to wait all day, so every call and every helper gets a hard limit from the
+table above. Codex calls stop at `CODEX_TIME_LIMIT_MINUTES` (default 15); Claude helpers cannot be
+stopped from outside, so they alert instead. From a finding to live is about 45 minutes. A builder
+that runs out of time leaves its work uncommitted: commit what passes its tests, ship that, and give
+the rest to a fresh builder (2026-12-03: the media builder hit 15 minutes with the code done).
 
 ## Big jobs: plan, check, review
 
@@ -88,10 +110,12 @@ the second stage's result covers every kept item, each with its evidence.
 `/codex:status`, then `/codex:cancel`, then carry on. Two hangs on one task: stop conferring for
 that task.
 
-`shared/codex-watchdog.py` runs every 5 minutes (launchd `local.codex-watchdog`). It posts a Mac
-notification when a Codex job passes 20 minutes or OpenAI answers "429 Too Many Requests", and
-stops a read-only `codex exec` at 30 minutes, which reaches the caller as empty output. Its log is
-`~/.claude/state/codex-watchdog.log`.
+`shared/codex-watchdog.py` runs every minute (launchd `local.codex-watchdog`). It alerts on the Mac
+and the phone (`shared/alert.py`, through Home Assistant) when a Codex job passes 40 minutes (above the longest build limit), OpenAI
+answers "429 Too Many Requests", or a Claude helper passes its `Time limit:` line (20 minutes when the
+brief has none; `shared/helper-stamp.py`, run by the SubagentStart and SubagentStop hooks, records
+each helper's start). It stops a read-only `codex exec` at 30 minutes, which reaches the caller as
+empty output. Its log is `~/.claude/state/codex-watchdog.log`.
 
 `shared/codex-review-cleanup.py` runs Sundays at noon (launchd `local.codex-review-cleanup`) and
 archives Stop gate reviews, one-off `codex exec` calls and auto-review side sessions older than 7 days with `codex archive`, so the Codex app's list

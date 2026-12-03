@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Notify when Codex is stuck, so no chat waits on it for days unnoticed.
 
-Run every 5 minutes by launchd (~/Library/LaunchAgents/local.codex-watchdog.plist).
-Each run checks two things and posts a macOS notification when one is wrong:
+Run every minute by launchd (~/Library/LaunchAgents/local.codex-watchdog.plist).
+Each run checks these and alerts (Mac notification and phone push, shared/alert.py) when one is wrong:
 
 1. A Codex job has run longer than WARN_MINUTES: a `codex exec` call, or a
    `codex-companion.mjs task` (/codex:rescue). A read-only `codex exec` (the review
@@ -11,6 +11,8 @@ Each run checks two things and posts a macOS notification when one is wrong:
    and carries on. Rescue tasks may be writing code, so they are only reported.
 2. OpenAI is throttling Codex: "429 Too Many Requests" retries in ~/.codex/logs_2.sqlite
    in the last 10 minutes. Codex then waits minutes per retry and looks frozen.
+3. A Claude helper has run past the `Time limit: N minutes` line in its brief (20 if none),
+   from the stamps helper-stamp.py writes. Each channel alerts once, and a failed one retries.
 
 Each problem is notified once per REPEAT_MINUTES. Processes are keyed by pid and start
 time, so a reused pid never inherits an old warning or gets signalled.
@@ -19,6 +21,7 @@ Usage: python3 -I codex-watchdog.py [--dry-run] [--warn-minutes N] [--kill-minut
 """
 import argparse
 import glob
+import importlib.util
 import json
 import os
 import re
@@ -33,7 +36,7 @@ STATE_FILE = os.path.join(HOME, ".claude/state/codex-watchdog.json")
 LOG_FILE = os.path.join(HOME, ".claude/state/codex-watchdog.log")
 LOGS_DB = os.path.join(HOME, ".codex/logs_2.sqlite")
 LOG_KEEP = 500
-WARN_MINUTES = 20
+WARN_MINUTES = 40  # above the longest build limit in codex.md (35)
 KILL_MINUTES = 30
 REPEAT_MINUTES = 60
 THROTTLE_WINDOW_SECONDS = 600
@@ -43,6 +46,21 @@ THROTTLE_MIN_RETRIES = 3
 EXEC_PATTERN = re.compile(r"^(\S*/)?codex\s+(.*\s)?exec(\s|$)")
 TASK_PATTERN = re.compile(r"^(\S*/)?node\s.*/codex-companion\.mjs\s+task(\s|$)")
 STOP_GATE_MARKER = "Run a stop-gate review of the previous Claude turn."
+
+# Claude helpers: helper-stamp.py (SubagentStart/SubagentStop hooks) writes one file per running
+# helper; its brief's "Time limit: N minutes" line sets the limit, DEFAULT_HELPER_MINUTES otherwise.
+HELPER_DIR = os.path.join(HOME, ".claude/state/helpers")
+DEFAULT_HELPER_MINUTES = 20
+HELPER_FORGET_HOURS = 24
+LIMIT_PATTERN = re.compile(r"Time limit:\s*(\d+)\s*min", re.IGNORECASE)
+TRANSCRIPT_GLOBS = [".claude/projects/*/*/subagents/agent-{id}.jsonl",
+                    ".claude-work/projects/*/*/subagents/agent-{id}.jsonl"]
+
+# alert.py sits beside this file; -I keeps this folder off sys.path, so load it by path.
+_spec = importlib.util.spec_from_file_location(
+    "alert", os.path.join(os.path.dirname(os.path.abspath(__file__)), "alert.py"))
+ALERT = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(ALERT)
 
 
 def log(message):
@@ -62,8 +80,9 @@ def notify(title, message, dry_run):
         print(f"[notify] {title}: {message}")
         return
     log(f"NOTIFY {title}: {message}")
-    script = f"display notification {json.dumps(message)} with title {json.dumps(title)} sound name \"Basso\""
-    subprocess.run(["/usr/bin/osascript", "-e", script], check=False)
+    mac_ok, phone_ok = ALERT.send(title, message)
+    if not (mac_ok and phone_ok):
+        log(f"ALERT DELIVERY mac={mac_ok} phone={phone_ok}")
 
 
 def load_state():
@@ -197,6 +216,60 @@ def check_patch(state, now, args):
         state["patch"] = now
 
 
+def helper_limit(agent_id):
+    """Minutes from the helper's brief (first transcript line), or the default."""
+    for pattern in TRANSCRIPT_GLOBS:
+        for path in glob.glob(os.path.join(HOME, pattern.format(id=agent_id))):
+            try:
+                with open(path, errors="ignore") as f:
+                    first = f.readline()
+            except OSError:
+                continue
+            match = LIMIT_PATTERN.search(first)
+            if match:
+                return int(match.group(1))
+    return DEFAULT_HELPER_MINUTES
+
+
+def check_helpers(state, now, args):
+    """Alert once per channel (Mac, phone) for each helper past its time limit; retry a failed channel."""
+    for path in glob.glob(os.path.join(HELPER_DIR, "*.json")):
+        try:
+            with open(path) as f:
+                stamp = json.load(f)
+            started = float(stamp["started"])
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        agent_id = os.path.basename(path)[:-5]
+        minutes = (now - started) / 60
+        if minutes > HELPER_FORGET_HOURS * 60:
+            if not args.dry_run:
+                try:
+                    os.remove(path)  # its chat ended without a stop hook; already alerted long ago
+                except FileNotFoundError:
+                    pass
+            continue
+        limit = helper_limit(agent_id)
+        if minutes <= limit:
+            continue
+        folder = os.path.basename(stamp.get("cwd") or "") or "a chat"
+        title = "Helper ran past its time limit"
+        message = (f"A helper in {folder} has run {minutes:.0f} min, past its {limit}-min limit. "
+                   "The main chat should stop waiting on it and move on.")
+        if args.dry_run:
+            print(f"[helper overdue] {agent_id}: {message}")
+            continue
+        for channel, send in (("mac", ALERT.mac), ("phone", ALERT.phone)):
+            key = f"helper:{agent_id}:{channel}"
+            if key in state:
+                continue
+            if send(title, message):
+                state[key] = now
+                log(f"NOTIFY {channel} {title}: {agent_id} {message}")
+            else:
+                log(f"ALERT DELIVERY FAILED {channel} for helper {agent_id}; will retry")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
@@ -211,6 +284,7 @@ def main():
     check_jobs(state, now, args)
     check_throttle(state, now, args)
     check_patch(state, now, args)
+    check_helpers(state, now, args)
     if not args.dry_run:
         save_state(state)
 

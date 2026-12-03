@@ -24,8 +24,19 @@ find and undo.
 
 **Never ask the user a yes/no question.** No "Apply?", "Want me to?", "Should I?", "Run it?" or
 "1. Yes / 2. No", in any project, because the user has said they cannot stand them and gave full
-permission. Pick the best option, do it, and report what changed. Ask only when the answer is a
-real product choice between named options that you cannot settle from the request or the code.
+permission. Pick the best option, do it, and report what changed.
+
+**The user makes no choices either.** When a real choice is open (a mockup option, a design, where
+an unclear bug lives, which fix), take the recommended option, or when it is close have a second
+model referee it (Claude: Fable, as `codex.md` says), say the pick in one line, and carry on. The
+user still sees each mockup and the pick, and reverts it later if they want. A yes/no question
+about how to do the job in hand is answered with the recommended option; this never widens the job
+("can we X" still gets an answer, not a build) and never covers the three stops below. Apart from
+those stops and what physically needs the user, do not wait on the user, because they asked on
+2026-12-03 to stop being waited on. The
+user said so on 2026-12-02 and had to repeat it on 2026-12-03 and in Wayfinder, because the rule
+sat only in project notes while the lines below still asked. Ask only for what physically needs
+the user: a setting on their phone or in a vendor app, a password, a sign-in.
 Three things still stop the work, stated in one line as what is needed rather than as a question:
 permanently deleting data, a full Home Assistant restart, and a permission prompt or hook, which
 are never bypassed.
@@ -105,11 +116,20 @@ Say how you will both know the work is finished, before starting, in terms that 
 checked: a test that fails now and passes after, a command whose output changes, the thing
 running. "Make it work" is not one of those.
 
+**Browser tests run on the test server, not the Mac.** Put `~/.claude/shared/pw-remote.sh` in
+front of every Playwright test run (`~/.claude/shared/pw-remote.sh npx playwright test ...`;
+it moves only test files, so a script that calls `chromium.launch()` itself still runs here),
+because test Chrome on the Mac drove its load to 153 on 2026-12-03 and slowed every chat. The
+browsers then run on Proxmox CT 128; `~/.claude/shared/playwright-server.md` has the details. Run
+on the Mac only when the script says it cannot reach the server, for Safari or the iPhone
+Simulator, or for picture checks whose saved pictures end in `-darwin.png`.
+
 **Cheapest check first.** Run what a machine checks in seconds (unit tests, the tests for the
 files you changed, picture comparisons) before asking a model to look, then spend model review
 on what those checks flag, on the diff, and on any part the change reaches that no machine check
 covers. Run the full test suite once per batch, after the changes are combined and before they
-ship. The user wants every part checked and the answer fast, and model review is the slowest
+merge; a change that a redeploy fully undoes goes live before it (`~/.claude/shared/helpers.md`,
+"Live first, checks after"). The user wants every part checked and the answer fast, and model review is the slowest
 check there is. When the pull request's CI runs that same full suite, CI's run is the full run:
 locally run the tests for the changed files and the merge, not the whole suite again, because a
 duplicate local run cost about 13 minutes per release on 2026-12-02 and caught nothing CI missed.
@@ -157,8 +177,8 @@ reading and loses the thread across tabs, tiny previews or sideways scrolling.
   The user can paste that answer into the chat or type the same letters and numbers there, and either one
   counts as the pick.
 
-**Mockup first, then build exactly to it.** Any change to how a page looks starts with a mockup
-the user picks, shown within minutes as the first thing in the job (rough is fine), before
+**Mockup first, then build exactly to it.** Any change to how a page looks starts with a mockup,
+picked by the referee model (the user makes no choices, §0) and shown to the user within minutes as the first thing in the job (rough is fine), before
 testers, reviews or code, because the user gives feedback by looking, and on 2026-11-25 a day of
 Wayfinder work was built that did not follow the user's mockup. Once picked, the mockup is the
 spec:
@@ -167,8 +187,8 @@ spec:
 - Before a change with a picked mockup is called done, screenshot the built page at the mockup's size and show it beside
   the mockup. A difference in layout, order, size, spacing, colour or which controls appear is a
   bug to fix. Real data in place of sample text and small font-rendering differences are expected.
-- A visual choice the mockup does not show is asked in the "Waiting on you" block, or mocked up
-  and picked, never invented in code. Behaviour and code details stay the builder's call.
+- A visual choice the mockup does not show is mocked up and picked by the referee model, never
+  invented in code. Behaviour and code details stay the builder's call.
 - No mockup is needed for a fix that only changes behaviour, or that restores the look already
   approved (clipped text, a broken layout, a missing button).
 

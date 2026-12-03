@@ -18,6 +18,12 @@ effort=$(g '.effort.level')
 pct=$(g '.context_window.used_percentage')
 lim=$(g '.rate_limits.five_hour.used_percentage')
 reset=$(g '.rate_limits.five_hour.resets_at')
+# Save the plan-limit numbers for shared/usage-pick.py, which compares them with Codex.
+# Each chat writes its own temporary file ($$), so two status lines never mix one file.
+utmp="$HOME/.claude/state/claude-usage.json.$$"
+printf '%s' "$in" | jq -c '.rate_limits | select(. != null) | {saved_at: now, rate_limits: .}' \
+  > "$utmp" 2>/dev/null && [ -s "$utmp" ] && mv -f "$utmp" "$HOME/.claude/state/claude-usage.json"
+[ -e "$utmp" ] && mv -f "$utmp" "$HOME/.claude/state/.claude-usage-discard" 2>/dev/null
 style=$(g '.output_style.name')
 dir=$(g '.workspace.current_dir')
 

@@ -38,30 +38,31 @@ one of the two sides here, so the pick is yours to make, and stopping to ask wou
 the technical menu this rule exists to avoid.
 
 Whoever chose it, check the chosen approach before building: does it delete or overwrite data,
-publish something off this machine, or spend money, and does it meet every must-have? Any yes on
-the first three, or a missed must-have, goes to the user instead, because those cannot be undone
-by switching later. Tests, not argument, decide whether code works.
+send messages or emails, spend money, or restart Home Assistant, and does it meet every must-have?
+Any of the first four stops for the user in one line, because those cannot be undone by switching later; a missed must-have sends the
+approach back to the two models. Tests, not argument, decide whether code works.
 Skip the two-model step on the fast lane, and when only one approach is sensible on a job that is
 not big; a big build always gets both plans. The check on
 the chosen approach still runs on a single approach, because it is the safety floor.
 
 **A mockup the user picked is the settled approach.** When a new page's look is unsettled, run
-`site-design` before the two plans; the variant the user picks is this mockup. The user has
-already chosen what it should look like and do, so skip the two plans and the Codex attack on the approach below: on the
+`site-design` before the two plans; the variant the referee picks, shown to the user, is this
+mockup. What it should look like and do is then settled, so skip the two plans and the Codex attack on the approach below: on the
 interview-density build (2026-11-15) the two plans took ten minutes and agreed with the mockup.
 Still run the check on the chosen approach, Codex's check list, the after-step checks on a big
 build, and the final review, because those catch how it is built, which the mockup does not settle.
 
-**Ask before you assume.** Anything you would otherwise guess at, ask — numbered, with your
-recommended answer on each, so the user can say "all of those" in four words. Find facts
-yourself; never ask for something you could read off the disk. Stop asking when a round turns
-up nothing you would have guessed wrong.
+**Decide instead of asking.** The user makes no choices and is never waited on (`AGENTS.md`
+§0). Find facts yourself; for anything you would otherwise guess at, take the recommended answer,
+or have Fable referee it when it is close, and say each pick in one line where the user can
+revert it later. Only what physically needs the user (a phone setting, a password, a sign-in)
+goes to them.
 
 **A fresh reader checks the brief for gaps**, except on the fast lane. Once the goal and
 acceptance criteria are in `PLAN.md`, give that file to a reading subagent that has not seen this
 chat and ask it: "Report only the questions you would still need answered before you could plan
-this well. Rank them by importance." Answer what you can from the files. Put whatever is left for
-the user into one "Waiting on you" round. You wrote the brief while knowing the whole chat, so you
+this well. Rank them by importance." Answer what you can from the files, and settle the rest
+as above. You wrote the brief while knowing the whole chat, so you
 can't see what it leaves out, and a reader without the chat can. (From obra/superpowers
 brainstorming.)
 
@@ -69,6 +70,11 @@ brainstorming.)
 nothing depends on it yet, and being wrong costs time rather than data — skip the options and
 show a rough version. What the user says about it is the real brief. Say "fast lane" out loud
 when you take it.
+
+**The reviewer is the side that did not build.** Every Codex step below (the attack on the
+approach, the check list, the final review) assumes Claude builds. When the usage pick makes Codex
+the builder, a Claude helper or Fable does those steps instead, with the same prompts, because a
+builder never reviews its own work.
 
 **Codex sees the approach before the code exists**, unless you took the fast lane. This runs on
 the chosen approach even after the two-model step above, because there the two sides propose and
@@ -181,6 +187,16 @@ those fail silently. Leave nearby code, comments and formatting alone; mention u
 code rather than deleting it, and remove only what your own change left unused. This is here
 because evals run without `~/.claude/CLAUDE.md`, so the skill has to carry it.
 
+**Split it and pick the builder** as `~/.claude/shared/codex.md` says under "Who does which
+job": the side with more usage left builds and the other checks and reviews, with the models,
+efforts and time limits from that table. Independent parts go to helpers at once
+(`~/.claude/shared/helpers.md`), each brief starting with its `Time limit:` line.
+
+**Live first, checks after.** As soon as it builds and runs, put it live with the project's deploy
+step and tell the user what to try, then finish the checks and review while they look. A change
+that a redeploy cannot undo (data, messages, money, a Home Assistant restart) waits for its
+checks; the way back is in `helpers.md` under "Live first, checks after".
+
 **Run it and paste what happened** — the real command and its real output. A passing test is
 not the thing working. If it draws a page, open the page.
 
@@ -256,7 +272,7 @@ was asked, with the output on screen. Write those criteria into `PLAN.md` at the
 user's words, so "done" is not your opinion.
 
 Two things are true of every finished build, whichever lane you took: the user chose what got
-built, or was told the pick and the reason before the build began, and Codex saw the final diff. If either is false, say
+built, or was told the pick and the reason before the build began, and the side that did not build saw the final diff. If either is false, say
 so rather than calling it done.
 
 ## Excuses to catch
@@ -269,4 +285,4 @@ think the left column, do the right one.
 | It's only a few lines, so it can skip the review | Small additions still get the Codex review on the diff |
 | The tests pass, so it works | Run the real thing; if it draws a page, open the page |
 | A setting or fallback might be handy later | Leave it out. The user maintains every line and can't tell which were speculative |
-| The user will want this, so I'll just pick | Ask with a recommended answer, unless it's the fast lane |
+| I should check with the user first | Take the recommended answer or have Fable referee it, and say the pick in one line |

@@ -60,7 +60,9 @@ Done when the landing order matches the question and the problem list.
 ## Screenshot protocol
 
 - Drive the real app with Playwright (`npm i -D playwright && npx playwright install chromium`, or reuse an install
-  elsewhere on the machine). `deviceScaleFactor: 2` for crisp crops.
+  elsewhere on the machine). `deviceScaleFactor: 2` for crisp crops. Run test files through
+  `~/.claude/shared/pw-remote.sh npx playwright test ...` so the browsers load the Proxmox test
+  server, not the Mac (`~/.claude/shared/playwright-server.md`).
 - Logged-in pages: create a throwaway account through the app's own sign-up API, add a site, switch on sample or
   seed data, and delete the account at the end. If sign-up is rate-limited per IP and the dev server trusts
   `X-Forwarded-For`, give each run its own value, or the run silently lands on the login page.

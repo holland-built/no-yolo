@@ -96,6 +96,11 @@ script, the page, the command the user actually runs — pasted too. If you coul
 or ran it and could not tell whether it worked, it is not fixed yet: say "unverified" or
 "couldn't tell" and why, and never call it fixed, even with a caveat attached.
 
+**Ship it as soon as the reproduction goes green**, before the review finishes, the way
+`~/.claude/shared/helpers.md` says under "Live first, checks after", so the user can try it while
+the review runs. A fix that redeploying cannot undo waits for the review; the list is in `helpers.md`
+under "Live first, checks after".
+
 ## Done
 
 - The reproduction went red before and green after, and both are on screen

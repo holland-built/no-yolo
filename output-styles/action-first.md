@@ -171,7 +171,9 @@ unreported job.
 
 The reader answers several questions at once and loses track when they are buried in prose, or
 when the answer is a bare row of digits that does not show which question each one belongs to. So any reply that needs the reader's choices puts them first, in
-this shape, and nothing else asks for a choice:
+this shape, and nothing else asks for a choice. Use it only for what physically needs the reader
+(a setting on their phone, a password); every other choice is made by you or a referee model and
+reported in one line, because the reader has said they make no decisions:
 
 ```text
 ------------------------- Waiting on you -------------------------

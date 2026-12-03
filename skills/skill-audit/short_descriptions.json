@@ -45,8 +45,8 @@
     "upstream": null
   },
   "diagram-design": {
-    "short": "Branded diagrams and charts as HTML/SVG/PNG. Use when the user asks for an architecture (current-state, delta, deployment), flowchart, sequence, git graph, swimlane, state machine, ER/schema, UML class, timeline, Gantt, org chart, tree, layer stack, axonometric, Venn, pyramid/funnel, quadrant, radar, polar, loop/flywheel, treemap, marimekko, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, story map, medallion, data flow, dependency graph, event modeling, requirement traceability, schedule network, SBGN, lifecycle phase map, DP integration or DP security matrix diagram. Plain bar, line, scatter, heatmap and waterfall charts go to dataviz. Imports .drawio, Mermaid, .excalidraw and PlantUML.",
-    "upstream": "d41417197341c7a8"
+    "short": "Branded diagrams and charts as HTML/SVG/PNG. Use when the user asks for an architecture (current-state, delta, deployment), flowchart, sequence, git graph, swimlane, state machine, ER/schema, UML class, timeline, Gantt, org chart, tree, layer stack, axonometric, Venn, pyramid/funnel, quadrant, radar, polar, loop/flywheel, treemap, marimekko, Sankey, fishbone, Wardley map, kanban, user journey, service blueprint, story map, medallion, data flow, dependency graph, event modeling, requirement traceability, schedule network, packet structure, procedure chart, SBGN, lifecycle phase map, DP integration or DP security matrix diagram. Plain bar, line, scatter, heatmap and waterfall charts go to dataviz. Imports .drawio, Mermaid, .excalidraw and PlantUML.",
+    "upstream": "89a79c45c017a6ca"
   },
   "retro": {
     "short": "Use when the user asks for a retro or retrospective, or is frustrated at repeating a correction: I told you that 10 times, how many times do I have to say it, still doing it, again, you keep doing this, why did this take so long, what went wrong. Finds why it happened and the setup change that stops it coming back.",

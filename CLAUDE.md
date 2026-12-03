@@ -8,8 +8,9 @@ there. What follows applies to Claude only.
 ## 0. This machine (Claude only)
 
 **Merge and release are part of the job, never the user's.** When a PR's CI is green on its
-latest commit, its tests were seen to fail on the old code, and Codex has reviewed it (the silent
-Stop gate does not count as that review), merge it (`gh pr merge <n> --squash --delete-branch`),
+latest commit, its tests were seen to fail on the old code, and the side that did not build it has
+reviewed it (Codex when Claude built, a Claude helper or Fable when Codex built; the silent Stop
+gate does not count as that review), merge it (`gh pr merge <n> --squash --delete-branch`),
 tag the release the project's rules call for, and watch the release build. Right before merging,
 read `gh pr view <n> --json mergeStateStatus`: `BEHIND` means rebase and wait for green again,
 because checks run against an older `main` can pass a change that breaks once merged; `UNKNOWN`
@@ -90,7 +91,10 @@ that does not depend on it, then report.
 session free to watch, answer and steer, not buried in one task. So by default you hand work
 out instead of doing it:
 
-- **Coding jobs** go to helpers: Claude subagents, each in its own copy of the repo, following
+- **Workflow scripts:** a job with three or more independent parts may run as a Workflow script
+  without asking, because the user's "swarm on every request" (2026-12-03) is their opt-in.
+  Models, efforts and time limits come from the table in `~/.claude/shared/codex.md`.
+- **Coding jobs** go to whichever builder that table's usage pick names, each in its own copy of the repo, following
   `~/.claude/shared/helpers.md`. Read that file every time: it holds the limits, the brief every
   helper gets, and what to do when one asks, fails or reports. You run the show between Claude
   and Codex yourself; never hand coordination to Orca (`orca orchestration`), because the user
@@ -100,10 +104,10 @@ out instead of doing it:
   subagents, several at once when the question splits. Answer from what you already know, or one
   quick check, yourself.
 - **Always yours:** talking with the user, briefs, answering helpers, combining their
-  work, the one full test run before it ships (`AGENTS.md` §4; CI's run counts when it runs the same suite), and the report. Say in one line which helper has which job. A message that arrives
+  work, the one full test run before it merges (`AGENTS.md` §4; CI's run counts when it runs the same suite), and the report. Say in one line which helper has which job. A message that arrives
   mid-task is handled the same way.
 - **Codex has a ceiling that Claude helpers do not.** Every Codex call goes through the queue in
-  `~/.claude/shared/codex.md`, which lets 3 run at once across the Mac, because about 9 at once
+  `~/.claude/shared/codex.md`, which lets 8 run at once across the Mac (owner raised it from 3 on 2026-12-03, with a Mac alert on every timeout), because about 9 at once
   drew OpenAI's 429 throttling on 2026-11-25 and every call hung. Add helpers freely; a helper
   that waits for a Codex slot is working as designed.
 

@@ -17,16 +17,28 @@ work and reports to the user. Orca does not coordinate any of this: the user dec
   --ignored --short` shows them) in the brief, with their full path in the main folder, and tell
   the helper to copy them in before it starts. A secret the job must not touch goes in the brief
   as off-limits instead.
-- **Up to 6 helpers at once.** Many at once have overloaded the Mac before. Before starting a
-  fifth, check `uptime` (load under about twice the core count) and `memory_pressure` (not
-  critical), and queue the rest if it is struggling.
-- **Get Codex's check list first** for each job, with the call in `skills/build/SKILL.md`
-  ("Codex writes the checks before the code exists"). Helpers never call Codex themselves, so the
+- **Up to 8 coding helpers at once; reading helpers have no cap.** The user wants every
+  independent part running at once (2026-12-03, "swarm on every request"), and browser tests now
+  run on the Proxmox test server instead of the Mac. Each coding helper's copy still loads the Mac
+  (the company security scanner reads every new file), so before starting each one check
+  `uptime`: load under 28 (twice the 14 cores) and `memory_pressure` not critical. Queue the rest
+  while it is over.
+- **Pick the builder once per request** (`codex.md`, "Who does which job"). When it names Codex,
+  the main chat makes each job's copy as it would for a helper (`git worktree add`) and runs the
+  Codex build call in it; Claude helpers do the checks and reviews. The rest of this file applies
+  the same way. A follow-up to a Codex builder is a new Codex build call in the same copy carrying
+  the finding, and its check list and review come from a Claude helper or Fable instead of
+  Codex.
+- **Get the check list first** for each job from the side that is not building: Codex, with the
+  call in `skills/build/SKILL.md` ("Codex writes the checks before the code exists"), when Claude
+  builds; a Claude helper or Fable when Codex builds. Helpers never call Codex themselves, so the
   main chat makes every Codex call and they all wait in the `shared/codex.md` queue.
 
 ## Writing each brief
 
-Write the brief in the Agent call's prompt. Every brief contains:
+Write the brief in the Agent call's prompt. Every brief starts with the line
+`Time limit: N minutes`, N from the table in `codex.md`, because the watchdog reads that exact line
+to alert the user when a helper overruns; a brief without it gets 20 minutes. Then it contains:
 
 1. **This opening, word for word:** "You are a helper for one job, working in your own copy of
    the repo. This brief overrides your CLAUDE.md: do not merge, push, tag, release or deploy
@@ -85,12 +97,13 @@ main chat when a helper reports, asks, or fails.
 ## When a helper reports
 
 - **A question:** answer it with SendMessage to that helper when the brief or the user's words
-  settle it. Otherwise put it in the "Waiting on you" block (Action First rule 13) at the top of
-  your reply, with every waiting question in that one block, and pass the answer back with
-  SendMessage. Ask in that text block, not with the AskUserQuestion dialog, because the dialog
-  freezes this chat until the user answers, and on 2026-11-17 three finished helpers sat
-  unshipped for over an hour behind one question.
-- **Finished work:** first commit or finish your own current step, so the merge lands on a clean
+  settle it. Otherwise have the referee model pick (`AGENTS.md` §0: the user makes no choices),
+  send the pick with SendMessage, and tell the user the pick in one line. Only what physically
+  needs the user (a phone setting, a password) goes in the "Waiting on you" block, never the
+  AskUserQuestion dialog, because the dialog freezes this chat and on 2026-11-17 three finished
+  helpers sat unshipped for over an hour behind one question.
+- **Finished work:** if it is not live yet, deploy it first ("Live first, checks after" below).
+  Then commit or finish your own current step, so the merge lands on a clean
   tree. Read the diff, merge the helper's branch into yours, and run the tests. Codex's review of
   that diff (or a safety-review subagent's, when Codex is unavailable) runs on each helper's branch
   as it reports, not on the combined branch later, because reviews held until after combining
@@ -106,9 +119,18 @@ main chat when a helper reports, asks, or fails.
   context are kept. After three failed rounds, stop and tell the user. A reading report that
   falls short follows `CLAUDE.md` §5 instead: ask once more, then do the rest yourself.
 
-**Ship each branch as soon as it is merged and tested; do not hold it for the others.** Give it
-its own pull request under `CLAUDE.md` §0 and run the project's deploy step right away, because
-the user wants to try each change while other helpers still work. Then tell the user what to
+**Live first, checks after.** The user wants to try each change themselves the moment it works,
+not after the checks (2026-12-03: "immediately go into production before testing so that I can
+test it myself"). So as soon as a helper's branch builds and runs, deploy it from that branch
+with the project's deploy step, tell the user what to test, and run the checks and the review
+while they look. Deploy from a branch that already holds everything live (merge the branch that
+went live last into it first), so a second helper's deploy never removes the first one's change,
+and note which version was live before, because that is the one a rollback restores. A failed check gets fixed forward on the same branch within its time limit, or
+the last good version is redeployed. Merging still waits for green CI and the review
+(`CLAUDE.md` §0). Exception: a change that redeploying the old version cannot undo (it migrates or
+deletes data, sends messages or emails, spends money, or restarts Home Assistant) goes live only
+after its checks and review pass. Do not hold one branch for the others: give each its own
+pull request, because the user wants to try each change while other helpers still work. Then tell the user what to
 test, in plain everyday words with no code names or file names:
 
 ```text
@@ -136,8 +158,9 @@ Tell the user about every helper once it is settled, one line each:
 <helper>: failed <n> times (<why, in plain words>). See the question above.
 ```
 
-A failed helper's "retry, or drop it" goes in the "Waiting on you" block as a lettered question.
+A failed helper's "retry, or drop it" is your call (or the referee's); say the pick in one line.
 Then close the turn with the Done or Not done yet banner (Action First rule 12).
 
-Done is every branch merged, tested and shipped live as it came in, each helper's test target
+Done is every branch live as soon as it ran (after its checks, for the exception under "Live
+first, checks after"), then merged once tested, each helper's test target
 removed, and every merged helper's copy and branch gone.
