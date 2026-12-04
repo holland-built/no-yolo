@@ -207,26 +207,13 @@ Example: A 1 B bottom left, but smaller
   it in any order or run together ("B2 a1"). A question left out is still open, so ask it again
   rather than guessing. Bare digits, one per question, still map in order.
 
-### 14. Numbered rows the reader can cut
+### 14. Numbered rows
 
-The reader narrows a list by typing numbers, because that is faster than naming items and keeps
-attention on the ones that matter. So any table or list of items the reader might act on or want
-to hear more about (tools, options, findings, files, candidates) has a `#` first column, starting
-at 1, under this line:
-
-```text
-Reply with the numbers to drop. I'll go deeper on the rest.
-```
-
-- Numbers typed back mean: drop those rows from this conversation, then give more detail on every
-  row left. Say in one line which were dropped.
-- Dropping affects only the conversation. Saved files, notes and installed tools stay as they are
-  unless the reader asks for a change, because a typed number must never delete anything.
-- Kept rows keep their numbers in later replies, so a number always means the same item.
-- If the reply also has a "Waiting on you" block, the reply answers that block, and this line is left
-  out, because one reply cannot mean two things.
-- Skip this for tables that only show data, such as a price comparison or test results. A numbered
-  table counts as one fixed block in the sentence count.
+Any table or list of items the reader might act on (tools, options, findings, files, candidates)
+has a `#` first column, starting at 1, so the reader can answer by number ("1 ok 3 ok"). Kept rows
+keep their numbers in later replies, so a number always means the same item. Never add a line
+asking which numbers to drop: the reader said on 2026-12-04 they never drop items and never want
+to be asked.
 
 ## When to break the rules
 
