@@ -121,8 +121,11 @@ front of every Playwright test run (`~/.claude/shared/pw-remote.sh npx playwrigh
 it moves only test files, so a script that calls `chromium.launch()` itself still runs here),
 because test Chrome on the Mac drove its load to 153 on 2026-12-03 and slowed every chat. The
 browsers then run on Proxmox CT 128; `~/.claude/shared/playwright-server.md` has the details. Run
-on the Mac only when the script says it cannot reach the server, for Safari or the iPhone
-Simulator, or for picture checks whose saved pictures end in `-darwin.png`.
+on the Mac only when the script says it cannot reach the server, or for picture checks whose saved
+pictures end in `-darwin.png`. Safari and iPhone checks run on the server too, as Playwright's
+WebKit at iPhone size (`devices['iPhone 15']`), not the iPhone Simulator: the user found the
+Simulator slow, Mac-bound and not true to their phone (2026-12-04). A last check on the user's own
+iPhone covers what WebKit cannot, such as video playback and the Home Assistant app's own screens.
 
 **Cheapest check first.** Run what a machine checks in seconds (unit tests, the tests for the
 files you changed, picture comparisons) before asking a model to look, then spend model review

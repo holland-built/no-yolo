@@ -35,9 +35,14 @@ suites at once ran 60-70% slower and one hung run held a helper for 2 hours):
 Only tests that use Playwright's test fixtures (`page`, `browser`) go remote. A script that calls
 `chromium.launch()` itself still runs on the Mac.
 
-**Run on the Mac instead** when the script says it cannot reach the server, for Safari or the
-iPhone Simulator, and for picture checks whose saved pictures end in `-darwin.png` (Linux renders
-fonts differently, so they would fail).
+**Run on the Mac instead** only when the script says it cannot reach the server, and for picture
+checks whose saved pictures end in `-darwin.png` (Linux renders fonts differently, so they would fail).
+
+**Safari and iPhone checks** run here too, as WebKit at iPhone size, never the iPhone Simulator
+(slow, Mac-bound, and not true to the phone, 2026-12-04). In the project's Playwright config:
+`{ name: 'iphone', use: { ...devices['iPhone 15'] } }`, then
+`pw-remote.sh npx playwright test --project=iphone`. Finish with one check on the real iPhone for
+video playback and the Home Assistant app's own screens.
 
 ## Changing the Playwright version
 
