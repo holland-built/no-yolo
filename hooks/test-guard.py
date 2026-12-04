@@ -42,6 +42,8 @@ def main():
         return
     if re.search(r"playwright\s+test\b[^|;&]*--list\b", cmd):
         return
+    # Text inside quotes (a commit message, a PR body) is not a command being run.
+    cmd = re.sub(r'"(?:[^"\\]|\\.)*"|\'[^\']*\'', '""', cmd)
     if SIMULATOR.search(cmd):
         deny("The iPhone Simulator is not used any more (slow, Mac-bound, not true to the phone). "
              "Test with Playwright WebKit at iPhone size on the test server: "
