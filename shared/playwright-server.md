@@ -4,7 +4,7 @@ Browser tests run their browsers here instead of on the Mac. Built 2026-12-03 af
 Chrome runs on the Mac drove its load average to 153 on 14 cores.
 
 - **Where:** Proxmox node `lab`, LXC **CT 128 "playwright"**, Debian 13,
-  8 cores, 12 GB memory, 30 GB disk, starts on boot.
+  12 cores, 16 GB memory (raised from 8 and 12 on 2026-12-04), 30 GB disk, starts on boot.
 - **Address:** `playwright` (the home DNS search domain completes it), a static address below the DHCP range, with A and
   PTR records on Technitium dns1 (the address itself is in the HomeSystems memory note).
 - **Login:** `ssh root@playwright` (same keys as the Proxmox host).
@@ -23,10 +23,10 @@ The script opens an SSH tunnel on a free local port and sets Playwright's own
 browsers can open the Mac's `localhost` test servers. No project code changes. SSH, not node,
 makes the connection because macOS Local Network privacy blocks node from home-network addresses.
 
-The server has 8 cores, so the script shares it out (added 2026-12-03, after two 12-browser
+The server has 12 cores, so the script shares it out (added 2026-12-03, after two 12-browser
 suites at once ran 60-70% slower and one hung run held a helper for 2 hours):
 
-- **2 runs at once** across all chats (`PW_REMOTE_SLOTS`); a third prints "waiting for a
+- **3 runs at once** across all chats (`PW_REMOTE_SLOTS`); a third prints "waiting for a
   test-server slot" and starts when one frees. Slots are locks on `~/.claude/state/pw-remote-slots/<n>.lock`, freed by macOS when a run ends.
 - **4 browsers per run** at most (`PW_REMOTE_MAX_WORKERS`); a higher `--workers` is lowered.
 - **20 minutes per run** (`PW_REMOTE_TIMEOUT_MIN`), then the whole run is stopped (exit 124).

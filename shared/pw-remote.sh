@@ -13,7 +13,7 @@
 #
 # Limits, because the server has 8 cores and runs from several chats share it (2026-12-03:
 # two 12-browser suites at once ran 60-70% slower, and one hung run held a helper 2 hours):
-#   PW_REMOTE_SLOTS (2)        runs at once across all chats; the rest wait their turn
+#   PW_REMOTE_SLOTS (3)        runs at once across all chats; the rest wait their turn
 #   PW_REMOTE_MAX_WORKERS (4)  a higher --workers / -j is lowered to this
 #   PW_REMOTE_TIMEOUT_MIN (20) the run is stopped after this many minutes
 set -euo pipefail
@@ -27,7 +27,7 @@ case "$PW_VERSION" in
   1.62.1) SERVER_PORT=3001 ;;
   *) echo "pw-remote: no test server for Playwright $PW_VERSION yet; see ~/.claude/shared/playwright-server.md to add one" >&2; exit 1 ;;
 esac
-SLOTS="${PW_REMOTE_SLOTS:-2}"
+SLOTS="${PW_REMOTE_SLOTS:-3}"
 MAX_WORKERS="${PW_REMOTE_MAX_WORKERS:-4}"
 TIMEOUT_SEC=$(/usr/bin/python3 -c 'import sys;print(max(1,int(float(sys.argv[1])*60)))' "${PW_REMOTE_TIMEOUT_MIN:-20}")
 SLOT_ROOT="${PW_REMOTE_SLOT_ROOT:-$HOME/.claude/state/pw-remote-slots}"
