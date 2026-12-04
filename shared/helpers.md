@@ -96,6 +96,11 @@ main chat when a helper reports, asks, or fails.
 
 ## When a helper reports
 
+- **A blocker that would need the user** (a token, a setting, an access change): check the
+  helper's stated cause yourself with one command first (for example, call the refused URL from
+  the test server), because on 2026-12-04 a helper's untested "needs Cloudflare Access" became a
+  token request to the user, and the API was in fact reachable. Ask the user only once the check
+  confirms it.
 - **A question:** answer it with SendMessage to that helper when the brief or the user's words
   settle it. Otherwise have the referee model pick (`AGENTS.md` §0: the user makes no choices),
   send the pick with SendMessage, and tell the user the pick in one line. Only what physically
