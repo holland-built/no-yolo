@@ -96,6 +96,10 @@ main chat when a helper reports, asks, or fails.
 
 ## When a helper reports
 
+- **Stop it once its report is in.** A helper that has reported but still shows "waiting on 1
+  shell" gets `TaskStop` straight away, because on 2026-12-04 a reported helper sat "waiting" for an
+  hour and the user hates anything stuck. Every brief also says: stop your own background commands
+  before your final report.
 - **A blocker that would need the user** (a token, a setting, an access change): check the
   helper's stated cause yourself with one command first (for example, call the refused URL from
   the test server), because on 2026-12-04 a helper's untested "needs Cloudflare Access" became a
