@@ -38,7 +38,9 @@ def main():
         return
     cmd = (data.get("tool_input") or {}).get("command") or ""
     # Reading or searching a file that mentions these words is not running them.
-    if re.match(r"\s*(cat|grep|rg|sed|head|tail|less|ls|git\s+(log|diff|show|grep))\b", cmd):
+    if re.match(r"\s*(cat|grep|rg|sed|head|tail|less|ls|echo|git)\b", cmd):
+        return
+    if re.search(r"playwright\s+test\b[^|;&]*--list\b", cmd):
         return
     if SIMULATOR.search(cmd):
         deny("The iPhone Simulator is not used any more (slow, Mac-bound, not true to the phone). "
