@@ -12,6 +12,7 @@ import sys
 
 STARTED = re.compile(r"Command running in background with ID: (\w+)|Async agent launched successfully"
                      r"[\s\S]{0,400}?agentId: (\w+)")
+RESUMED = re.compile(r'"resumedAgentId":\s*"(\w+)"')
 ENDED = re.compile(r"<task-id>(\w+)</task-id>[\s\S]{0,600}?<status>(completed|failed|killed|stopped)</status>")
 
 
@@ -55,6 +56,9 @@ def main():
                 t = text_of(entry)
                 for a, b in STARTED.findall(t):
                     started.add(a or b)
+                for tid in RESUMED.findall(t):
+                    started.add(tid)
+                    ended.discard(tid)
                 for tid, _ in ENDED.findall(t):
                     ended.add(tid)
                 if entry.get("type") == "assistant" and t.strip():
