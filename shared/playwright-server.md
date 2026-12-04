@@ -22,7 +22,15 @@ The script opens an SSH tunnel on a free local port and sets Playwright's own
 `PW_TEST_CONNECT_WS_ENDPOINT` and `PW_TEST_CONNECT_EXPOSE_NETWORK=<loopback>`, so the remote
 browsers can open the Mac's `localhost` test servers. No project code changes. SSH, not node,
 makes the connection because macOS Local Network privacy blocks node from home-network addresses.
-Several runs at once are fine; each gets its own tunnel.
+
+The server has 8 cores, so the script shares it out (added 2026-12-03, after two 12-browser
+suites at once ran 60-70% slower and one hung run held a helper for 2 hours):
+
+- **2 runs at once** across all chats (`PW_REMOTE_SLOTS`); a third prints "waiting for a
+  test-server slot" and starts when one frees. Slots are locks on `~/.claude/state/pw-remote-slots/<n>.lock`, freed by macOS when a run ends.
+- **4 browsers per run** at most (`PW_REMOTE_MAX_WORKERS`); a higher `--workers` is lowered.
+- **20 minutes per run** (`PW_REMOTE_TIMEOUT_MIN`), then the whole run is stopped (exit 124).
+  A full Wayfinder suite takes 5-9 minutes, so raise it only for a known longer suite.
 
 Only tests that use Playwright's test fixtures (`page`, `browser`) go remote. A script that calls
 `chromium.launch()` itself still runs on the Mac.
