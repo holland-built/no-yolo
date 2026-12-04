@@ -53,8 +53,9 @@ The server and the project must use the same Playwright version. When a project 
 ssh root@playwright /root/playwright-update.sh 1.60.0
 ```
 
-Projects on different versions at the same time: run a second container on port 3001 and pass
-that port through a copy of the script.
+Each version runs as its own container: `playwright` (1.59.1, port 3000) and `playwright-1.62.1`
+(port 3001). `pw-remote.sh` reads the project's `@playwright/test` version and picks the port from
+its `case` list; add a line there when you start a container for a new version.
 
 Proven 2026-12-03: Wayfinder `e2e/account-menu.spec.ts`, 7 passed in 32 s, no test Chrome
 started on the Mac.

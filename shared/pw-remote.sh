@@ -19,6 +19,14 @@
 set -euo pipefail
 
 HOST="${PW_REMOTE_HOST:-playwright}"
+# One server per Playwright version, because client and server must match. Add a version here
+# after starting its container (playwright-server.md, "Changing the Playwright version").
+PW_VERSION=$(node -p 'require("@playwright/test/package.json").version' 2>/dev/null || true)
+case "$PW_VERSION" in
+  1.59.1|"") SERVER_PORT=3000 ;;
+  1.62.1) SERVER_PORT=3001 ;;
+  *) echo "pw-remote: no test server for Playwright $PW_VERSION yet; see ~/.claude/shared/playwright-server.md to add one" >&2; exit 1 ;;
+esac
 SLOTS="${PW_REMOTE_SLOTS:-2}"
 MAX_WORKERS="${PW_REMOTE_MAX_WORKERS:-4}"
 TIMEOUT_SEC=$(/usr/bin/python3 -c 'import sys;print(max(1,int(float(sys.argv[1])*60)))' "${PW_REMOTE_TIMEOUT_MIN:-20}")
@@ -65,7 +73,7 @@ PORT=$(/usr/bin/python3 -c 'import socket;s=socket.socket();s.bind(("localhost",
 
 /usr/bin/ssh -q -o BatchMode=yes -o ExitOnForwardFailure=yes -o ConnectTimeout=8 \
   -o ServerAliveInterval=15 -o ServerAliveCountMax=3 \
-  -o StrictHostKeyChecking=accept-new -N -L "localhost:${PORT}:localhost:3000" "root@${HOST}" &
+  -o StrictHostKeyChecking=accept-new -N -L "localhost:${PORT}:localhost:${SERVER_PORT}" "root@${HOST}" &
 TUNNEL=$!
 cleanup() {
   kill "$TUNNEL" 2>/dev/null || true
