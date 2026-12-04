@@ -15,10 +15,10 @@ checking"). This table is the one place for model, effort and time limit; skills
 | Job | Who | Effort | Time limit (min) |
 |---|---|---|---|
 | Build, when the pick is Claude | Claude helper in its own copy (`helpers.md`), session model | session default | small fix 20, normal 25, new server piece 35 |
-| Build, when the pick is Codex | `gpt-6-astra`, command below with `--sandbox workspace-write -C <copy>` and `CODEX_TIME_LIMIT_MINUTES` set | medium | same as above |
+| Build, when the pick is Codex | `gpt-6-astra`, command below with `--sandbox workspace-write -C <copy>` and `CODEX_TIME_LIMIT_MINUTES` set | xhigh | same as above |
 | Check list before building, final diff review, routine second opinion | the side that is not building: `gpt-6.1-sol` (command below) when Claude builds; a Claude helper when Codex builds | medium | 15 |
 | Design, thinking a problem through, big-job plan, referee for any choice | Fable: Agent tool, `subagent_type: "Plan"`, `model: "fable"` (this rule authorises it) | medium; low for a step check | 15 |
-| Structure, speed, computer use, spreadsheets; second big-job planner | `gpt-6-astra` | medium | 15 |
+| Structure, speed, computer use, spreadsheets; second big-job planner | `gpt-6-astra` | xhigh | 15 |
 | Read and report (search, list, count, check a fact) | Haiku: Agent tool, `model: "haiku"`; a stronger model checks its result; never work that writes or unclear work, because a cheaper model guesses at a gap instead of asking | low | 10 |
 | Research or diagnosis | either side, the one not building | medium | 15 |
 
@@ -56,7 +56,8 @@ what you had not decided.
 
 ## Effort
 
-`medium` is the default, never `max`. Reach for a sharper prompt before more effort; the Codex
+`medium` is the default, never `max`. Astra is the exception: it runs at `xhigh` for every job except
+the narrow step check (low), because the owner said on 2026-12-03 "use astra xhigh" for the work to come. Reach for a sharper prompt before more effort; the Codex
 plugin's own advice is to tighten the prompt and the checks first. Go to `high` once, and only
 when a tightened prompt has also stalled (the same call failing twice, or two fixes in a row
 leaving the tests red) on a hard bug or a design that would be costly to undo, because routine
@@ -81,7 +82,7 @@ three models look at it at different points:
 
 | When | Who | Effort | Job |
 |---|---|---|---|
-| Before any work | Fable and Astra, briefed separately | medium | Each returns its own plan; where they differ is what is still undecided |
+| Before any work | Fable (medium) and Astra (xhigh), briefed separately | as named | Each returns its own plan; where they differ is what is still undecided |
 | After each major step | Fable or Astra, taking turns | low | One narrow question, below |
 | After the last change | the reviewer | medium | Review the final diff |
 
