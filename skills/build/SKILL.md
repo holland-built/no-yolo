@@ -23,9 +23,9 @@ of technical options that only a programmer could judge. The user can say what m
 criteria first, as plain sentences such as "Works without a network". Choose them yourself and
 mark which are must-haves, then show them to the user without waiting for approval, because a pick
 that wins two small criteria can still fail the one that matters. Use the user's own criteria word
-for word when they give any. Then brief Fable and Astra separately on the same job, in one message so they run at the same time, and
-criteria. Each returns its own best approach in plain words, plus how it does against each
-criterion. Neither sees the other's answer, so neither anchors on it.
+for word when they give any. Then brief Fable and Astra separately on the same job and the same
+criteria, in one message so they run at the same time. Each returns its own best approach in plain
+words, plus how it does against each criterion. Neither sees the other's answer, so neither anchors on it.
 
 Fable is the Agent tool with `subagent_type: "Plan"`, `model: "fable"` and `effort: "medium"`,
 which cannot edit files. Astra is the `codex exec` form below with `-c model=gpt-6-astra`.
@@ -45,7 +45,7 @@ Skip the two-model step on the fast lane, and when only one approach is sensible
 not big; a big build always gets both plans. The check on
 the chosen approach still runs on a single approach, because it is the safety floor.
 
-**A mockup the user picked is the settled approach.** When a new page's look is unsettled, run
+**A picked mockup is the settled approach.** When a new page's look is unsettled, run
 `site-design` before the two plans; the variant the referee picks, shown to the user, is this
 mockup. What it should look like and do is then settled, so skip the two plans and the Codex attack on the approach below: on the
 interview-density build (2026-11-15) the two plans took ten minutes and agreed with the mockup.
@@ -80,21 +80,23 @@ builder never reviews its own work.
 the chosen approach even after the two-model step above, because there the two sides propose and
 never attack each other:
 
-Write the chosen approach in full to `/tmp/build-approach.md` with the Write tool first. Free
-text goes in a file, never inside the quoted prompt, because a backtick or `$(...)` in it would run
-in the shell, and `codex-exec.py` gives Codex no stdin to pass it through.
+Write the chosen approach in full to `<work>/build-approach.md` with the Write tool first. `<work>`
+here and below is a new folder for this run (the session's scratchpad when the system prompt names
+one), written out as a full path, because two chats using the same fixed file name overwrite each
+other. Free text goes in a file, never inside the quoted prompt, because a backtick or `$(...)` in
+it would run in the shell, and `codex-exec.py` gives Codex no stdin to pass it through.
 
 ```bash
 python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
   -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  "Read the approach at /tmp/build-approach.md. What would make this the wrong approach? Concrete failure cases, not style." < /dev/null
+  "Read the approach at <work>/build-approach.md. What would make this the wrong approach? Concrete failure cases, not style." < /dev/null
 ```
 
 `< /dev/null` is required. Empty output means it failed, not that it agreed. Use a stronger
 model only when undoing the decision later would mean rewriting rather than editing.
 
 **Codex writes the checks before the code exists**, in the same message as the call above, and
-also when a picked mockup skipped that call (then write the approach to `/tmp/build-approach.md`
+also when a picked mockup skipped that call (then write the approach to `<work>/build-approach.md`
 first, as above, so the list is not built from a missing or old file). The model that writes the code also writes its
 tests, so its blind spots land in both; a list from another model, written before the build, is a
 verifier the build did not shape. Skip it on the fast lane, where the rough version is the question.
@@ -102,7 +104,7 @@ verifier the build did not shape. Skip it on the fast lane, where the rough vers
 ```bash
 python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
   -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  "Read the approach at /tmp/build-approach.md and the acceptance criteria in <path to PLAN.md>. List the checks this work must pass before it counts as done: behaviours and edge cases, one plain line each, no test code. Mark the ones a runnable check (test, screenshot compare, template render) can prove." < /dev/null
+  "Read the approach at <work>/build-approach.md and the acceptance criteria in <path to PLAN.md>. List the checks this work must pass before it counts as done: behaviours and edge cases, one plain line each, no test code. Mark the ones a runnable check (test, screenshot compare, template render) can prove." < /dev/null
 ```
 
 Put the list in `PLAN.md`, then turn each check a new automated test can prove into a test, one at a time:
@@ -132,7 +134,7 @@ does not will suggest more.
 
 New files are invisible to `git diff` until marked, so mark them first, and check the diff file
 is not empty before sending it. Write the intent, what is out of scope and the check list from
-`PLAN.md` (none on the fast lane) to `/tmp/build-review-brief.md` with the Write tool, for the
+`PLAN.md` (none on the fast lane) to `<work>/build-review-brief.md` with the Write tool, for the
 same shell reason as above. Over about 400 lines, split the diff by file or by step and send one
 call per part, because a reviewer cannot hold a big diff in one read and misses things. If
 `codex` is missing or fails, say "Codex review: couldn't tell" and why, and finish without it —
@@ -140,10 +142,10 @@ never report a review that did not happen.
 
 ```bash
 git add -N .
-git diff <base> > /tmp/build-review.diff
+git diff <base> > <work>/build-review.diff
 python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
   -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  "Read the brief at /tmp/build-review-brief.md (intent, out of scope, checks it must pass), then review the diff at /tmp/build-review.diff. Only defects that would crash it or make it do the wrong thing in the intended case, and code the intent does not need. Also name each check in the brief, or obvious case, that no test covers, looking at the tests in the repo, not only those in the diff. Where the plan says nothing, judge by what a reasonable person using it would expect; silence is not permission. Ignore style. Label each blocker, should or nit. None is a valid answer. End with a Set aside list: one line per behaviour you chose not to judge as out of scope." < /dev/null
+  "Read the brief at <work>/build-review-brief.md (intent, out of scope, checks it must pass), then review the diff at <work>/build-review.diff. Only defects that would crash it or make it do the wrong thing in the intended case, and code the intent does not need. Also name each check in the brief, or obvious case, that no test covers, looking at the tests in the repo, not only those in the diff. Where the plan says nothing, judge by what a reasonable person using it would expect; silence is not permission. Ignore style. Label each blocker, should or nit. None is a valid answer. End with a Set aside list: one line per behaviour you chose not to judge as out of scope." < /dev/null
 ```
 
 The Set aside list is there so nothing is dropped silently; read it, and judge anything on it that
@@ -221,10 +223,9 @@ Keep `DISABLE_TELEMETRY=1` and leave app and customer names out of the search, b
 otherwise reports searches to Google. Skip it for backend work and text-only edits. The user never
 has to ask for this, and the reply does not mention it unless a guide changed what they will see.
 
-**A brand-new web app starts on Astryx, without asking.** The user likes how it looks, and its
+**A brand-new web app starts on Astryx with the house theme, without asking** (colours and corner sizes are in `~/.claude/shared/AGENTS.md`: Apple-Linear colours and Inter, light and dark). The user likes how it looks, and its
 ready-made tables, forms and chat screens cost far fewer tokens than writing them. Use React 19 or
-later, keep the `frontend-design` pass, and give the app its own theme so it does not look like
-every other Astryx app. The version script picks the newest release at least a week old, because
+later, keep the `frontend-design` pass, and give the app the house theme from that file instead of the default Neutral look. The version script picks the newest release at least a week old, because
 Astryx is in beta and ships often.
 
 ```bash

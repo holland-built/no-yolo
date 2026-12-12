@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (Bash): keep browser tests off the Mac, and no tests on an overloaded Mac.
+"""Claude/Codex PreToolUse hook (Bash): keep browser tests off the Mac; no tests at high load.
+
+Codex CLI 0.172.0 normalizes shell/exec_command to Bash + tool_input.command,
+just like Claude, and accepts the same hookSpecificOutput deny response below.
+See https://developers.openai.com/codex/hooks (PreToolUse and Tool coverage).
 
 Added 2026-12-04 after test browsers, two booted iPhone Simulators and builders drove the Mac's
 load to 260-590 and it crashed. Denies, with the way to do it instead:
@@ -36,7 +40,14 @@ def main():
         data = json.load(sys.stdin)
     except ValueError:
         return
-    cmd = (data.get("tool_input") or {}).get("command") or ""
+    if not isinstance(data, dict):
+        return
+    tool_input = data.get("tool_input")
+    if not isinstance(tool_input, dict):
+        return
+    cmd = tool_input.get("command")
+    if not isinstance(cmd, str):
+        return
     # Reading or searching a file that mentions these words is not running them.
     if re.match(r"\s*(cat|grep|rg|sed|head|tail|less|ls|echo|git|ps|pgrep|pkill|kill)\b", cmd):
         return

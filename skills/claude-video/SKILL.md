@@ -9,11 +9,11 @@ Ingest a YouTube video into `~/AI/Knowledge Base`.
 
 ## Modes
 
-- **watch** (default) — full ingest: raw transcript + wiki source page + topic updates + index + log.
+- **watch** (default) — full ingest: raw transcript + wiki source page + topic updates + log.
 - **just watch** — read the transcript and summarise in chat. The vault ends the run exactly
   as it started. Use when the user says "just watch" or "don't save".
 
-Ask which only if genuinely unclear. A bare URL means full ingest.
+A bare URL, or a request that names no mode, means full ingest.
 
 If the request has no YouTube link, reply only by asking for it, and mention that adding "just
 watch" skips saving. Run nothing until the link arrives, because every step below needs it. The
@@ -35,7 +35,7 @@ Prefer real captions. Only fall back to Whisper if there are none — it is slow
 log records which was used. Needs `yt-dlp` (`brew install yt-dlp`).
 
 ```bash
-cd /tmp
+cd "<work>"   # a new folder for this run: the session's scratchpad when there is one
 yt-dlp --skip-download --print "%(title)s\n%(channel)s\n%(upload_date)s\n%(duration)s\n%(id)s" "<URL>"
 yt-dlp --skip-download --print "%(description)s" "<URL>"
 yt-dlp --skip-download --write-auto-subs --write-subs --sub-lang "en.*" --sub-format vtt -o "%(id)s" "<URL>"
@@ -152,6 +152,6 @@ python3 ~/.claude/skills/claude-video/prune_stale.py "$HOME/AI/Knowledge Base"
 python3 ~/.claude/skills/claude-video/prune_stale.py "$HOME/AI/Knowledge Base" --apply
 ```
 
-## Cleanup
+## Working files
 
-Delete the `/tmp` vtt/mp3/txt working files when done.
+Leave the vtt, mp3 and txt files in `<work>`; they need no delete step.

@@ -194,8 +194,8 @@ Run the `humanizer` skill on all the prose, because a README that reads like a c
 non-programmer reader in the first paragraph. Em dashes are the tell the user notices first, so
 none survive.
 
-Ask Codex to review the README and the diff before the final push, using the command in
-`~/.claude/CLAUDE.md`. A model is a poor judge of its own work, and a public repo is expensive
+Ask Codex to review the README and the diff before the final push, using the reviewer command in
+`~/.claude/shared/codex.md`. A model is a poor judge of its own work, and a public repo is expensive
 to fix after the fact. If `codex` is not installed, skip it and say so once. If you are Codex, skip
 it too and say so once, because reviewing your own work is the thing this step exists to avoid.
 

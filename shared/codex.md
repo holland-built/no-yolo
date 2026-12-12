@@ -70,8 +70,10 @@ search or a missing network is a blocker to clear, not a reason for more effort.
 ## Time limits
 
 The owner does not want to wait all day, so every call and every helper gets a hard limit from the
-table above. Codex calls stop at `CODEX_TIME_LIMIT_MINUTES` (default 15); Claude helpers cannot be
-stopped from outside, so they alert instead. From a finding to live is about 45 minutes. A builder
+table above. Codex calls stop at `CODEX_TIME_LIMIT_MINUTES` (default 15); Claude helpers must stop
+themselves at their brief's deadline (`helpers.md`, "Writing each brief"). The watchdog cannot
+stop an in-process helper from outside its chat, so it alerts the main chat to use `TaskStop` if
+the helper overruns. From a finding to live is about 45 minutes. A builder
 that runs out of time leaves its work uncommitted: commit what passes its tests, ship that, and give
 the rest to a fresh builder (2026-12-03: the media builder hit 15 minutes with the code done).
 

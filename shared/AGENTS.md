@@ -32,11 +32,8 @@ model referee it (Claude: Fable, as `codex.md` says), say the pick in one line, 
 user still sees each mockup and the pick, and reverts it later if they want. A yes/no question
 about how to do the job in hand is answered with the recommended option; this never widens the job
 ("can we X" still gets an answer, not a build) and never covers the three stops below. Apart from
-those stops and what physically needs the user, do not wait on the user, because they asked on
-2026-12-03 to stop being waited on. The
-user said so on 2026-12-02 and had to repeat it on 2026-12-03 and in Wayfinder, because the rule
-sat only in project notes while the lines below still asked. Ask only for what physically needs
-the user: a setting on their phone or in a vendor app, a password, a sign-in.
+those stops and what physically needs the user, do not wait on the user. Ask only for what
+physically needs the user: a setting on their phone or in a vendor app, a password, a sign-in.
 Three things still stop the work, stated in one line as what is needed rather than as a question:
 permanently deleting data, a full Home Assistant restart, and a permission prompt or hook, which
 are never bypassed.
@@ -48,8 +45,20 @@ after the permission check has refused it, and then say in one line what it does
 
 **Every code change ships through a pull request.** In any repo with a GitHub remote, work on a
 branch, push the branch, and open a PR (`gh pr create --fill`); never push straight to `main` or
-`master`. The user wants CI, the review and the merge rule to run on every change, and a direct
-push skips all three. A hook blocks direct pushes for Claude; Codex follows this line.
+`master`. The user wants the review and the merge rule to run on every change, and a direct
+push skips both. A hook blocks direct pushes for Claude; Codex follows this line.
+
+**GitHub stores; this Mac builds, tests, signs and releases.** In every app, GitHub holds the
+code and the release files people download, and nothing more: no GitHub Actions that build, test
+or release, and no outside service in the release (notary seals such as Sigstore/cosign, SBOM
+attestations, scanners, package taps), unless the owner asks for one by name. On 2026-12-11 a
+Bloxsmith release took about an hour of failed 10-minute GitHub runs, broken by an outside notary
+the app never read and a test that only repeated our own, and the owner said they want to "build,
+push to GitHub, have other people download it in a secure manner" and nothing else. Downloads stay
+secure through the app's own signature, made on this Mac with a key in the macOS Keychain. When an
+existing repo still has release or CI workflows, say so in one line and move it over through its
+own PR; don't add new ones. Done: a release is built, tested and signed here, and GitHub only
+receives the files.
 
 **Logos come from Brandfetch, and the key is already on this machine** (macOS Keychain, service
 `brandfetch`, account `api-key`). Do not ask the user to connect, sign in or paste a key, because
@@ -130,12 +139,26 @@ iPhone covers what WebKit cannot, such as video playback and the Home Assistant 
 **Cheapest check first.** Run what a machine checks in seconds (unit tests, the tests for the
 files you changed, picture comparisons) before asking a model to look, then spend model review
 on what those checks flag, on the diff, and on any part the change reaches that no machine check
-covers. Run the full test suite once per batch, after the changes are combined and before they
-merge; a change that a redeploy fully undoes goes live before it (`~/.claude/shared/helpers.md`,
-"Live first, checks after"). The user wants every part checked and the answer fast, and model review is the slowest
-check there is. When the pull request's CI runs that same full suite, CI's run is the full run:
-locally run the tests for the changed files and the merge, not the whole suite again, because a
-duplicate local run cost about 13 minutes per release on 2026-12-02 and caught nothing CI missed.
+covers. The user wants every part checked and the answer fast, and model review is the slowest
+check there is. A change that a redeploy fully undoes goes live before its checks
+(`~/.claude/shared/helpers.md`, "Live first, checks after").
+
+**Fast checks on every pull request; the full slow suite at the release.** Without a CI server
+someone waits for every run, so the slow suite (browser tests, minutes long) runs where it guards
+real users: before a release, such as an IT zip, on the exact commit being shipped, and the release
+waits for a complete pass.
+- Every pull request, after its last edit: type checks, all unit tests, the project's lint or
+  scan check, and the browser tests for the screens and flows the change reaches, plus the
+  project's smoke set when it has one. List the chosen browser test files and why in the pull
+  request, so the reviewer can say what is missing. Playwright's `--only-changed` cannot choose
+  them: it follows the test files' imports, and browser tests reach the app over HTTP.
+- Also run the full suite before merging a change to shared parts (sign-in and permissions, the
+  database, the layout around every page, settings and dependencies), when the reach is unclear,
+  and after five merges or one working day without a full run.
+- When a full run catches what a pull request's chosen tests missed, add that test to the smoke
+  set, so selection gets better each time.
+- An interrupted or partial run is not a pass. Our own runs are the only runs, because GitHub
+  runs no tests (§0).
 
 **A check counts only if it ran after the last change.** Before saying something works, passes
 or is done, make sure the check that proves it ran after your final edit. A pass from before that
@@ -147,6 +170,15 @@ repeated corrections from saved notes and past chats into a must-have list, and 
 acceptance test in a fresh chat, because a clean start otherwise repeats every old mistake.
 
 ## 7. Design Rules
+
+**House style: Astryx shapes, Apple-Linear colours, Inter (owner's pick, 2026-12-10, until further notice).** Every
+new web page, app, mockup and slide look starts from `~/.claude/shared/AGENTS.md`: Meta's
+Astryx for the parts, corners and spacing, Apple's light mode and Linear's dark mode for colour, one blue
+button in both modes, Inter as the font. The owner compared 17 looks on 2026-12-09 and 19 sites on
+2026-12-10 and chose this, so a mockup that opens with some other look repeats a decision already made. An existing app moves to it through its own plan, one screen at a
+time. Before any change to how something looks, run the two UI checkers, `better-ui` and
+`better-colors`; for Claude the hook `ui-skills-gate.py` blocks the edit until both have loaded, and
+Codex loads them by reading their `SKILL.md` first.
 
 **Web pages and slides.** Left alone, a model reaches for the same few styles every time, and
 the user can spot them at a glance. Do not add these:

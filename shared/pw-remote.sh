@@ -16,6 +16,13 @@
 #   PW_REMOTE_SLOTS (3)        runs at once across all chats; the rest wait their turn
 #   PW_REMOTE_MAX_WORKERS (4)  a higher --workers / -j is lowered to this
 #   PW_REMOTE_TIMEOUT_MIN (20) the run is stopped after this many minutes
+# After a timeout: rerun with --last-failed, then split leftover test files across up to
+# 3 test-server slots. Use --timeout=60000 --retries=0, count failures across runs, and stop
+# and report after the same test fails twice. Keep the last-run report for --last-failed;
+# use explicit file lists and separate output folders for simultaneous leftover runs.
+# Stay inside the helper's own time limit; hand unfinished tests back when it expires.
+# Deploy changes to this file by writing a new file and os.replace, so running shells
+# finish reading their original copy.
 set -euo pipefail
 
 HOST="${PW_REMOTE_HOST:-playwright}"
@@ -120,6 +127,10 @@ while True:
         now = time.time()
         if not timed_out and now >= deadline:
             print(f"pw-remote: stopped after {label} min (PW_REMOTE_TIMEOUT_MIN)", file=sys.stderr)
+            print("pw-remote: rerun with --last-failed; split leftover files across up to 3 slots "
+                  "with separate output folders. Use --timeout=60000 --retries=0; after the "
+                  "same test fails twice, stop and report it. Keep within the helper deadline.",
+                  file=sys.stderr)
             timed_out = True
             group(signal.SIGTERM)
             stopping_since = stopping_since or now

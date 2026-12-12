@@ -75,9 +75,9 @@ on the table. Example: "Change the button to blue" becomes "More people should n
 sign-up button. One idea is making it blue; suggest others and recommend one."
 
 **Plan on a page when there are several decisions.** When the ask leaves more than about three
-real choices open (layout, audience, scope, tools), the rewrite asks Claude to put its questions
-and mock-ups of the options on one published artifact the user can comment on, before building.
-Reacting to a picture is easier than describing a preference. One quick question stays in chat,
+real choices open (layout, audience, scope, tools), the rewrite asks Claude to put mock-ups of the
+options on one page, with its pick marked and the reason beside it, before building. Reacting to a
+picture is easier than describing a preference. One small choice stays in chat as a stated pick,
 because a page costs more tokens than it saves there.
 
 **Say what to lean toward.** When the ask has a trade-off that the user's CLAUDE.md does not
@@ -118,8 +118,8 @@ a page that fell short never reads as finished. Allow 1 round for a small fix, u
 page or document, and up to 5 only when the user says "go all out", because rounds spend their
 usage limit. Skip this for asks with a plain right answer, such as a bug fix or a lookup, where a
 test already says whether it worked. If Codex is unavailable, say the work was not scored. When
-the job compares mockups, scoring starts on the one the user picks, because a score on the options
-would steer a choice that belongs to the user, and the `site-design` review gives none.
+the job compares mockups, scoring starts on the one that was picked, because a score on the options
+would steer the pick, and the `site-design` review gives none.
 
 **Tighten the contract.** Add only the lines the ask needs. When it mixes unrelated jobs, split them
 and run them in order, because each job then gets its own finish line. When the form of the answer
@@ -141,9 +141,9 @@ for itself when to stop.
 
 ## Missing information
 
-When the answer to something would change the rewrite, ask in the output style's Waiting on you block: at most two
-questions, each with a recommended option first. For anything smaller, pick the likely answer and
-state it as an assumption in the rewrite, where the user can correct it.
+When the answer to something would change the rewrite, pick the likely answer and state it as an
+assumption in the rewrite, where the user can correct it. Ask only for what only the user can
+supply, such as a password or a sign-in.
 
 If the ask is already clear, say so in one line and run it as written. A rewrite for its own sake
 wastes the user's time.

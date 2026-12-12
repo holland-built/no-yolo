@@ -56,7 +56,7 @@ stopped.
 ## Then print the paste block
 
 The user starts the next session by pasting, so end by printing exactly this in the chat, with
-nothing after it:
+nothing after it but the output style's end banner:
 
 ```
 ────────── COPY FROM HERE ──────────

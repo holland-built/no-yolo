@@ -13,14 +13,16 @@ Adapted from Otabek Abdiraimov's dashboard-design skill (MIT, see `LICENSE`), wi
 
 ## The owner's picks
 
-The owner compared the author's style with their own design system's, option by option in light and dark, and chose the author's on every one.
+**The house style sets colours, font and corners** (`~/.claude/shared/AGENTS.md`), on dashboards as everywhere else. The picks below set layout and behaviour.
+
+The owner compared the author's style with their own design system's, option by option in light and dark, and chose the author's layout and behaviour.
 These five choices override the banned-style list (kept in `~/.claude/shared/AGENTS.md`, read by both Claude and
 Codex) for dashboards only, because the owner chose them knowing each was on that list. The rest of the list, and
 the whole list everywhere outside dashboards, still holds.
 
 | Choice | What it means |
 |---|---|
-| Page and cards | The author's look: soft page (warm off-white in light, near-black in dark), cards with a hairline border, generous round corners and one faint shadow |
+| Page and cards | House greys for the page, cards with a hairline edge and the house corners, no shadow |
 | Toolbar | The author's pill group: range, filter, and an "updated" pill with a live dot |
 | Selected item | The author's soft tinted fill with a faint ring, on tiles and in menus |
 | Words on screen | The author's wordless rule: a number, a unit and one- or two-word labels on screen; every explanation in a tip |
@@ -63,10 +65,10 @@ Before any UI, write the screen's one question, the three to six numbers that an
 ("subnet above 90% used", "DNS server down over 5 minutes") and the action for each. These are what the QA pass
 checks against, so without them there is nothing to verify.
 
-The owner decides by looking. When the look of a screen is still open, show two or three versions on the real
-page before building one for good, as the site-design skill describes, using real data where the page has it and
-representative data where it doesn't. A fix inside a direction the owner already picked needs no new round. Keep
-any plan to three plain steps.
+When the look of a screen is still open, show two or three versions on the real page before building
+one for good, as the site-design skill describes, and the referee model picks. Use real data where the
+page has it and representative data where it doesn't. A fix inside a direction already picked needs no
+new round. Keep any plan to three plain steps.
 
 Design every state: loading, stale (old data dimmed while new loads), error (one note per page), empty, tiny data,
 and both themes. A layout that works full of data often breaks empty.
@@ -88,4 +90,4 @@ Done is a screen where:
   lands on the problem;
 - screenshots at 1440 and 375 wide, in light and dark, were looked at, not only taken;
 - every tip opens on hover, focus and tap;
-- when the look was open, the owner picked a version from two or three shown on the real page.
+- when the look was open, two or three versions were shown on the real page and the referee's pick was named.

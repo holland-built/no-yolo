@@ -49,6 +49,9 @@ STOP_GATE_MARKER = "Run a stop-gate review of the previous Claude turn."
 
 # Claude helpers: helper-stamp.py (SubagentStart/SubagentStop hooks) writes one file per running
 # helper; its brief's "Time limit: N minutes" line sets the limit, DEFAULT_HELPER_MINUTES otherwise.
+# These are in-process Agent tasks, not separate PIDs. Claude's TaskStop uses its live task
+# registry; `claude stop` stops a whole background session, not one of these helpers. Keep the
+# watchdog advisory and require the self-stop deadline in helpers.md instead of killing the chat.
 HELPER_DIR = os.path.join(HOME, ".claude/state/helpers")
 DEFAULT_HELPER_MINUTES = 20
 HELPER_FORGET_HOURS = 24
@@ -255,7 +258,8 @@ def check_helpers(state, now, args):
         folder = os.path.basename(stamp.get("cwd") or "") or "a chat"
         title = "Helper ran past its time limit"
         message = (f"A helper in {folder} has run {minutes:.0f} min, past its {limit}-min limit. "
-                   "The main chat should stop waiting on it and move on.")
+                   f"The main chat should TaskStop helper {agent_id}, collect its partial work "
+                   "and move on.")
         if args.dry_run:
             print(f"[helper overdue] {agent_id}: {message}")
             continue

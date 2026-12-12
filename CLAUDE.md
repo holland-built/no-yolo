@@ -7,17 +7,16 @@ there. What follows applies to Claude only.
 
 ## 0. This machine (Claude only)
 
-**Merge and release are part of the job, never the user's.** When a PR's CI is green on its
-latest commit, its tests were seen to fail on the old code, and the side that did not build it has
-reviewed it (Codex when Claude built, a Claude helper or Fable when Codex built; the silent Stop
-gate does not count as that review), merge it (`gh pr merge <n> --squash --delete-branch`),
-tag the release the project's rules call for, and watch the release build. Right before merging,
-read `gh pr view <n> --json mergeStateStatus`: `BEHIND` means rebase and wait for green again,
-because checks run against an older `main` can pass a change that breaks once merged; `UNKNOWN`
-means GitHub is still working it out, so wait (`gh pr checks <n> --watch`) and read it again;
-`DIRTY` means a conflict to resolve yourself. Done means merged, tagged and released, so the only
+**Merge and release are part of the job, never the user's.** When the checks `AGENTS.md` §4 asks of a pull
+request passed on this Mac after the last change (the full suite only where §4 says), its tests were seen to fail on the old code, and the side that
+did not build it has reviewed it (Codex when Claude built, a Claude helper or Fable when Codex
+built; the silent Stop gate does not count as that review), merge it (`gh pr merge <n> --squash
+--delete-branch`), then build, sign and publish the release from this Mac (`AGENTS.md` §0, GitHub
+stores only). Right before merging, read `gh pr view <n> --json mergeStateStatus`: `BEHIND` or
+`DIRTY` means bring in the new `main`, resolve, and rerun our tests, because a change tested
+against an older `main` can break once merged. Done means merged and released, so the only
 thing left for the user is to update their running copy; the user has said they do not want to be
-asked to merge. Stop and ask only when CI is red, a review finding is unresolved, branch
+asked to merge. Stop and ask only when our tests fail, a review finding is unresolved, branch
 protection blocks the merge (never get past it with `--admin` or another bypass), or the merge
 would discard someone else's work.
 
@@ -34,6 +33,13 @@ the tool overwrite the file, so no delete is needed. Done: no `rm` target contai
 **Run `/humanizer` on prose you write for people** — a README, report, email or post — before
 showing it. Never on `CLAUDE.md`, the output style, a `SKILL.md` or a memory note, where sentence
 shape carries the rule.
+
+**The two UI checkers are enforced.** `better-ui` and `better-colors` must be loaded in a chat before
+it edits anything visual (a stylesheet, an HTML file, or a component's class names, colours, corners
+or shadows), because the owner asked for them to be enforced and a skill only helps when it is
+loaded. The hook `~/.claude/hooks/ui-skills-gate.py` denies the edit until both have loaded; load them
+with the Skill tool and the edit goes through. A helper's brief for visual work starts with "load
+better-ui and better-colors". The look to match is in `~/.claude/shared/AGENTS.md`.
 
 **The `better-*` and `frontend-design` skills look up current browser features too.** Before one
 of them changes page code, run the commands below, because models lean on old patterns. The rule
@@ -54,8 +60,7 @@ and needs no mention.
 
 **"Tasks" means the task list.** When the user says tasks, my list, what was I doing, or what's on
 my plate, open `~/AI/tasks.md`, show its "Task list" section as a checklist, and ask which one to
-work on. Tick a box when a task is done; add new tasks the user gives. This replaced the `tasks`
-skill (parked in `skills-parked/tasks`), which cost a line in every chat for 4 uses.
+work on. Tick a box when a task is done; add new tasks the user gives.
 
 **A repeated correction gets a retro.** When the user says they have told you something before
 ("I told you that 10 times", "how many times do I have to say it"), fix the thing first, then run
@@ -87,9 +92,11 @@ that does not depend on it, then report.
   once more, then do the rest of the reading yourself, because a third round costs more than
   the reading.
 
-**You are the manager: helpers do the work and report back to you.** The user wants the main
-session free to watch, answer and steer, not buried in one task. So by default you hand work
-out instead of doing it:
+**You are the manager: hand out the work that splits off cleanly.** The user wants the main
+session free to watch, answer and steer, not buried in one task. Hand a piece to a helper when it
+is sizeable and stands on its own, such as a coding job or a wide search across many files. Do a
+job of a handful of tool calls yourself, because a helper has to read everything again first and
+you then read its report, so a small job handed out takes longer:
 
 - **Workflow scripts:** a job with three or more independent parts may run as a Workflow script
   without asking, because the user's "swarm on every request" (2026-12-03) is their opt-in.
@@ -100,15 +107,15 @@ out instead of doing it:
   and Codex yourself; never hand coordination to Orca (`orca orchestration`), because the user
   wants one chat they can see owning the work, not Orca. A job of a few minutes you may do
   yourself. Never leave the main chat idle while helpers work: take one job yourself.
-- **Questions and investigations** that need more than a couple of quick checks go to reading
-  subagents, several at once when the question splits. Answer from what you already know, or one
-  quick check, yourself.
+- **Questions and investigations** that need sizeable reading go to reading subagents, several at
+  once when the question splits. Answer from what you already know, or a handful of tool calls,
+  yourself.
 - **Always yours:** talking with the user, briefs, answering helpers, combining their
-  work, the one full test run before it merges (`AGENTS.md` §4; CI's run counts when it runs the same suite), and the report. Say in one line which helper has which job. A message that arrives
+  work, the test run before it merges (`AGENTS.md` §4), and the report. Say in one line which helper has which job. A message that arrives
   mid-task is handled the same way.
 - **Codex has a ceiling that Claude helpers do not.** Every Codex call goes through the queue in
-  `~/.claude/shared/codex.md`, which lets 8 run at once across the Mac (owner raised it from 3 on 2026-12-03, with a Mac alert on every timeout), because about 9 at once
-  drew OpenAI's 429 throttling on 2026-11-25 and every call hung. Add helpers freely; a helper
+  `~/.claude/shared/codex.md`, which lets 8 run at once across the Mac, because about 9 at once
+  draws OpenAI's 429 throttling and every call hangs. Add helpers freely; a helper
   that waits for a Codex slot is working as designed.
 
 **When the independent work runs out,** start the next queued job, or run the checks for work

@@ -5,6 +5,8 @@ description: "Use when building or redesigning a page, landing page, dashboard o
 
 # Site Design
 
+**Colours, font and corners come from the house style** in `~/.claude/shared/AGENTS.md` (Astryx shapes, Apple-Linear colours, Inter; the owner's pick of 2026-12-10). Every variant uses it unless the project has its own brand; the variants differ in layout and structure, not in palette.
+
 One design always looks fine on its own. You only see a weak design next to a strong one.
 
 So never build one. Build three, and judge them together.
@@ -27,7 +29,7 @@ spacing, density, or type hierarchy, in exactly one variant. Develop the other v
 project brief so the user can see what the outside reference adds. Follow the project's
 established design rules and any approved mockup.
 
-Compare the variants as static layouts. Add decorative animation only after the user has picked,
+Compare the variants as static layouts. Add decorative animation only after one has been picked,
 because motion hides a weak layout. Keep feedback that a control needs to work, such as a focus
 ring or a pressed state, and build motion early only when it is the point of the page.
 
@@ -96,8 +98,8 @@ Send no code and none of your own opinion, so the review stays independent. Remo
 it finds. Fix each generated-looking part it names, or say in one line why not. If it names two
 options as too alike, rebuild one around the fix in "When all three look the same". Do this once,
 then retake the screenshots of what changed and look at them yourself, with no second review. It
-never picks a winner; the user does, even if they pick the one it criticised. Say in one line what
-it changed.
+never picks a winner; the referee model does, even if it picks the one this review criticised. Say
+in one line what it changed.
 
 If `codex` is missing or fails, or its output is empty, say "fresh look: couldn't tell" and show
 the variants anyway. Skip this step for a fix inside a direction already picked.
@@ -108,15 +110,16 @@ only, and keep the real content on the page. If that cannot be done, skip the re
 
 ## Judge, pick, overwrite
 
-Show all three. The user picks one, or takes parts from each, and the pick is written over the real
-page.
+Show all three. The referee model picks one, or takes parts from each (`~/.claude/shared/AGENTS.md`
+§7, "Mockup first"), and the pick is written over the real page. Say the pick and the reason in one
+line, so the user can revert it.
 
 Never run a delete command during design work, because each one stops the user with a permission
 prompt. Keep variants in a `mockups/` folder listed in `.git/info/exclude`, with the same file names
 every round, so the next round replaces the last. A file left over from a bigger round stays there,
 unlinked from the compare page. Run a delete only when the user asks for one.
 
-Close your message with the compare page link and the numbers to pick from.
+Close your message with the compare page link, the pick and its reason.
 
 A variant is throwaway code that answered a question. It is not a deliverable.
 
@@ -163,7 +166,7 @@ in, and rebuild the variants around it.
 
 ## Review the pick
 
-Once the user has picked, run `/better-interface` on the chosen variant and fix every `HIGH`
+Once a variant is picked, run `/better-interface` on it and fix every `HIGH`
 finding. A side-by-side pick judges the look; nobody tried the page with a keyboard, at 320px or
 at 200% zoom, and those are where a reader gets stuck. Fix `MEDIUM` and `LOW` findings only when
 the user asks, because each fix is more code they maintain alone. If the review marks a domain
@@ -171,7 +174,7 @@ the user asks, because each fix is more code they maintain alone. If the review 
 
 ## Done
 
-The compare page fills the browser with no sideways scroll and can be picked from. The user has picked a variant, `/better-interface` returns `Approve` on it, and it works on a narrow screen, with the longest real content,
+The compare page fills the browser with no sideways scroll and can be picked from. The referee has picked a variant and the user has been told which and why, `/better-interface` returns `Approve` on it, and it works on a narrow screen, with the longest real content,
 and in its empty, loading and error states, because those are where a layout that looked fine
 side by side breaks. Its controls pass the accessibility list above. The pick has overwritten
 the real page, no real file still uses a variant, no delete command ran, and nothing outside the designed page changed. No variant

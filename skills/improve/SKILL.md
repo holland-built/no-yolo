@@ -40,7 +40,7 @@ The checklists are skills; load the ones that apply:
 | Not looking generic or templated | `frontend-design` |
 | Design critique, audit and final polish against the project's DESIGN.md | `impeccable` (`critique`, `audit`, `polish`) |
 | All seven `better-*` areas in one ranked report | `better-interface` |
-| A new layout with several real options | `site-design` (variants on the real page, user picks) |
+| A new layout with several real options | `site-design` (variants on the real page, the referee model picks) |
 
 Behavior has no checklist skill; the task list below is its checklist.
 
@@ -126,7 +126,7 @@ ones they disagree on, and build the agreed ones while the rest are argued, beca
 against criteria in the user's own words where possible ("easy for anyone at home", "highest quality video",
 "fewer buttons", "works one-handed on an iPhone"): tell the user the pick and the reason in one line
 and carry on unless they object. You are not one of the two sides, so the pick is yours to make. When
-neither option clearly wins, show both in plain words, park that item, and carry on with the others. A retry of an agreed fix
+neither option clearly wins, take the one you would recommend and say so in that same line. A retry of an agreed fix
 needs no new agreement unless the approach changes.
 
 **Fix screen by screen as findings arrive** (`CLAUDE.md` §5). Start a helper on a screen as soon

@@ -38,7 +38,12 @@ work and reports to the user. Orca does not coordinate any of this: the user dec
 
 Write the brief in the Agent call's prompt. Every brief starts with the line
 `Time limit: N minutes`, N from the table in `codex.md`, because the watchdog reads that exact line
-to alert the user when a helper overruns; a brief without it gets 20 minutes. Then it contains:
+to alert the user when a helper overruns; a brief without it gets 20 minutes. Include this in every
+brief: "Record your start time and deadline; before each new command, check the time and keep its
+timeout within the time left. At your deadline, stop your background commands and report the work
+done, its test results and what remains; do not start another command or retry." This is a self-stop
+rule because Claude's local helpers share the main chat's process: the watchdog's stamps have no
+separate helper process to kill, and only that chat can call `TaskStop` for its helper. Then it contains:
 
 1. **This opening, word for word:** "You are a helper for one job, working in your own copy of
    the repo. This brief overrides your CLAUDE.md: do not merge, push, tag, release or deploy
@@ -60,14 +65,14 @@ to alert the user when a helper overruns; a brief without it gets 20 minutes. Th
 4. **The picked mockup**, when the job changes how a page looks: its file path and the part this
    helper must match, with "screenshot your result at the mockup's size beside the mockup and
    include both in the report; any difference is a bug" (`AGENTS.md` §7).
-5. **The checks that prove it done:** the test files for the part it changes, any older tests on
-   the same page, and Codex's check list, with: "Turn each check a new automated test can prove
+5. **The checks that prove it done:** the test files for the part it changes, existing tests for
+   that code, and Codex's check list, with: "Turn each check a new automated test can prove
    into a test, one at a time, each seen to fail before the code and pass after; where an
    existing test already proves a check, name it instead; show the rest working. Report which
    test or proof covers each check." A list from another model catches what the helper would
-   miss in both its code and its tests. Then: "Do not run the full test suite; the main chat runs
-   it once after merging," because helpers running the whole suite and the main chat running it
-   again made every job pay twice (8 to 13 minutes a run on Wayfinder, 2026-11-25).
+   miss in both its code and its tests. Then: "Run tests only for the code you changed; run the
+   full suite only when the user asks for it," because repeating the whole suite in every helper
+   wastes time.
 6. **How to ask:** "When you need anything from the user (a choice, a missing fact, a go-ahead),
    or a permission is refused, stop and report. Put QUESTION: (or BLOCKED: and the refused
    command) in one line, with the options if there are clear ones, just above your helper status
@@ -81,6 +86,14 @@ to alert the user when a helper overruns; a brief without it gets 20 minutes. Th
 Jobs that change the same or neighbouring lines go into one helper's brief as steps in order,
 not into two helpers. Jobs that touch parts of a file well apart can go to separate helpers,
 because git merges separate parts on its own.
+
+If `pw-remote.sh` stops a test run at its 20-minute limit, rerun with `--last-failed` and split
+leftover test files across up to 3 test-server slots, because repeating passed tests wastes the
+helper's time. Use about 60 seconds per test (`--timeout=60000`) and `--retries=0`; count failures
+across runs, stop after the same test fails twice and report it. Give simultaneous runs separate
+output folders so their reports do not overwrite each other; keep the last-run report for
+`--last-failed`, and use explicit file lists for the split leftovers. The helper's own deadline
+still applies: hand remaining tests to the main chat if there is no time left.
 
 ## Starting
 
@@ -135,7 +148,7 @@ with the project's deploy step, tell the user what to test, and run the checks a
 while they look. Deploy from a branch that already holds everything live (merge the branch that
 went live last into it first), so a second helper's deploy never removes the first one's change,
 and note which version was live before, because that is the one a rollback restores. A failed check gets fixed forward on the same branch within its time limit, or
-the last good version is redeployed. Merging still waits for green CI and the review
+the last good version is redeployed. Merging still waits for our own passing test run and the review
 (`CLAUDE.md` §0). Exception: a change that redeploying the old version cannot undo (it migrates or
 deletes data, sends messages or emails, spends money, or restarts Home Assistant) goes live only
 after its checks and review pass. Do not hold one branch for the others: give each its own
