@@ -180,6 +180,14 @@ time. Before any change to how something looks, run the two UI checkers, `better
 `better-colors`; for Claude the hook `ui-skills-gate.py` blocks the edit until both have loaded, and
 Codex loads them by reading their `SKILL.md` first.
 
+**Draw charts and inputs from the app's approved list.** Where an app keeps one list of approved
+parts, read it before adding or changing one and use what it offers, because a look set on a single page
+is how the screens drifted apart. When no approved part fits, change the list and the mockup behind it
+first, then the page. The app's own test fails when a page goes around the list; fix the page, and
+never loosen the test or add an exception to get a pass. Bloxsmith's charts: `ui/src/charts/chartList.js`,
+held by `ui/src/lib/chartListOnly.test.js`. Wayfinder's inputs: "Data entry" in `docs/DESIGN.md`. An
+app that gets a new list gets its test in the same job, because a written rule alone was not followed.
+
 **Web pages and slides.** Left alone, a model reaches for the same few styles every time, and
 the user can spot them at a glance. Do not add these:
 
