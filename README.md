@@ -2,7 +2,7 @@
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 ![macOS and Linux](https://img.shields.io/badge/macOS%20%7C%20Linux-supported-green)
-![28 commands](https://img.shields.io/badge/commands-28-8A2BE2)
+![29 commands](https://img.shields.io/badge/commands-29-8A2BE2)
 [![latest release](https://img.shields.io/github/v/release/holland-built/no-yolo)](https://github.com/holland-built/no-yolo/releases)
 ![last commit](https://img.shields.io/github/last-commit/holland-built/no-yolo)
 
@@ -34,6 +34,10 @@ You need macOS or Linux, [Claude Code](https://claude.com/claude-code), Git, Pyt
 > The secret guard makes git use this repo's hooks in every repo on your computer, so hooks in a
 > repo's own `.git/hooks` stop running. If you already set a global hooks folder, the installer
 > leaves it alone and tells you the guard is off. Keep this folder, because the guard runs from it.
+
+> [!WARNING]
+> Uninstalling deletes the skills it installed from other projects, even if you edited them. Copy any
+> you changed somewhere else first.
 
 > [!WARNING]
 > On Linux the risky-change review tool never runs, because its network block needs macOS. Claude
@@ -81,7 +85,7 @@ with no command.
 | `/fix the login page throws a 500` | Reproduces the error, shows the cause, fixes it, shows it working |
 | `/build a Save button on the settings page` | Agrees what it should do, has a second AI attack the plan, builds it |
 | `/improve the checkout page feels clunky` | Tests on phone and computer sizes, fixes the worst problems, tests again |
-| `/site-design a landing page for a bakery` | Builds three versions, has a second AI check them, then you pick one |
+| `/site-design a landing page for a bakery` | Builds three versions, has a second AI check them, and shows them side by side |
 | `/dashboard-design is the overview clear?` | Gives a verdict, what works, then fixes in order |
 | `/grill-lite should I move my desk upstairs?` | Asks numbered questions, then saves your decisions |
 | `/short` | Redoes the last reply shorter, next step first |
@@ -91,6 +95,7 @@ with no command.
 | `/github-readme` | Tidies a repo and its README for GitHub |
 | `/last30days Claude Code` | Summarises what people said in the last 30 days |
 | `/claude-video <YouTube link>` | Summarises a video into your notes |
+| `/photo-move my Google storage is full` | Moves the photos to your own Immich server and checks that each one arrived before any are deleted from Google |
 | `/skill-audit` | Shows which skills you use and which are out of date |
 | `/writing`, `/humanizer` | Writes rules for an AI, or makes writing sound less like an AI |
 | `/diagram-design` | Makes a branded diagram or chart |
@@ -105,7 +110,7 @@ with no command.
 | Path | Holds |
 |---|---|
 | `CLAUDE.md`, `shared/` | The rules Claude follows, and the rules Claude and Codex share |
-| `skills/` | The 15 commands that live in this repo. The other 13 install from their own projects |
+| `skills/` | The 16 commands that live in this repo. The other 13 install from their own projects |
 | `output-styles/` | The Action First reply style |
 | `hooks/` | The secret guard and the Claude Code safety hooks |
 | `tools/` | Risky-change review, session tidy, process cleanup and weekly updaters, Codex included |
@@ -121,7 +126,8 @@ The safe install copies only the two tools it uses. `--full` copies them all.
 <details>
 <summary><b>Mac-only features</b></summary>
 
-On Linux, each of these prints one "macOS only" line and changes nothing.
+On Linux, the installer does not schedule any of these. The review tool, the updaters and the process
+cleanup print a "macOS only" line and stop if you run them yourself.
 
 | Feature | Needs |
 |---|---|
@@ -136,8 +142,8 @@ On Linux, each of these prints one "macOS only" line and changes nothing.
 <summary><b>Optional add-ons</b></summary>
 
 Codex gives Claude a second opinion. It needs an OpenAI account. Without it, Claude says once that
-it skipped the Codex checks. With `--full` on macOS, a watchdog alerts the user when a Codex job runs
-over 20 minutes or OpenAI rate-limits Codex, a weekly job archives old Codex review threads, and a
+it skipped the Codex checks. With `--full` on macOS, a watchdog alerts you when a Codex job runs
+over 40 minutes or OpenAI rate-limits Codex, a weekly job archives old Codex review threads, and a
 weekly updater installs the newest Codex release once it is at least 3 days old and passes a check.
 
 ```bash
@@ -191,8 +197,9 @@ cd ~/no-yolo && git pull
 <details>
 <summary><b>Uninstall</b></summary>
 
-This removes only what the installer recorded. It keeps files you changed afterwards and restores
-copies it backed up.
+This removes only what the installer recorded. A file copied from this repo
+stays if you changed it. Otherwise it goes, and the version you had before comes back if there is a
+backup.
 
 ```bash
 # remove no-yolo from this computer
