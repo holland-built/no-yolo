@@ -6,11 +6,11 @@ means editing one file.
 
 ## Who does which job
 
-Run `python3 -I ~/.claude/shared/usage-pick.py` when a job starts. It compares how much of each
-plan's weekly and 5-hour limit Claude and Codex have used, and names a builder: the side with more
-room builds, the other checks, reviews and designs, so neither runs out mid-week (2026-12-03, the
-user: "use the one that has the least amount of tokens to build, use the other one to do the
-checking"). This table is the one place for model, effort and time limit; skills point here.
+Run `python3 -I ~/.claude/shared/usage-pick.py` when a job starts. It names a builder: the side with
+more weekly credit left for the hours until its reset builds, and the other checks, reviews and
+designs. Credit left at a reset is lost, so a side with 35% that resets tonight builds before a side
+with 100% that lasts all week (the user, 2026-12-12). A line starting `SPARE:` means "Spare credit"
+below applies. This table is the one place for model, effort and time limit; skills point here.
 
 | Job | Who | Effort | Time limit (min) |
 |---|---|---|---|
@@ -53,6 +53,44 @@ quotes first, so each claim can be checked against the source.
 
 When the shape of a thing is undecided, run the same brief past two models. Where they differ is
 what you had not decided.
+
+## Spare credit
+
+Applies when `usage-pick.py` prints `SPARE:`, or the `spare-credit` hook puts the same note in the chat:
+a plan has at least 15% of its week left and resets within 24 hours. The user wants that credit spent on
+useful work instead of lost: "do things that need to be done and/or go all in on fixing, auditing, or
+find something to do" (2026-12-12). This section is the standing go-ahead for everything in it.
+
+**The user's own request comes first, done with more.** Until the reset, work on the spare side runs one
+step up, because the usual reason to hold back is saving credit: Claude builders and auditors may use
+`model: "fable"` for the hard jobs (run `usage-pick.py` before each one and start none once 10% is left,
+because `helper-guard.py` does not stop Fable), Codex reviews run at `high`, every independent part gets its own
+helper, and a risky change gets a second reviewer. The helper and queue limits still hold, since they
+protect the Mac and avoid throttling.
+
+**Then take the extra work, in one chat only.** Run
+`python3 -I ~/.claude/hooks/spare-credit.py claim <chat id>`. `yours` means this chat does the extra work.
+Any other answer means leave it, because several chats starting the same audits would clash. Tell the user
+in one line what is starting. Work down this list while credit lasts:
+
+1. **Unfinished work the user already asked for:** open boxes in `~/AI/tasks.md`, then open pull requests,
+   issues, `checklist.json` steps and handoff notes in projects changed in the last two weeks. Skip anything
+   parked, waiting on the user, or being worked on in another chat (`ListAgents`, recent commits, uncommitted
+   files).
+2. **Bug hunts** on the projects changed most recently: one read-only auditor each, on a clean snapshot of
+   the live branch. Each finding needs a file and line, the exact steps and how it was proved.
+3. **Fixes** for the findings you have confirmed yourself, worst first, through the normal pull request, tests
+   and review.
+4. **Setup care** when nothing above is left: `/skill-audit`, or dead links and stale claims in the Obsidian
+   notes, as a report.
+
+Extra work stays with faults and unfinished jobs. A new feature, a redesign, a change to prices or access
+rules, or anything that messages people or restarts something at home goes in the report as an idea, because
+the user did not ask for it and would have to undo it. The last 10% stays unspent, so the user can still
+chat before the reset.
+
+Done: each started job is merged or written down with what is left, no helper is still running, and the
+user has one short table of what was fixed, what was found and what needs them.
 
 ## Effort
 

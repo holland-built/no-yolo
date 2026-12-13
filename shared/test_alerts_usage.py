@@ -134,5 +134,88 @@ class UsagePick(unittest.TestCase):
             self.assertEqual(usage.pick(claude, codex)[0], want, (claude, codex))
 
 
+class ResetAware(unittest.TestCase):
+    """Credit that expires soon is used first, and plenty of it near a reset is called spare."""
+
+    def side(self, week, hours=None, five=None):
+        now = time.time()
+        return {"weekly_used": week, "five_hour_used": five, "saved_at": now,
+                "resets_at": None if hours is None else now + hours * 3600}
+
+    def test_pick_uses_expiring_credit_first(self):
+        s = self.side
+        cases = [
+            (s(65, 2.8), s(0, 151), "claude"),   # 2026-12-12: 35% gone at midnight
+            (s(20, 150), s(60, 5), "codex"),     # the same, the other way round
+            (s(93, 1), s(50, 100), "codex"),     # under 10% left is kept for the user's own chat
+            (s(65, 120), s(0, 151), "codex"),    # no reset near: more left wins
+            (s(65, 2.8, five=95), s(0, 151), "codex"),  # expiring, but at its 5-hour limit
+        ]
+        for claude, codex, want in cases:
+            self.assertEqual(usage.pick(claude, codex)[0], want, (claude, codex))
+
+    def test_a_passed_reset_means_a_fresh_week(self):
+        side = usage.after_reset(self.side(97, -1), time.time())
+        self.assertEqual(side["weekly_used"], 0)
+        self.assertIsNone(side["resets_at"])
+        self.assertIsNone(usage.after_reset(None, time.time()))
+        for odd in ("1797138000", float("nan"), True, [1]):
+            self.assertIsNone(usage.after_reset(dict(self.side(65), resets_at=odd), time.time())["resets_at"])
+
+    def test_spare(self):
+        s = self.side
+        for side, want in ((s(65, 2.8), True), (s(85, 24), True), (s(86, 2), False),
+                           (s(10, 25), False), (s(10), False), (s(65, 2, five=90), False), (None, False)):
+            self.assertEqual(usage.spare(side), want, side)
+
+
+class SpareCreditHook(unittest.TestCase):
+    def setUp(self):
+        self.hook = load("spare_credit", "../hooks/spare-credit.py")
+        self.hook.STATE = tempfile.mkdtemp()
+        self.reset = time.time() + 7200
+        self.claude = {"weekly_used": 65.0, "five_hour_used": None, "saved_at": time.time(), "resets_at": self.reset}
+        self.hook.read_usage = lambda: (self.claude, None)
+
+    def test_tells_each_chat_once_per_reset(self):
+        first = self.hook.message("chat1")
+        self.assertIn("35%", first)
+        self.assertIn("Claude", first)
+        self.assertIsNone(self.hook.message("chat1"))
+        self.assertIsNotNone(self.hook.message("chat2"))
+        self.claude["resets_at"] += 7 * 86400
+        self.claude["weekly_used"] = 10.0
+        self.assertIsNone(self.hook.message("chat1"))  # a week away: not spare
+
+    def test_small_shift_in_reset_time_is_the_same_window(self):
+        self.assertIsNotNone(self.hook.message("chat1"))
+        for _ in range(60):  # crosses any rounding boundary
+            self.claude["resets_at"] += 40
+            self.assertIsNone(self.hook.message("chat1"))
+
+    def test_one_claim_covers_both_plans_until_the_reset(self):
+        codex = dict(self.claude, weekly_used=0.0, resets_at=self.reset + 3600)
+        self.hook.read_usage = lambda: (None, codex)
+        self.assertEqual(self.hook.claim("a"), (True, "a"))
+        self.hook.read_usage = lambda: (self.claude, codex)
+        self.assertEqual(self.hook.claim("b"), (False, "a"))
+        self.assertEqual(self.hook.claim("a"), (True, "a"))
+        with open(os.path.join(self.hook.STATE, "claim"), "w") as f:
+            json.dump({"owner": "a", "until": time.time() - 1}, f)
+        self.assertEqual(self.hook.claim("b"), (True, "b"))
+
+    def test_only_one_chat_claims_the_extra_work(self):
+        self.assertTrue(self.hook.claim("a")[0])
+        ok, owner = self.hook.claim("b")
+        self.assertFalse(ok)
+        self.assertEqual(owner, "a")
+        self.claude["weekly_used"] = 95.0
+        self.assertIsNone(self.hook.claim("c")[0])  # nothing spare, nothing to claim
+
+    def test_strange_chat_id_stays_in_the_state_folder(self):
+        self.hook.message("../../evil")
+        self.assertEqual(len(os.listdir(self.hook.STATE)), 1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)
