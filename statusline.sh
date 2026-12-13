@@ -20,9 +20,16 @@ lim=$(g '.rate_limits.five_hour.used_percentage')
 reset=$(g '.rate_limits.five_hour.resets_at')
 # Save the plan-limit numbers for shared/usage-pick.py, which compares them with Codex.
 # Each chat writes its own temporary file ($$), so two status lines never mix one file.
-utmp="$HOME/.claude/state/claude-usage.json.$$"
-printf '%s' "$in" | jq -c '.rate_limits | select(. != null) | {saved_at: now, rate_limits: .}' \
-  > "$utmp" 2>/dev/null && [ -s "$utmp" ] && mv -f "$utmp" "$HOME/.claude/state/claude-usage.json"
+# A chat left idle still reports the figure from its last reply. Use only rises until the reset, so a
+# lower figure for the same week, or any from an earlier week, is old and is not saved (seen 2026-12-12: 67% became 36%).
+ufile="$HOME/.claude/state/claude-usage.json"
+utmp="$ufile.$$"
+old=$(jq -c '.rate_limits.seven_day // {}' "$ufile" 2>/dev/null); [ -n "$old" ] || old='{}'
+printf '%s' "$in" | jq -c --argjson old "$old" '.rate_limits | select(. != null)
+  | ((.seven_day.resets_at // 0) - ($old.resets_at // 0)) as $later
+  | select($later > 3600 or ($later >= -3600 and (.seven_day.used_percentage // 0) >= ($old.used_percentage // 0)))
+  | {saved_at: now, rate_limits: .}' \
+  > "$utmp" 2>/dev/null && [ -s "$utmp" ] && mv -f "$utmp" "$ufile"
 [ -e "$utmp" ] && mv -f "$utmp" "$HOME/.claude/state/.claude-usage-discard" 2>/dev/null
 style=$(g '.output_style.name')
 dir=$(g '.workspace.current_dir')
