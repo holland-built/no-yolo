@@ -1,6 +1,6 @@
 # Sources (what each is the best example of)
 
-Contents: Books and research · Apple (WWDC sessions: transcripts, and key frames captured from the videos) · Designers · Analytics products (live demos) · Revenue and SaaS · Design systems · Galleries · Designers on X (searched 9 Nov 2026, top posts for "dashboard design" and "saas dashboard ui")
+Contents: Books and research · Apple (WWDC sessions: transcripts, and key frames captured from the videos) · Designers · Analytics products (live demos) · Revenue and SaaS · Design systems · Agent-built dashboards · Galleries · Designers on X (searched 9 Nov 2026, top posts for "dashboard design" and "saas dashboard ui")
 
 Studied October 2026; summaries in our own words. No affiliation with any product listed. Revisit the live ones
 before a big redesign — they change.
@@ -99,6 +99,13 @@ books; the books themselves were not reproduced. Their rules live in [perception
 - **Radix Themes** — segmented control (grey track, raised white thumb) for mode toggles.
 - **Material 3, Ant, Carbon, Atlassian, Mantine** — typed-date switches, masked inputs, chart anatomy checklist.
 - **Apple HIG (charts)** — emphasise the one series that matters; no decoration.
+
+## Agent-built dashboards
+
+- **bb Dashboards** (github.com/ahsan7162/bb-plugin-dashboards, MIT, read 12 Dec 2026 at `a8c1ea0`), built on OpenUI's
+  dashboard library. It gave us charts grouped by the question they answer, details opened from a list, limit lines
+  and event marks, and one height per row. Ideas only, no code. Left out on purpose: its dials, liquid gauges, word
+  clouds, dotted fills and card glows, which break the perception rules or the house style.
 
 ## Galleries
 

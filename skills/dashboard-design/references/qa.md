@@ -82,6 +82,8 @@ Done when the landing order matches the question and the problem list.
 - No red delta on a base under ~5; the comparison window is the same length and the same elapsed time.
 - No `NaN`, `Infinity`, `–$0.00`, `−0%`, `1m 60s`, `1 visitors`, `0.0%`.
 - Switch site and range quickly: old data dims, nothing flashes to zero, an older response never overwrites a newer one.
+- A limit line matches the value the app alerts on, when it has one, and every event mark matches a record with the same time.
+- Details opened from a row show the same numbers as the row.
 - A failed fetch shows one note even while old data is on screen.
 - Tooltip and helper text match reality (refresh interval, what "revenue" includes).
 
@@ -97,6 +99,9 @@ Done when the landing order matches the question and the problem list.
 | Red −100% on 1 → 0 | Grey "was 1" |
 | A card repeating a tile's number | Delete the card |
 | Wide cards holding one small number each | Fold the number into a KPI card or a tooltip, or delete it |
+| Two y-axes on one chart | Two charts sharing the time axis |
+| A click on a row that leaves the dashboard just to show four facts | Details beside the list |
+| Cards in one row ending at different heights | One height per row |
 | Random y-axis ticks (2,103) | Round ticks (1k, 2k), 0 baseline |
 | Flat sparkline with a spike at the end | Trim to the chart's window |
 | Two names for one thing ("Threads" vs "Referral") | One taxonomy, labelled source |

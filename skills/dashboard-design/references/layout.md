@@ -26,6 +26,10 @@ gets the most attention.
 - Attention row (only when a problem has no home on the screen): 1 → up to 3 items across, noun + number + action,
   never sentences; two or more items, since one lonely card reads as a leftover.
 - Panels: 1 → 2 (`lg`) → 4 (≥112.5rem), or a 12-column grid with 7 + 5 and 6 + 6 rows.
+- **Set heights**: give the app two or three card heights, sized from its own charts and tables, and let each row take
+  one. Every card in a row is that height, and the chart fills the space left under the title, because heights chosen
+  card by card never line up. An app with its own card sizing keeps it. Text never gets cut to fit: when larger text
+  or a narrow screen needs more room, the whole row grows. On phones, where cards stack, each takes its natural height.
 - **No holes**: cards in one row hold similar amounts of content (limit 8 rows each). When one card is half empty,
   restructure (fold it into its neighbour, pair it with another short card, move it to a shorter row) instead of
   stretching it; a stretched card with a blank lower half reads as broken.

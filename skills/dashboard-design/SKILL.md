@@ -63,7 +63,8 @@ The perception science behind these (encoding ladder, colour rules, bullet graph
 
 Before any UI, write the screen's one question, the three to six numbers that answer it, each problem as a number
 ("subnet above 90% used", "DNS server down over 5 minutes") and the action for each. These are what the QA pass
-checks against, so without them there is nothing to verify.
+checks against, so without them there is nothing to verify. Pick each chart from the table "Choose the chart by the
+question" in [references/components.md](references/components.md).
 
 When the look of a screen is still open, show two or three versions on the real page before building
 one for good, as the site-design skill describes, and the referee model picks. Use real data where the

@@ -1,10 +1,32 @@
 # Components
 
-Contents: KPI strip and the selected tile · Target tiles: nested card and tick bar (2026 designer wave) · Stat strip with delta pills · Movement bars (new, expansion, contraction, churn) · Delta badge · Sparkline · Main chart · Ranked breakdown list · Date range picker · Filters · Attention and actions · Heatmap (matrix) · Bullet graph · Segmented share bar · Tables and recent activity · Words that remain · Tooltip · Realtime · States · Trust cues (revenue)
+Contents: Choose the chart by the question · KPI strip and the selected tile · Target tiles: nested card and tick bar (2026 designer wave) · Stat strip with delta pills · Movement bars (new, expansion, contraction, churn) · Delta badge · Sparkline · Main chart · Ranked breakdown list · Date range picker · Filters · Attention and actions · Details beside the list · Heatmap (matrix) · Bullet graph · Segmented share bar · Tables and recent activity · Words that remain · Tooltip · Realtime · States · Trust cues (revenue)
 
 Each pattern: what it is for, the spec, and the trap that shipped once and had to be fixed. Written in Tailwind
 terms with the tokens from [tokens.md](tokens.md) (`accent` for traffic, `money` for revenue); translate freely to
 any stack. Code for the fiddly parts: [snippets.md](snippets.md).
+
+## Choose the chart by the question
+
+Say the question the card answers, then take the first chart in its row that fits the data, because picking the chart
+first is how a screen ends up with five chart types and no answer. When the app has an approved chart list, use its nearest
+type. When none fits, add one to that list first (`~/.claude/shared/AGENTS.md`, "approved list").
+
+| The question | Use | Move on when |
+|---|---|---|
+| How did it change over time? | Columns for counts per period; a line for a rate or level | Over about 4 lines: small charts side by side on one shared scale |
+| Was each service up? | A status strip, one block per period | |
+| Which is biggest? | Ranked list with bars | |
+| What changed between two dates, per item? | Two dots joined by a line, one row per item | Only the total matters: one number with its change |
+| How is the total split? | Segmented share bar | Over about 6 parts: ranked list, the smallest grouped as Other |
+| What moved the total up or down? | Movement bars | |
+| Where do people or requests drop out? | Ordered steps as bars, the drop written between them | |
+| When or where does it cluster? | Heatmap | |
+| Are two measures related? | Dots, one per item | Under about 10 items: a table |
+| How close is it to the limit? | Bullet graph, or a tick bar for one big goal | |
+
+One unit per chart. Two measures in different units get two charts with the same time axis, because a second
+axis can make unrelated lines look connected.
 
 ## KPI strip and the selected tile
 
@@ -102,11 +124,18 @@ For: how a total changed. Header: net figure large ("+3,650 net new MRR").
 - Previous period: grey or dashed line, no fill, behind the current series; legend "This period / Period before".
 - Incomplete current bucket: dotted tail.
 - Tooltip: date header, coloured dot + value, previous value and % change when comparing; vertical hairline.
+- **Limit or target:** one thin line across the plot, named at its end ("90% limit"). Keep the line inside the plot
+  even when every value is far below it, so "nowhere near" is visible too. Leave it out when nobody has set a limit.
+- **Events:** a thin vertical line at the moment something happened (an upgrade, a change, an outage), with a small
+  mark at the top. The tip gives what happened and when, and opens the record if there is one. Use events the app has
+  recorded, never guessed ones. The line shows timing and not cause, so the tip never says "caused by". Events
+  too close to tell apart become one mark with a count.
+- Both are drawn in the quiet text colour, not a series colour, and each is spoken in the chart's screen reader summary.
 - Selected bar: a full-height rounded outline around the bar's column (Apple's charts); the same column is the hit
   area and the keyboard focus mark.
 - Y-axis labels may sit on the right edge, next to the latest values, leaving the left edge clean; x labels at
   week steps across a month.
-- Revenue view: money as soft bars on a right-hand $ axis against the visitors line works well. Mark the biggest
+- Revenue view: money as soft bars in its own chart, above the visitors line on the same days. Mark the biggest
   sale days with the source's logo over the bar, so the chart says where the money came from.
 - Bars on their own: pastel fill (~20% of the entity hue) with a solid 6–7 px rounded cap at the top; the unfinished
   period as a dashed outline with a faint fill, its axis label in the accent.
@@ -167,6 +196,22 @@ For: the Monitor step "what needs attention", answered by shape where the data a
   ("3 debtors over 30 days · View"), at most three, never full sentences, never repeating a tile.
 - Deeper insight pages (visits-to-purchase, weekday × hour) can be gated behind the data they need, with a blurred
   sample and one call to action.
+
+## Details beside the list
+
+For: the "closer look" step, one server, subnet or customer, without losing the list.
+
+- Clicking a row opens its details in a panel on the right. The list stays visible and usable, and the open row keeps
+  the selected look, so the reader can go down a list of problems one after another.
+- The panel holds the item's name, its state, the facts behind the flag, and the action. A link opens the full page
+  when the item has one. When the app already opens items its own way, use that instead of adding a second way.
+- Clicking another row swaps the contents in place. Escape or the close button shuts it and returns focus to the row.
+- The open item is in the page address, so Back closes the panel and a copied link opens the same item.
+- If a refresh or a filter removes the open item from the list, keep the panel open and say so in it, because a panel
+  that vanishes mid-read looks like a fault.
+- On a phone the details fill the screen with a Back button, since two columns do not fit.
+- The row's name is a real link or button, so a keyboard and a screen reader can open it.
+- Ranked breakdown rows filter the dashboard instead (above). One list does one or the other, never both.
 
 ## Heatmap (matrix)
 
