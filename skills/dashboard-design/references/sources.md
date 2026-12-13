@@ -106,6 +106,12 @@ books; the books themselves were not reproduced. Their rules live in [perception
   dashboard library. It gave us charts grouped by the question they answer, details opened from a list, limit lines
   and event marks, and one height per row. Ideas only, no code. Left out on purpose: its dials, liquid gauges, word
   clouds, dotted fills and card glows, which break the perception rules or the house style.
+  **The owner named its product page as an influence** (12 Dec 2026, muhammad-ahsan-dev.vercel.app/products/bb-dashboards).
+  Look at the dashboards drawn on it: near-black cards one step above the page with a hairline edge, headline
+  numbers in one strip split by hairlines, each with a small trend line ending in a dot, one accent for all data, the
+  change in green or red beside a grey "vs" value, quiet axis text, and the exact value at the end of each bar. House
+  colours and Inter still apply. The page around them (giant capitals, monospace labels, purple pill button, tilted
+  cards) is marketing and on the banned-style list.
 
 ## Galleries
 
