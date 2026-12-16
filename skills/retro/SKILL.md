@@ -11,7 +11,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 
 1. Load the `writing` skill for the writing style guide (Claude Code: the Skill tool; Codex: `$writing`, or read its `SKILL.md`).
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine: Claude Code keeps them as `.jsonl` files under `~/.claude/projects/<project-folder>/` (and `~/.claude-work/projects/` for the work setup, if it exists), Codex under `~/.codex/sessions/<year>/<month>/<day>/`. Several chats run at once, so find the right one by session ID when known, else by project folder and time, not by which is newest. If the user doesn't specify a session, default to the current one. Say which evidence could not be found.
+2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine: Claude Code keeps them as `.jsonl` files under `~/.claude/projects/<project-folder>/`, Codex under `~/.codex/sessions/<year>/<month>/<day>/`. Several chats run at once, so find the right one by session ID when known, else by project folder and time, not by which is newest. If the user doesn't specify a session, default to the current one. Say which evidence could not be found.
 
 3. Look for candidates for improvement in these categories.
 

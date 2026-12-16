@@ -4,7 +4,7 @@ description: "Moves a Google Photos library to a self-hosted Immich server and c
 ---
 
 Move the family's Google Photos into Immich, or clean the Immich library, without losing a photo.
-The owner is not a programmer and is doing this for a family member whose photos cannot be
+The owner is not a programmer, and the photos cannot be
 replaced. The work should free storage and leave a usable library without months of hand-picking.
 The export hashes, saved review lists and a phone-to-Immich upload prove the requested work is done.
 Read [scripts/README.md](scripts/README.md) before starting; it supplies the commands, account
