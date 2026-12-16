@@ -1,177 +1,183 @@
 ---
 name: improve
-description: "Use when the user says improve, make it better, polish, clean it up, this feels off, it's clunky, the colors/layout/buttons/wording/fonts/spacing are bad, animations feel janky or slow, or complains about how an existing web page, app, dashboard or screen looks or behaves. Tests at phone and desktop size, fixes, ships and retests. A page that behaves wrong, like a button that does nothing, comes here even if the user says broken; /fix is for crashes, errors and things that are not pages. New things go to /build, prompts to /better."
+description: "Use when the owner says improve, make it better, clean it up, polish, or complains about how an existing page, app, dashboard or screen looks or behaves: looks terrible, looks like a mess, cramped, really busy, hard to read, text too small, infinite scrolling, can't scroll it on my phone, a button that does nothing, doesn't look like the mockup. Checks it at phone and desktop size, shows pictures to pick from when the look changes, fixes it and tries it live. Crashes, error messages, failing commands and things that are not screens go to fix; new pages or features go to build; a whole new look goes to site-design."
 ---
 
 # improve
 
-The user is not a programmer, reads replies in short bursts, and finds out what they want by using the thing. They
-will never remember which design checklist does what, so this skill picks them. It covers web
-pages and web apps, on a phone and on a desktop browser, because the user uses both.
+Make an existing web page or app better to use, on a phone and on a computer. The owner is not a
+programmer and judges by looking and by using the thing, so this skill chooses the checks and the
+owner only picks between pictures. Success is the affected tasks working on the live page after
+the last change, with any changed look matching the picture the owner picked.
 
-## What the user actually asks for
+## What the owner is really asking
 
-Most of the user's requests are about behavior (scrolling, taps that do nothing, zoom, wrong
-times), not colors and fonts. The complaint that came up again and again was
-"you fixed one tiny thing and didn't look at everything" and "did you even test it". So test
-behavior on a real screen size first, judge looks second, and sweep the whole app for the same
-problem once one is found.
+A complaint can concern behaviour (scrolling, taps that do nothing, zoom, wrong
+times) even when the words sound visual; that is a reason to try the page, not a diagnosis. The words describe what is wrong, not how to fix it, and
+literal fixes have made screens worse. So use the page first, find the cause, and say so when a
+different fix would serve better.
 
-## Scope comes from the user's words, findings decide the checks
+If the named app or folder is missing, search `~/AI` and Obsidian `Home/Apps and servers`, then check the closest matches against the described screen before ruling them out; a different name does not make a candidate wrong.
 
-A named area keeps the work narrow: "make the colors better" uses `better-colors` and nothing
-else. "Make it better", or a feeling ("it's clunky", "zoom sucks"), starts with a walkthrough,
-and what the walkthrough finds decides which checklists run. Words alone are not enough, because
-"the timeline feels off" sounds visual and is usually a behavior bug. When something feels off and
-the walkthrough finds nothing that matches, describe in plain words the three to five parts that
-section is made of, so the user can point at one.
+A named kind of problem keeps the work to that kind: "the wording is bad" is a wording job. A feeling ("it's
+cramped", "make it better") starts with a walk through the page, and what that finds decides the
+checks. If nothing found matches the feeling, name the visible parts of that section in plain words so the owner
+can point at the problem.
 
-The checklists are skills; load the ones that apply:
+"What is this?", "can we?" and "don't code" get an answer and change nothing, because a question
+or discussion is not permission to change the app.
+
+## One fault reported means looking for the rest
+
+The owner's most repeated complaint about this kind of work is "you're again just fixing what I
+told you". When one fault is found, check the rest of the page for the same fault, then every
+other screen that uses the same part, and fix them together.
+
+Keep the sweep to that fault. List different faults noticed on the way in the reply as one short list, unfixed, because
+unasked changes cost the owner time to find and undo.
+
+## The checklists
+
+Load the skill for the area the walk-through points at, so its checks address the observed
+problem. Use the harness's skill tool, or read its `SKILL.md` when no such tool is available:
 
 | Area | Skill |
 |---|---|
 | Keyboard, screen readers, contrast, zoom | `better-accessibility` |
 | Grouping, alignment, resizing, reading order | `better-layout` |
-| Labels, errors, empty states | `better-writing` |
-| Type scale, wrapping, truncation | `better-typography` |
-| Palettes, tokens, contrast | `better-colors` |
+| Labels, errors, empty screens | `better-writing` |
+| Text size, wrapping, cut-off text | `better-typography` |
+| Colours and contrast | `better-colors` |
 | Corners, shadows, icons | `better-ui` |
-| Animation, transitions, enters and exits | `better-motion` |
-| Not looking generic or templated | `frontend-design` |
-| Design critique, audit and final polish against the project's DESIGN.md | `impeccable` (`critique`, `audit`, `polish`) |
-| All seven `better-*` areas in one ranked report | `better-interface` |
-| A new layout with several real options | `site-design` (variants on the real page, the referee model picks) |
+| Movement and transitions | `better-motion` |
+| A whole screen, all of the above in one ranked list | `better-interface` |
+| A new layout | `site-design` |
 
-Behavior has no checklist skill; the task list below is its checklist.
+Whatever the checklist, clean and readable wins here: normal-size text, little scrolling, parts
+that match each other, and nothing extra.
 
-Before changing page code, look up the current browser feature for it, because models lean on old
-patterns and a native feature often replaces a custom script:
+Before writing custom code for something browsers may now do themselves, check the current
+browser documentation, because models lean on old patterns. Searches leave out app and customer
+names, because the tool reports searches to Google.
 
-```bash
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 search "<2-5 word capability>"
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 retrieve "<id>"
-```
+## Pictures first when the look changes
 
-Keep `DISABLE_TELEMETRY=1` and leave app and customer names out of the search, because the tool
-otherwise reports searches to Google. The reply does not mention this unless a guide changed what
-the user will see.
+The owner decides by looking, so a change to how something looks starts with pictures, before any
+code.
 
-## How deep to go
+- Show several real options side by side on one page, beside the current version, at a size where
+  the text can be read. Stack them when they do not fit; nothing scrolls sideways. A small change
+  needs only a picture of that part.
+- The recommended option comes first, with the reason in one line. Letter each decision and number
+  its options (A 1, A 2, B 1), a few at a time, with room for a free answer.
+- Have the other AI look at the pictures once before the owner does. It may drop or improve an
+  option. When `site-design` made the pictures, its look is this one, so they are not reviewed twice. The pick is the owner's, so no AI picks the look and the look is not built until the
+  owner has answered.
+- The project's approved design, brand or parts list wins over a new idea. When none exists, the
+  look is open, and the owner's rules page says where ideas come from.
 
-- **Quick**: one named thing. Codex and Fable each get one look at the proposed change,
-  at the same time; if they agree, make it, and if not, use the normal rounds. Rerun the tasks the
-  change touches, then the full list once at the end.
-- **Normal** (the default, including plain "make it better"): walkthrough, the checklists the
-  findings call for, agreement on each change as below.
-- **Deep**: only when the user says "every screen", "everything" or similar. Every screen,
-  `better-interface` plus `frontend-design` and `impeccable critique`, all reviewers per screen. Screenshot every screen in
-  every state (phone upright, phone sideways, computer; live, recording, zoomed and so on), give
-  Claude and Codex the same screenshots, and merge their findings into one list per screen. A
-  screenshot the user took on their own phone beats a headless one. The user asked for this
-  several times before it was written down. A deep run is a big job, so after each screen ask one
-  checker, taking turns: Fable or Astra at low effort, called as `~/.claude/shared/codex.md`
-  says. Ask only "Is anything off-plan or broken? Yes or no, then one
-  line", and check a yes against the page before acting on it. This low effort is for these checks
-  only; Fable's part in agreeing on changes stays at medium.
+No pictures are needed for a fix that only changes behaviour, or one that only restores the look
+already approved: clipped text, a broken layout, a missing button, a screen that drifted from the
+picture that was picked. These can proceed while the owner chooses, because they do not depend
+on a new visual decision.
 
-When the job changes how a page looks, the mockup comes first and everything after is checked
-against it (`AGENTS.md` §7, "Mockup first"): a quick mockup of the change, picked by the referee model and shown to the user, or
-the user's existing mockup, before the task list, testers or reviews below.
+The picked picture is the specification. Before calling it done, take a picture of the finished
+screen at the same size and compare them. A difference in layout, order, size, spacing, colour or
+controls is a fault to fix, because the picked picture is what the owner agreed to; real data in
+place of sample text is expected.
 
 ## The task list is the test
 
-Each app gets a file of real user tasks, `IMPROVE_TASKS.md`, next to the app's code. Run any test
-scripts the project already has as part of it. If the file is missing, write one: five to ten
-things a person does and what they should see, such as "Drag the timeline: the time and video
-follow the finger while dragging". Base each task on how the app works now and what its README
-says, because an old request may describe something the user later changed or dropped.
+Each app has an `IMPROVE_TASKS.md` beside its code: five to ten things a person does and what they
+should see, such as "Drag the timeline: the time and the video follow the finger". Use the one
+that exists. If there is none, write it from how the app works now, because an old request may
+describe something since dropped. When the owner only asked a question or for a review, keep the list in
+your notes and add no file, because a review does not authorise project changes. In a public
+project it holds no customer names or private details, because publishing them exposes them for good.
 
-Run every task at phone size and desktop size (1440 x 900) on the live page, and screenshot each
-result. For phone size use Playwright with an iPhone device profile (`isMobile`, `hasTouch`), on WebKit,
-the iPhone's engine, when it is installed, and run it through `~/.claude/shared/pw-remote.sh` so
-the browsers load the Proxmox test server instead of the Mac (`AGENTS.md` §4), so
-taps and drags are real touch events; a resized desktop window only checks layout, so a
-touch task tested that way is marked couldn't tell. Say which device or emulation each result
-came from. Touch emulation does not pinch by itself: a zoom task needs a real two-finger gesture (for
-example two touch points sent through the Chrome DevTools protocol), or it is couldn't tell.
+Run the tasks before forming an opinion and again after changes, since a picture cannot show that
+scrolling or a tap works.
 
-The task list runs before any opinion and again after every change, because screenshots alone
-cannot show that scrolling, zoom or a tap works, and a change is not done because the code looks
-right. Record each task as passed, failed or couldn't tell; never call a couldn't-tell a pass.
-Tasks that already fail outside the area asked about are reported, not fixed, so a colors job
-does not turn into a video job.
+- Use a phone-size browser with touch switched on, on WebKit (the iPhone's engine) when it is
+  available, and a desktop browser at 1440 x 900. A narrow desktop window shows layout only, so it
+  cannot pass a touch task.
+- Run the browsers where the project's own page says to. Tests on the owner's Mac slow everything
+  else down, so prefer a home test server when the project names one.
+- Pinch-zoom needs a real two-finger gesture. Without one, that task is "couldn't tell", because
+  a visual approximation does not test the gesture.
+- Record each task as passed, failed or couldn't tell, and on which device or imitation of one. A
+  last check on the owner's real phone covers what imitation cannot, such as video playback.
 
-For broken behavior, use the `fix` skill's rule: a check that fails now and passes after, before
-any code changes.
+**Match the test to the change.** Small changes have waited hours on full runs.
 
-## Two reviewers, then agreement, then code
+| Change | Test |
+|---|---|
+| One part of one screen | The tasks that touch it, plus a look at that page at both sizes |
+| A part several screens share, or the page frame | The tasks on every screen that uses it |
+| A release for other people | The project's whole set, once, unless the reuse rule below covers it |
 
-Claude and Codex review separately, so neither anchors the other. Codex in review mode will not
-run commands or open files, and it does not have the checklist skills, so paste the code it needs
-and the relevant rule lines from the loaded checklists into the prompt, and attach screenshots by
-absolute path. The prompt goes after `--`, or the last image flag reads it as a file:
+A full run on a matching version stands for an identical release. A changed release re-checks
+everything its differences could affect, a risky or shared change gets the full run, and a new
+symptom means re-check, because a pass proves only the version it ran on.
 
-Use the reviewer command in `~/.claude/shared/codex.md`, adding the screenshots:
+Between attempts, rerun only what failed and what the fix touched.
 
-```bash
-python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
-  -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  --image /abs/path/shot-phone.png --image /abs/path/shot-desktop.png -- \
-  "<goal in the user's words>. <task results>. <code excerpt>. Review against these rules: <pasted rule lines>. List problems a user would hit, most serious first." < /dev/null
-```
+For behaviour that is broken, have a check that fails now and passes afterwards, because a fix
+without one is a guess.
 
-The user's rule: no code until Codex and Fable (at medium effort) agree on each change. This
-skill's review rule wins over the general one in `CLAUDE.md` §6. Send all items in one prompt per round and argue only the
-ones they disagree on, and build the agreed ones while the rest are argued, because they were never in doubt; at most two rounds on any item. If they still disagree, pick
-against criteria in the user's own words where possible ("easy for anyone at home", "highest quality video",
-"fewer buttons", "works one-handed on an iPhone"): tell the user the pick and the reason in one line
-and carry on unless they object. You are not one of the two sides, so the pick is yours to make. When
-neither option clearly wins, take the one you would recommend and say so in that same line. A retry of an agreed fix
-needs no new agreement unless the approach changes.
+## A second AI checks the work
 
-**Fix screen by screen as findings arrive** (`CLAUDE.md` §5). Start a helper on a screen as soon
-as its first agreed fix exists; later fixes reach it with SendMessage. Screens that
-do not overlap run as separate helpers under `~/.claude/shared/helpers.md`, each with its own
-test target, and each screen ships as its own pull request when its helper reports, so the user
-can try it while other screens are still being audited. In a deep run, fixing screen 1 starts
-while screen 2 is still being screenshotted.
+The AI that made the change does not approve it. Before the owner is told it is finished, a
+different one reviews the change and the before and after pictures: Codex when Claude did the work,
+Claude when Codex did. This catches blind spots shared by the implementation and its tests.
+A one-line fix does not need this, unless the change can lose data, touches permissions or shared
+code, or fixes a fault that came back. Those always get this check and a full re-run, whatever the
+size, because they are where small changes have done the most harm.
 
-**Picture checks before AI eyes** (cheapest check first, `AGENTS.md` §4). When the project has
-Playwright `toHaveScreenshot` checks or a changed-tests-only script, run those first. Claude,
-Codex and Fable then review the screens whose picture changed, the screens the user named, the
-diff, and any screen the change reaches that has no picture check.
+Give the reviewer the owner's own words, the picked picture, the task results, the changed code and
+the checklist lines that apply, since it starts knowing none of them. Ask for problems a person
+would hit, most serious first.
 
-If you are Codex, you cannot start Fable or ask yourself for a second opinion, so stop
-at the agreement step and hand the findings and proposed change to the user for Claude's read.
+The `build` skill's [other-ai.md](../build/other-ai.md) has the one command for both directions. Add each
+picture with `--image`. This one final check also covers a screen `site-design` built, so that page
+does not order a second one.
 
-## Ship live, then test back and forth
+Keep review to the limit set in [other-ai.md](../build/other-ai.md), so it does not expand the job indefinitely. For remaining disagreements
+about something other than the look, choose what best fits the owner's words and give the pick and reason in one line. A fault in this change that loses data or weakens security is fixed because the owner
+cannot safely use the result with it left open. One that was there before goes in the reply, worst first, instead of
+being fixed unasked. When the other AI cannot be reached, say the check did not
+happen; silence is not approval.
 
-The user's standing approval: each agreed fix goes live as soon as it is made, without asking
-first. Live means wherever the
-project's own deploy steps put it (its README says how); find it in the repo (deploy workflow, hosting
-config, README). If none exists, there is no live yet: fix and test locally and say in one line
-that the project has no deploy step. Before the first edit, write undo steps the way the project already does (for example a dated
-entry in an `UNDO.md` file), because live changes need a way back.
+## Getting it in front of the owner
 
-After each fix, hard-reload the page or bump the file's version tag and confirm the new code
-loaded, because cached files make a retest pass or fail on the old code. Then rerun the tasks at
-both sizes, send Codex the diff and the new screenshots, and loop until the tasks pass and Codex
-has no blocker. If the live page cannot be reached, the change is reported as untested, never as
-done. Stop after three attempts on the same item and report what each attempt showed.
+The steps above are how you work, not what you tell the owner; when access blocks work, give the missing prerequisite and what the owner will see next, because test files, browser settings and review rounds do not help clear the block.
 
-When one problem is found, search the app for the same cause and fix it there too, with the same
-checks. Keep it to that cause; a sweep is not a general cleanup.
+Follow the project's own page for how changes are saved, reviewed and put live. Know the way back before a live change so it can be
+undone if it fails. Leave other chats' unfinished changes alone so their work is not lost.
 
-## When to ask
+Once the check above passes, put the change where the owner uses the app and give the link, so
+they can try it while any wider tests finish. Separate screens can arrive as they are ready, so
+independent work does not keep the owner waiting. A package for other people waits until everything
+is finished and tested.
 
-Never wait on the user. Only deleting data, spending money, a full Home Assistant restart or a
-permission prompt stops for them (`AGENTS.md` §0), stated in one line as what is needed. Everything else carries on, with the reason said in one line. If the user says "don't ask again", save that as a memory note for the project and stop
-asking there.
+After each change, confirm the page is showing the new version before retesting, because a saved
+old copy makes the test prove nothing. If the live page cannot be reached, call the change
+untested.
+
+After three failed attempts at the same fault, stop and report what each showed, because repeating
+an approach without new evidence has stopped helping.
+
+During long work, the owner needs what is finished, what is running and roughly how long is left,
+because silence looks like a stall.
 
 ## Done
 
-Every task that passed before still passes, every task for the area asked about passes at phone
-and desktop size on the live page, and any other failures are listed as left over. The user has
-seen before and after screenshots, Codex reviewed the final diff, every change was agreed by Codex
-and Fable or picked with the reason given, and the undo steps are written. Report it as one short
-table of what changed, the task results, and anything left over.
+- Every task for the area passes at both sizes on the live page after the last change, nothing
+  that worked before is broken, and anything that could not be told is named. Passes on parts the
+  last change could not affect stand, as the project's `## Proven` list records, and the reply says
+  which were carried over.
+- The same fault was looked for on the rest of the page and wherever the same part is used.
+- If the look changed, the owner picked it and the finished screen matches the pick.
+- A different AI checked it, or the reply says that did not happen.
+- The reply is short, in everyday words: what is different now, the link, before and after pictures, anything
+  left over and the next step if there is one, in everyday words a non-programmer can act on.

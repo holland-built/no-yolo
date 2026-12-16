@@ -9,7 +9,7 @@ export IMMICH_LIBRARY=/srv/immich/library       # host folder Immich mounts as /
 # optional: IMMICH_URL, IMMICH_PG, IMMICH_SERVER, IMMICH_ML (container names)
 ```
 
-Every script prints its full help with `-h`. Nothing deletes without `--go` (or `--yes` for `empty.py`), and every change is logged first. Trash rows from every step go through `trash.py`.
+Every script prints its full help with `-h`. Nothing deletes without `--go` (or `--yes` for `empty.py`), and every change is logged first. Trash rows from every step go through `trash.py`, except `dupes.py apply`, which moves the removed copy's albums to the kept copy first and then trashes it with its own owner, favorite and checksum checks; run it only after every row in `review.tsv` is settled.
 
 | Script | Purpose | Example |
 |---|---|---|
@@ -23,7 +23,7 @@ Every script prints its full help with `-h`. Nothing deletes without `--go` (or 
 | `action.py` | Turn fast bursts into the best stills plus a short MP4 clip; protect burst photos from other steps. | `./action.py runs --work w/act; ./action.py sheets --work w/act; ./action.py peaks --work w/act --answers w/act/ja` ... `./action.py rows --work w/act --out action-rows.json` |
 | `highlights.py` | Cut long videos into 25-35 s highlight clips (same-day videos combined), then trash originals. | `./highlights.py list --work w/vid; ./highlights.py plan --work w/vid --clip 1-9,12 --trash 10,11 --trash-out vid-trash.json` ... `./highlights.py upload --work w/vid --album <album id>` |
 | `trash.py` | Move rows to Immich trash (skips favorites, album items, other owners, held ids), log first; restore from the log. | `./trash.py move --log near.log --hold w/act/hold.json --go < near-rows.json`; `./trash.py restore --log near.log --go < ids.json` |
-| `empty.py` | Write the list of everything in the owner's trash, then empty it, only with the owner's yes. | `./empty.py --list emptied-20261202.txt` then `./empty.py --list emptied-20261202b.txt --yes` |
+| `empty.py` | Write the list of everything in the owner's trash, then empty it, only with the owner's yes. | `./empty.py --list emptied-20261202.txt`, show it to the owner, then after their yes `./empty.py --list emptied-20261202b.txt --approved emptied-20261202.txt --yes` |
 
 Steps that need OpenCV (`dupes.py compare`, `sheets.py`, `junk.py export`, `action.py sheets|peaksheets|clips`) start a throwaway copy of the Immich ML image with no network, the library mounted read-only at `/data`, and the work folder at `/w`. Video steps use the ffmpeg inside the Immich server image the same way. Nothing new is installed.
 

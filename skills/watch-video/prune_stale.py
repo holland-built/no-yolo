@@ -21,7 +21,7 @@ When applying, in this order, so a failure leaves things as they were:
   3. append one entry to log.md under a "prune |" heading. The log is only ever appended to.
 The vault's own git history also holds the deleted files.
 """
-import datetime, filecmp, glob, os, re, shutil, sys
+import datetime, filecmp, glob, os, re, shutil, sys, tempfile
 
 DAYS = 30
 MAX_PER_RUN = 5
@@ -69,7 +69,11 @@ def candidates(vault, today, days=DAYS):
             ingested = datetime.date.fromisoformat(field(front, "date_ingested"))
         except ValueError:
             continue
-        topics = re.findall(r"[\w-]+", field(front, "topics").strip("[]"))
+        listed = field(front, "topics")
+        if "#" in listed or (listed.startswith("[") and not listed.endswith("]")):
+            skipped.append({"slug": os.path.basename(page)[:-3], "why": "its topics line has a comment or runs over several lines"})
+            continue
+        topics = re.findall(r"[\w-]+", listed.strip("[]"))
         if (today - ingested).days <= days or not topics or not all(t.startswith("tool-") for t in topics):
             continue
         slug = os.path.basename(page)[:-3]
@@ -86,6 +90,10 @@ def candidates(vault, today, days=DAYS):
             skipped.append({"slug": slug, "why": "the raw file resolves outside raw/videos"})
             continue
         refs = mentions(vault, f"raw/videos/{slug}", page)
+        with open(page) as f:
+            body = re.sub(r"^raw_path:.*$", "", f.read(), count=1, flags=re.M)
+        if re.search(r"videos/(?:\./)*" + re.escape(slug) + r"\b", body):
+            refs.append(os.path.basename(page) + " (its own text)")
         if refs:
             skipped.append({"slug": slug, "why": "still mentioned in " + ", ".join(sorted(set(refs)))})
             continue
@@ -94,13 +102,16 @@ def candidates(vault, today, days=DAYS):
 
 
 def write_atomic(path, text):
-    tmp = path + ".tmp"
-    with open(tmp, "w") as f:
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".prune-", suffix=".tmp")
+    with os.fdopen(fd, "w") as f:
         f.write(text)
     os.replace(tmp, path)
 
 
 def prune(vault, found, today, days=DAYS):
+    log = os.path.join(vault, "log.md")
+    if not os.path.isfile(log) or not os.access(log, os.W_OK):
+        raise OSError(f"{log} is missing or cannot be written, so a prune could not be recorded; nothing was changed")
     backup = os.path.join(os.path.dirname(os.path.abspath(vault)), "backups", f"vault-prune-{today.isoformat()}")
     os.makedirs(backup, exist_ok=True)
     if os.path.islink(backup):
@@ -132,7 +143,6 @@ def prune(vault, found, today, days=DAYS):
             done.append(c)
     finally:  # 3. log whatever was deleted, even if a later one failed. Append only.
         if done:
-            log = os.path.join(vault, "log.md")
             with open(log, "rb") as f:
                 f.seek(0, os.SEEK_END)
                 ends_with_newline = f.tell() == 0 or (f.seek(-1, os.SEEK_END) or f.read(1)) == b"\n"
@@ -156,7 +166,7 @@ def run(vault, today, apply=False, days=DAYS, limit=MAX_PER_RUN):
     if apply and len(found) > limit:
         out.append(f"{len(found)} candidates is more than the limit of {limit}, so none were pruned:")
         out += listing
-        out.append(f"Look at the list, then run again with --apply --max {len(found)} if it is right.")
+        out.append(f"Show this list to the owner; only after their yes, run again with --apply --max {len(found)}.")
         return "\n".join(out)
     if apply:
         prune(vault, found, today, days)

@@ -1,0 +1,238 @@
+[
+ {
+  "q": "the camera dashboard looks off on my phone, the buttons are cramped and the colours are muddy",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "the camera app home page feels clunky, can you clean it up",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "the settings screen in my web app is ugly and confusing, make it better",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "polish the report page at localhost:3000/report before I show it to my boss",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "this page looks like every other AI generated site, make it look less generic",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "the wording on the signup form is bad and the error messages make no sense",
+  "ok": [
+   "improve",
+   "better-writing"
+  ]
+ },
+ {
+  "q": "the login page button does nothing when I tap it on my iphone",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "I need a new landing page for this camera app, what should it look like",
+  "ok": [
+   "site-design"
+  ]
+ },
+ {
+  "q": "redesign the dashboard layout from scratch, show me a few options to pick from",
+  "ok": [
+   "site-design"
+  ]
+ },
+ {
+  "q": "what should the new settings page for the camera app look like",
+  "ok": [
+   "site-design"
+  ]
+ },
+ {
+  "q": "review the camera web app for accessibility and layout problems and give me a ranked list, don't change anything",
+  "ok": [
+   "better-interface",
+   "better-accessibility"
+  ]
+ },
+ {
+  "q": "audit the checkout screen against WCAG and tell me what fails",
+  "ok": [
+   "better-accessibility",
+   "better-interface"
+  ]
+ },
+ {
+  "q": "build me a new page in the camera app that lists each camera with an on/off toggle",
+  "ok": [
+   "build"
+  ]
+ },
+ {
+  "q": "add a dark mode toggle to the camera app",
+  "ok": [
+   "build"
+  ]
+ },
+ {
+  "q": "the dashboard throws a TypeError: cannot read properties of undefined when I open it",
+  "ok": [
+   "fix"
+  ]
+ },
+ {
+  "q": "npm run build is failing on the camera app with a module not found error",
+  "ok": [
+   "fix"
+  ]
+ },
+ {
+  "q": "pick a better colour palette for my app and check the contrast",
+  "ok": [
+   "better-colors",
+   "improve"
+  ]
+ },
+ {
+  "q": "make the fonts in the camera app look more professional, the line spacing is off",
+  "ok": [
+   "better-typography",
+   "improve"
+  ]
+ },
+ {
+  "q": "the card animations in the camera app feel janky, smooth them out",
+  "ok": [
+   "improve",
+   "better-motion",
+   "better-ui"
+  ]
+ },
+ {
+  "q": "write a quick start guide for the camera app that my team can follow, with the setup steps",
+  "ok": [
+   "write-doc"
+  ]
+ },
+ {
+  "q": "write up a one-page summary for leadership on how the camera app rollout went",
+  "ok": [
+   "write-doc"
+  ]
+ },
+ {
+  "q": "draft an email to the vendor's support team asking why the camera app's login keeps timing out",
+  "ok": [
+   "write-doc"
+  ]
+ },
+ {
+  "q": "write a README for the camera app repo so strangers can install it",
+  "ok": [
+   "github-readme"
+  ]
+ },
+ {
+  "q": "write me a prompt I can paste into another chat to rewrite the README in my other project",
+  "ok": [
+   "better"
+  ]
+ },
+ {
+  "q": "make this prompt better before I send it: summarise the meeting notes",
+  "ok": [
+   "better"
+  ]
+ },
+ {
+  "q": "I told you that 10 times, why does it keep putting the save button at the bottom of the settings page",
+  "ok": [
+   "retro"
+  ]
+ },
+ {
+  "q": "how many times do I have to say it, the dashboard still uses the cream background I banned",
+  "ok": [
+   "retro"
+  ]
+ },
+ {
+  "q": "this page looks really cramped and busy, there's just stuff everywhere",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "i cant scroll the dashboard on my phone",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "the report page doesn't look like the mockup I picked",
+  "ok": [
+   "improve"
+  ]
+ },
+ {
+  "q": "the checkout page crashes with error 422 when I press submit",
+  "ok": [
+   "fix"
+  ]
+ },
+ {
+  "q": "add a search box to the report page",
+  "ok": [
+   "build"
+  ]
+ },
+ {
+  "q": "which skills do I actually use, I think I have too many",
+  "ok": [
+   "skill-audit"
+  ]
+ },
+ {
+  "q": "are any of my skills out of date",
+  "ok": [
+   "skill-audit"
+  ]
+ },
+ {
+  "q": "there's a new Claude model out, do my rules still fit it",
+  "ok": [
+   "skill-audit"
+  ]
+ },
+ {
+  "q": "find me a skill that can edit video",
+  "ok": [
+   "find-skills"
+  ]
+ },
+ {
+  "q": "write a skill that renames my photos by date",
+  "ok": [
+   "writing",
+   "build"
+  ]
+ },
+ {
+  "q": "what's new in the last 30 days with Claude Code skills",
+  "ok": [
+   "research"
+  ]
+ }
+]

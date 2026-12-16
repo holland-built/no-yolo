@@ -5,6 +5,11 @@ description: "Use when the user wants a document a person will read: a guide, qu
 
 # write-doc
 
+Create a document its reader can act on: follow a guide, make a decision from a report, or take
+over a tool without reconstructing the author's intent. It is ready when the rendered draft is
+usable in its intended format, instructions have observable results, and findings trace to the
+supplied evidence. Report any check that could not be made.
+
 If `private.md` sits beside this file, read it first. It holds this machine's house examples,
 brand colours and extra keep-out rules, and wins over the general defaults below.
 
@@ -14,41 +19,41 @@ The readers are colleagues, leadership, customers, and whoever maintains a tool 
 the document once, in a hurry, often on a phone or printed, and decide from the first screen
 whether it is worth their time. Everything below follows from that reader.
 
-## The first three lines
+## The first screen
 
 The title says what the thing is and who it is for ("Pipeline agent: quick start"). The next
-line says what it does, links to it, and says how long it takes ("Setup takes about 2 minutes.
-There is nothing to install."). A report or update opens with its conclusion instead ("Keep
-Thinking and cut the slow writing steps."). A reader who stops after three lines should still
+part says what it does, links to it, and gives the time it takes when that has been measured
+("Setup takes about 2 minutes. There is nothing to install.").
+A report or update opens with its conclusion instead. A reader who stops at the opening should still
 know what to do or what was found.
 
 ## Shape by type
 
-Each type has its own shape, so pick the type first. A guide's numbered steps in an email, or a
-report's caveats in a post summary, make the document harder to use.
+The shape serves the reader's task. These patterns keep setup instructions, decisions and
+requests easy to find; use the one that fits the document.
 
 | Type | Opens with | Body | Length | Ends with |
 |---|---|---|---|---|
-| Guide or quick start | What + who, link, time | "Set up once (5 minutes)", then everyday steps, then a picture section | About one printed page plus pictures | "Stuck?" and who to ask |
+| Guide or quick start | What + who, link, measured time | "Set up once", then everyday steps, then a picture section | About one printed page plus pictures | "Stuck?" and who to ask |
 | Report or update | The conclusion | What was found; a table of what was tested and numbered suggestions when the source has them | 300 to 600 words | Any estimate, with its caveat |
-| Email | Subject line that names the ask | Two short paragraphs of context, then numbered questions or asks | As short as it can be | Any reference ID, then "Thanks" |
-| Intranet post | One-line lead | Three facts (what it shows, who it is for, how long), then Details | Short | Attachments table |
-| Intranet list item | One-sentence summary | An access note when the link is private | One sentence each | n/a |
-| Leadership doc | The recommendation in one line | Evidence, Barriers, Recommendation as bullets | One page | The ask |
+| Email | Subject line that names the ask; first sentence gives the conclusion or status supported by the notes, so the reader sees the point immediately | Two short paragraphs of context, then numbered questions or asks | As short as it can be | Any reference ID, then "Thanks" |
+| Intranet post | What it shows, who it is for, how long | Details the reader needs to use it | Short | Attachments table |
+| Intranet list item | A summary the reader can recognise in the list | An access note when the link is private | One sentence each | n/a |
+| Leadership doc | The recommendation | Evidence, Barriers, Recommendation as bullets | One page | The ask |
 | Customer one-pager | "Prepared for [customer]" | Formal, branded, the customer's situation and the proposal | One page | Next step and contact |
-| Maintainer handoff | What it is and where it lives | Short bullets, column tables, how to run and change it | As needed | Known limitations |
+| Maintainer handoff | What it is and where it lives | Bullets, column tables, how to run and change it | As needed | Known limitations |
 
-## Keep it short enough to use
+## Make the reader's task easy to find
 
 Published documents (posts, guides, a README turned into a PDF) follow the same style as a good
 GitHub README (see the `github-readme` skill), because the readers are the same hurried people.
 
 - **A table wherever things are compared or listed**: commands (Command | What it does), keys or
   files (Key | Saved in | Used for), choices (Status | Means | Do this), troubleshooting
-  (Symptom | Cause | Fix). Three or four columns at most, so it reads on a phone and in print.
-  Prose comparisons hide the one row the reader came for.
-- **A numbered quick start of five steps or fewer**, such as "Set up once (5 minutes)". Longer
-  than five means some steps are reference material or belong to a later section.
+  (Symptom | Cause | Fix). Columns need to remain readable on a phone and in print; prose
+  comparisons hide the one row the reader came for.
+- **A numbered quick start** that takes the reader to a working result. Optional settings and
+  reference material belong later, so the reader can finish setup without detours.
 - **Reference material folded or moved out of the way**: every setting, what each count means,
   notes for whoever changes the scripts. Fold it into a collapsible section where the format has
   one (a README, an HTML page); in a post or PDF, move it to an appendix at the end or into an
@@ -81,49 +86,66 @@ does not know whether to keep going. A command sits in its own copy block with a
 comment above it saying what it does, because the reader copies the line and the comment
 travels with it.
 
-A warning is one sentence with its reason ("Attach only the .json file, never the report's
-.html: the report holds passwords."). A warning at the top gets skimmed past before the reader
+A warning sits beside the risky action and gives its reason ("Attach only the .json file, never
+the report's .html: the report holds passwords."). A warning at the top gets skimmed past before the reader
 reaches the risky step.
 
-Pictures go in their own section, cropped, with alt text that says what is on screen, and every
-name in them is invented ("Example Account Inc"). Label invented examples as examples, and never
-invent a finding, number or quote: a made-up result in a report is a false statement with the
-user's name on it.
+Pictures go in their own section, cropped, with alt text that says what is on screen. Every name in them is invented
+("Example Account Inc") so examples do not expose real people or customers. Label invented
+examples as examples, and never invent a finding, number or quote: a made-up result in a report
+is a false statement with the user's name on it.
+
+For a paste-ready email, the draft in chat is the shown draft; no separate render or visual-style
+review is needed, because the deliverable is text to paste into the mail app.
 
 ## Look
 
 Internal documents use one plain sans-serif font, one dark accent colour for headings and a
-white background. Customer-facing documents use the company's brand. A company template's own
-fonts and colours win over both.
+white background. Customer-facing documents use the
+company's brand. A company template's own fonts and colours win over both, so the document matches
+the company's other material.
 
-The banned styles in `~/.claude/shared/AGENTS.md` §7 apply to every document, with its
+The styles to avoid in the `site-design` skill ([SKILL.md](../site-design/SKILL.md)) apply to every document, with its
 exceptions, because they are what make generated pages look generated.
 
 ## Keep out
 
-- Customer names, domains, deal sizes and call details in examples, samples or anything shared
-  beyond that customer, because a document travels further than its first reader.
-- Secrets, keys, passwords and anything a security report says about a customer's credentials.
+- Customer names, domains, deal sizes and call details in examples, samples or anything public
+  or shared outside the user's team and that customer, because a document travels further than
+  its first reader. Internal emails to the user's own team may name the customer.
+- Actions or attribution the notes do not state: "the case is open" does not mean "I opened it",
+  because changing who did what invents a fact in the author's name.
+- Secrets, keys, passwords and anything a security report says about a customer's credentials,
+  because sharing the document would also share access or sensitive security findings.
 - Talk about how the document or tool was made with AI, sales language, filler intros, emoji and
   exclamation marks, because the reader came for the facts.
 - A customer one-pager names its own customer and nobody else's.
 
 ## Hand-offs
 
-Run `humanizer` over the prose last, if it is installed. The `docx` and `pptx` skills produce
-Word and PowerPoint files, and `github-readme` owns READMEs that live in a repo. A deck keeps its
-company template, and gets a dated backup before any edit (see `~/.claude/shared/AGENTS.md` §7).
+Run `humanizer` over the prose last, before showing the draft, when installed; never defer it as
+a next step for the user, because the draft they see should already have the wording pass. (Claude: Skill tool; Codex: open its `SKILL.md`).
+Use the available Word or PowerPoint skill (`docx` or `pptx` where those are their names) for
+those formats, and `github-readme` for READMEs in a repo, because they hold the format's own checks.
+A deck keeps its company template, and gets a dated backup before any edit so a bad edit can
+be undone: a copy named
+`<Deck> - backup YYYY-MM-DD <reason>.pptx` in a `backup/` folder beside the deck. Keep the newest 5 and
+move older ones to the Trash.
+
+The checks above are how you work, not a to-do list to append to the draft; report only a real
+blocker or unchecked part, because the owner needs the document rather than its production plan.
 
 ## Done
 
-- The title names what it is and who it is for, and the first three lines work on their own.
-- The shape and length match the type in the table.
-- Lists and comparisons are tables, the quick start has five steps or fewer, reference material
-  is folded or in an appendix, warnings sit visible at their step, and no fact appears twice.
+- Open the rendered draft in its intended format. Its opening identifies the audience and task
+  or conclusion; its shape fits the type above. Tables are readable, reference material is out
+  of the reader's path, warnings stay at their steps, and facts are not duplicated.
+- Guide steps have one action and an observable result. Where a safe trial is possible, compare those results with a trial
+  using sample data; for reports, trace findings, numbers and quotes to the source material.
+  Any instruction that could not be tried or result that could not be checked is labelled.
+- Pictures have alt text and labelled invented examples; the draft contains nothing from the
+  keep-out lists. Its look matches the applicable brand or template, with no banned style.
 - For an existing document, the user saw the section-by-section lines table and said go before
-  any edit.
-- Every step has one action and says what the reader should see.
-- Pictures are in their own section with invented names, and no finding or number is invented.
-- Nothing from the keep-out list (or `private.md`'s) is present.
-- The look matches internal, customer-facing or the company template, with no banned style.
-- `humanizer` ran on the prose, and the user has seen the draft before it is sent or published.
+  editing. Any deck edit has its backup in the specified folder.
+- `humanizer` ran when available, and the user has seen the draft before sending or publication,
+  because it will speak in their name. Missing checks are reported rather than counted as passes.

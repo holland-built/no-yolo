@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a look</title>
+<style>
+  :root { color-scheme: light dark; --page: #fff; --text: #17191c; --quiet: #5a6068; --line: #767d87; --bar: #f3f4f6; --main: #1a56b8; --on-main: #fff; }
+  @media (prefers-color-scheme: dark) { :root { --page: #0f1113; --text: #f2f3f5; --quiet: #a6adb7; --line: #7a828d; --bar: #17191c; --main: #7db2ff; --on-main: #0f1113; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.5 system-ui, sans-serif; }
+  main { padding: 24px clamp(12px, 2vw, 32px) 64px; }
+  h1 { font-size: 24px; line-height: 1.25; margin: 0; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.3; margin: 40px 0 0; }
+  p { margin: 4px 0 0; max-width: 75ch; }
+  legend { padding: 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  .answer { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 12px clamp(12px, 2vw, 32px); background: var(--bar); border-bottom: 1px solid var(--line); }
+  .answer output { font-weight: 600; }
+  .answer label { display: flex; flex: 1 1 240px; gap: 8px; align-items: center; }
+  .answer input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; font: inherit; color: inherit; background: var(--page); border: 1px solid var(--line); border-radius: 8px; }
+  button { min-height: 44px; padding: 0 16px; font: inherit; font-weight: 600; border: 0; border-radius: 8px; background: var(--main); color: var(--on-main); cursor: pointer; }
+  .views { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .views label { display: flex; flex: none; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .choice { margin-top: 24px; }
+  .choice > label { display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: 18px; font-weight: 600; cursor: pointer; }
+  .choice input, .views input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--main); }
+  fieldset { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 1200px), 1fr)); gap: 0 24px; }
+  legend { grid-column: 1 / -1; }
+  .picture { display: block; margin-top: 12px; cursor: pointer; }
+  .picture img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .picture.narrow img { max-width: 390px; }
+  .choice:has(input:checked) .picture img { outline: 4px solid var(--main); }
+  .missing { margin-top: 12px; padding: 24px; border: 1px dashed var(--line); }
+  a { color: var(--main); }
+  :focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="answer">
+  <output id="answer" aria-live="polite"></output>
+  <label>Comment <input id="comment" autocomplete="off"></label>
+  <button id="copy" type="button">Copy answer</button>
+  <div class="views" id="views" role="radiogroup" aria-label="Picture size"></div>
+</div>
+<main>
+  <h1 id="title"></h1>
+  <p id="intro"></p>
+  <div id="sections"></div>
+</main>
+<script>
+// Fill in this part. The recommended choice goes first in each section and needs a `why`.
+// `pictures` names can be anything, such as Desktop, Phone, Dark. Use the same names for every choice.
+// `live` (a link to try it) and `today` (the screen as it is now) are optional.
+const page = {
+  title: 'Network overview: pick a look',
+  intro: 'Click the one you like. You can also type the letter and number in the chat.',
+  narrow: ['Phone'],
+  sections: [
+    { letter: 'A', title: 'Layout',
+      choices: [
+        { name: 'Problems first', why: 'You see what is broken without scrolling.', pictures: { Desktop: 'a1-desktop.png', Phone: 'a1-phone.png' } },
+        { name: 'Numbers across the top', why: 'Calmer, but problems sit lower down.', pictures: { Desktop: 'a2-desktop.png', Phone: 'a2-phone.png' } },
+        { name: 'One list', why: 'Shortest page, with no charts.', pictures: { Desktop: 'a3-desktop.png', Phone: 'a3-phone.png' } },
+      ],
+      today: { Desktop: 'today-desktop.png', Phone: 'today-phone.png' } },
+  ],
+}
+// Nothing below needs changing.
+const $ = id => document.getElementById(id)
+const make = (tag, props = {}, ...kids) => { const el = Object.assign(document.createElement(tag), props); el.append(...kids); return el }
+const picks = {}
+const views = [...new Set(page.sections.flatMap(s => s.choices.flatMap(c => Object.keys(c.pictures))))]
+
+function showAnswer() {
+  const waiting = page.sections.filter(s => !picks[s.letter]).map(s => s.letter)
+  const chosen = page.sections.filter(s => picks[s.letter]).map(s => `${s.letter} ${picks[s.letter]}`).join(' ')
+  $('answer').textContent = [chosen, waiting.length ? `Pick one for ${waiting.join(', ')}` : ''].filter(Boolean).join('. ')
+  return [chosen, $('comment').value.trim()].filter(Boolean).join('. ')
+}
+function picture(pictures, name) {
+  const box = make('div')
+  box.draw = view => {
+    const missing = text => make('p', { className: 'missing', textContent: text })
+    if (!pictures[view]) return box.replaceChildren(missing(`No ${view.toLowerCase()} picture`))
+    const img = make('img', { src: pictures[view], alt: `${name}, ${view.toLowerCase()}` })
+    img.onerror = () => img.isConnected && box.replaceChildren(missing(`Picture not found: ${pictures[view]}`))
+    box.replaceChildren(make('div', { className: 'picture' + (page.narrow.includes(view) ? ' narrow' : '') }, img))
+  }
+  boxes.push(box)
+  return box
+}
+const boxes = []
+document.title = $('title').textContent = page.title
+$('intro').textContent = page.intro
+for (const s of page.sections) {
+  const set = make('fieldset', {}, make('legend', {}, make('h2', { textContent: `${s.letter}. ${s.title}` })))
+  s.choices.forEach((c, i) => {
+    const radio = make('input', { type: 'radio', name: s.letter, value: i + 1, onchange() { picks[s.letter] = i + 1; showAnswer() } })
+    const pic = picture(c.pictures, c.name)
+    pic.onclick = () => radio.click()
+    set.append(make('div', { className: 'choice' },
+      make('label', {}, radio, `${s.letter} ${i + 1}: ${c.name}${i ? '' : ' (recommended)'}`),
+      make('p', { textContent: c.why }),
+      ...(c.live ? [make('p', {}, make('a', { href: c.live, textContent: 'Try it live', target: '_blank', rel: 'noopener' }))] : []),
+      pic))
+  })
+  if (s.today) set.append(make('div', { className: 'choice' }, make('h3', { textContent: 'Today, to compare' }), picture(s.today, 'Today')))
+  $('sections').append(set)
+}
+const show = view => boxes.forEach(b => b.draw(view))
+views.forEach((view, i) => $('views').append(make('label', {}, make('input', { type: 'radio', name: 'view', checked: !i, onchange: () => show(view) }), view)))
+$('copy').onclick = async () => {
+  const text = showAnswer()
+  if (!text) return
+  let ok = true
+  try { await navigator.clipboard.writeText(text) } catch {
+    const box = make('textarea', { value: text }); document.body.append(box); box.select()
+    try { ok = document.execCommand('copy') } catch { ok = false } finally { box.remove() }
+  }
+  const open = page.sections.filter(s => !picks[s.letter]).map(s => s.letter).join(', ')
+  $('copy').textContent = !ok ? 'Type it in the chat' : open ? `Copied, ${open} still open` : 'Copied'
+  setTimeout(() => { $('copy').textContent = 'Copy answer' }, 2000)
+}
+show(views[0])
+showAnswer()
+</script>
+</body>
+</html>

@@ -1,289 +1,229 @@
 ---
 name: build
-description: "Use when the user says build, make, add, or wants a feature, page, toggle, setting or script written, including small additions that look like a few lines, because those still get the Codex review. Settles what it should do, picks a plan, has Codex attack it, builds it and shows it working."
+description: "Use when the owner says build, build it, make, add, or wants a feature, page, toggle, setting, script or app that does not exist yet, including small additions that look like a few lines. Settles what it should do, builds it, has a different AI check it, and shows it working. Not for something that broke or runs slow (fix), an existing page that looks or behaves wrong (improve), or only asking what something should look like (site-design)."
 ---
 
 # build
 
-Build the thing. You know how to do that — this file only carries the parts you would
-otherwise get wrong here.
+Build the requested capability so the owner can use it where it belongs. The owner works alone,
+is not a programmer, and finds out what is wanted by looking at something, not by writing a spec.
+An early working version lets the owner steer; checks against the request and a run after the last
+change establish that the finished thing works.
 
-## What this is for
+"Can we build X?" gets an answer: yes or no, why, and what it takes. "Let's talk" or "don't code"
+means nothing is built until the owner says go, because discussing a possibility is not a request
+to build it.
 
-The user works alone and is not a programmer. The user finds out what is wanted by looking at
-something, not by writing a spec. So the job is to get something in front of the user quickly,
-while stopping the two failures that cost real time: building the wrong thing carefully, and a
-change nobody looked at.
+Load a named skill (Claude: Skill tool; Codex: open its `SKILL.md`), so the same instructions work in either setup.
 
-## The constraints
+Find the project first: its folder in `~/AI`, then Obsidian `Home/Apps and servers` for its address and where it runs. Ask for the missing location only if neither settles it, because a missing folder is not proof the project is absent.
 
-**Two models argue the approach, you pick, and the user can override.** When the shape is
-undecided and two approaches really differ, do not choose alone and do not hand the user a menu
-of technical options that only a programmer could judge. The user can say what matters, so settle three or four
-criteria first, as plain sentences such as "Works without a network". Choose them yourself and
-mark which are must-haves, then show them to the user without waiting for approval, because a pick
-that wins two small criteria can still fail the one that matters. Use the user's own criteria word
-for word when they give any. Then brief Fable and Astra separately on the same job and the same
-criteria, in one message so they run at the same time. Each returns its own best approach in plain
-words, plus how it does against each criterion. Neither sees the other's answer, so neither anchors on it.
+Look up every app or server the request names in the owner's Obsidian `Home/Apps and servers` notes before asking about it, because the notes may already settle where it runs and what it does.
 
-Fable is the Agent tool with `subagent_type: "Plan"`, `model: "fable"` and `effort: "medium"`,
-which cannot edit files. Astra is the `codex exec` form below with `-c model=gpt-6-astra`.
+## Who decides
 
-If both land on the same approach, take it and say what it is before any code is written.
-Otherwise pick the one that wins the must-haves; when both meet them, the one that wins more of the
-rest. Say the pick and the reason in one line before any code is written, record it in `PLAN.md`,
-and carry on; the user can interrupt with "the other one" at any point and you switch. You are not
-one of the two sides here, so the pick is yours to make, and stopping to ask would hand the user
-the technical menu this rule exists to avoid.
+**The owner picks looks. You decide the rest.** For anything that is not a look, find the facts
+yourself, take the best option, and say the pick in one line so the owner can change it. Best means
+the best result, not the quickest to build. A menu of technical choices only a programmer could
+judge stops the work and helps nobody.
 
-Whoever chose it, check the chosen approach before building: does it delete or overwrite data,
-send messages or emails, spend money, or restart Home Assistant, and does it meet every must-have?
-Any of the first four stops for the user in one line, because those cannot be undone by switching later; a missed must-have sends the
-approach back to the two models. Tests, not argument, decide whether code works.
-Skip the two-model step on the fast lane, and when only one approach is sensible on a job that is
-not big; a big build always gets both plans. The check on
-the chosen approach still runs on a single approach, because it is the safety floor.
+Some steps wait for the owner's clear yes, because they cannot be undone: deleting data for good,
+sending a message to a person they did not already ask you to send, spending money, and any restart the global rules or the project's
+own page reserve for the owner. Ask early, and carry on with every part that does not depend on it.
 
-**A picked mockup is the settled approach.** When a new page's look is unsettled, run
-`site-design` before the two plans; the variant the referee picks, shown to the user, is this
-mockup. What it should look like and do is then settled, so skip the two plans and the Codex attack on the approach below: on the
-interview-density build (2026-11-15) the two plans took ten minutes and agreed with the mockup.
-Still run the check on the chosen approach, Codex's check list, the after-step checks on a big
-build, and the final review, because those catch how it is built, which the mockup does not settle.
+## Only when a screen changes
 
-**Decide instead of asking.** The user makes no choices and is never waited on (`AGENTS.md`
-§0). Find facts yourself; for anything you would otherwise guess at, take the recommended answer,
-or have Fable referee it when it is close, and say each pick in one line where the user can
-revert it later. Only what physically needs the user (a phone setting, a password, a sign-in)
-goes to them.
+Skip this section for a script-only build, because there is no screen to judge.
 
-**A fresh reader checks the brief for gaps**, except on the fast lane. Once the goal and
-acceptance criteria are in `PLAN.md`, give that file to a reading subagent that has not seen this
-chat and ask it: "Report only the questions you would still need answered before you could plan
-this well. Rank them by importance." Answer what you can from the files, and settle the rest
-as above. You wrote the brief while knowing the whole chat, so you
-can't see what it leaves out, and a reader without the chat can. (From obra/superpowers
-brainstorming.)
+**A change to how something looks goes to `site-design` first.** It shows the owner several pictures
+side by side, the recommended one first with its reason, and the owner picks, because the owner
+judges by looking. No AI picks for the owner. Build the parts that do not depend on the look while waiting.
 
-**When the thing is throwaway, build it first.** If you could rebuild it in one sitting,
-nothing depends on it yet, and being wrong costs time rather than data — skip the options and
-show a rough version. What the user says about it is the real brief. Say "fast lane" out loud
-when you take it.
+No pictures are needed when nothing the owner sees changes, or when a fix restores a look already
+picked. For one new button or switch, the pictures can be quick: the real page with the new part in
+place.
 
-**The reviewer is the side that did not build.** Every Codex step below (the attack on the
-approach, the check list, the final review) assumes Claude builds. When the usage pick makes Codex
-the builder, a Claude helper or Fable does those steps instead, with the same prompts, because a
-builder never reviews its own work.
+**The picked picture is the spec.** Before calling it done, take a screenshot of the finished
+screen at the picture's size and put the two side by side. A difference in layout, order, size,
+spacing, colour or which controls appear is a bug to fix, because the owner has picked pictures before and then been given something else. Real data in place of sample text is expected. A look the
+picture does not settle goes back to `site-design`; it is not invented in code.
 
-**Codex sees the approach before the code exists**, unless you took the fast lane. This runs on
-the chosen approach even after the two-model step above, because there the two sides propose and
-never attack each other:
+Once a new page runs, run `better-interface` on it and fix the serious findings, unless
+`site-design` already did. Those are the layout and accessibility faults nobody notices until a
+reader hits one. If a fix would change the picked look, show the owner instead of changing it.
 
-Write the chosen approach in full to `<work>/build-approach.md` with the Write tool first. `<work>`
-here and below is a new folder for this run (the session's scratchpad when the system prompt names
-one), written out as a full path, because two chats using the same fixed file name overwrite each
-other. Free text goes in a file, never inside the quoted prompt, because a backtick or `$(...)` in
-it would run in the shell, and `codex-exec.py` gives Codex no stdin to pass it through.
-
-```bash
-python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
-  -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  "Read the approach at <work>/build-approach.md. What would make this the wrong approach? Concrete failure cases, not style." < /dev/null
-```
-
-`< /dev/null` is required. Empty output means it failed, not that it agreed. Use a stronger
-model only when undoing the decision later would mean rewriting rather than editing.
-
-**Codex writes the checks before the code exists**, in the same message as the call above, and
-also when a picked mockup skipped that call (then write the approach to `<work>/build-approach.md`
-first, as above, so the list is not built from a missing or old file). The model that writes the code also writes its
-tests, so its blind spots land in both; a list from another model, written before the build, is a
-verifier the build did not shape. Skip it on the fast lane, where the rough version is the question.
-
-```bash
-python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
-  -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  "Read the approach at <work>/build-approach.md and the acceptance criteria in <path to PLAN.md>. List the checks this work must pass before it counts as done: behaviours and edge cases, one plain line each, no test code. Mark the ones a runnable check (test, screenshot compare, template render) can prove." < /dev/null
-```
-
-Put the list in `PLAN.md`, then turn each check a new automated test can prove into a test, one at a time:
-one test, seen to fail, then the code that makes it pass, then the next. A screenshot compare or
-template render is its own proof: run it and keep the output. A check an existing test already
-proves needs no new test; name that test instead. Writing every test up front checks imagined behaviour
-rather than the code as it forms. Where a runnable check exists, use it over a model's opinion; a
-check that cannot be made runnable stays on the list as something to show working.
-
-**A big build gets a check after each major step.** Big means more than about five steps or
-about an hour of work, where a mistake found only at the end costs the most. After each major
-step, ask Fable or Astra, taking turns, at `effort: "low"` / `model_reasoning_effort=low`: give
-the plan and what the step changed, and ask "Is anything off-plan or broken? Answer yes or no,
-then one line." Keep the question that narrow, because a broad review at low effort returns a
-confident pass that means little. Check a yes against the code before acting on it; empty output
-is a failed check, not a pass. These checks never replace the final review.
-
-The same check runs in a build of any size right after a risky step: one that deletes or moves
-data, deploys, changes a shared file several helpers use, or adds an if/else path whose effect
-the tests cannot see. Size alone misses a small risky step, such as a 70-line change that decided
-when worktrees get removed, and a decision is cheapest to fix right after it is made.
-
-**Codex reviews the final diff** — after your last change, not before. If it finds something
-and you change the code, it reviews the new diff too. Tell it the intent and what is out of
-scope, because a reviewer that knows the goal can flag code the goal never needed, and one that
-does not will suggest more.
-
-New files are invisible to `git diff` until marked, so mark them first, and check the diff file
-is not empty before sending it. Write the intent, what is out of scope and the check list from
-`PLAN.md` (none on the fast lane) to `<work>/build-review-brief.md` with the Write tool, for the
-same shell reason as above. Over about 400 lines, split the diff by file or by step and send one
-call per part, because a reviewer cannot hold a big diff in one read and misses things. If
-`codex` is missing or fails, say "Codex review: couldn't tell" and why, and finish without it —
-never report a review that did not happen.
-
-```bash
-git add -N .
-git diff <base> > <work>/build-review.diff
-python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
-  -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  "Read the brief at <work>/build-review-brief.md (intent, out of scope, checks it must pass), then review the diff at <work>/build-review.diff. Only defects that would crash it or make it do the wrong thing in the intended case, and code the intent does not need. Also name each check in the brief, or obvious case, that no test covers, looking at the tests in the repo, not only those in the diff. Where the plan says nothing, judge by what a reasonable person using it would expect; silence is not permission. Ignore style. Label each blocker, should or nit. None is a valid answer. End with a Set aside list: one line per behaviour you chose not to judge as out of scope." < /dev/null
-```
-
-The Set aside list is there so nothing is dropped silently; read it, and judge anything on it that
-the user would care about.
-
-A check or obvious case that no test covers is a blocker unless you decline it in one line with a
-reason, because an untested case is where the builder's blind spot hides.
-
-**Check each finding against the code before acting on it.** Review loops grow a change one
-cheap-looking fix at a time, and the user maintains every added line. Judge a finding by what it
-costs if left, not by its label or how rare it is: anything that loses data, exposes a secret or
-breaks the intended case gets fixed; a guard for a case that does not matter, extra compatibility
-or a small slowdown gets declined in one line and listed as a follow-up. Prefer the fix that
-deletes or narrows code, and if review made the diff bigger, cut before the next round. Agree
-because the finding is right, not to end the loop. A finding that exists only because the brief
-was unclear gets the brief fixed and the review rerun, not a decline, because a decline leaves the
-misread code unreviewed. If two rounds in a row had real findings and you declined every one, stop
-and tell the user, because that is rubber-stamping, not review.
-
-**Two review rounds, then decide.** A third round rarely finds what the second missed. Settle
-the disputed small findings yourself and say in one line what you overrode. A blocker still open
-after two rounds is not a judgment call: stop and report it as failed, never as done.
-
-**When the work ends in a pull request**, the title says what changed for the user, and the
-description opens with the problem in the user's words, then the fix in a sentence, then how it
-was proved. The user reads it later to remember why the change exists, and a list of renamed
-functions does not answer that.
-
-**"Be ambitious" widens what is asked for, and simplicity still governs how it is built.** When
-the user says be ambitious, go all out, or asks for the full version, finish the thing they named:
-its empty and error states, full flow, keyboard use and polish are no longer speculative. Say in
-one line what that adds, write it into `PLAN.md` as acceptance criteria, and build each with the
-least code that does it. A new product area, such as accounts or sharing, still gets asked first.
-
-**Write the least code that does the job, and touch only what the job needs.** The user
-maintains it later without you, and cannot tell speculative code from needed code. Prefer, in
-order: a pattern the project already uses, the standard library or platform, a dependency
-already installed, then the smallest clear new code. Skip features, settings and wrappers
-nobody asked for. Never cut input checks, data safety, security or accessibility to get there —
-those fail silently. Leave nearby code, comments and formatting alone; mention unrelated dead
-code rather than deleting it, and remove only what your own change left unused. This is here
-because evals run without `~/.claude/CLAUDE.md`, so the skill has to carry it.
-
-**Split it and pick the builder** as `~/.claude/shared/codex.md` says under "Who does which
-job": the side with more usage left builds and the other checks and reviews, with the models,
-efforts and time limits from that table. Independent parts go to helpers at once
-(`~/.claude/shared/helpers.md`), each brief starting with its `Time limit:` line.
-
-**Live first, checks after.** As soon as it builds and runs, put it live with the project's deploy
-step and tell the user what to try, then finish the checks and review while they look. A change
-that a redeploy cannot undo (data, messages, money, a Home Assistant restart) waits for its
-checks; the way back is in `helpers.md` under "Live first, checks after".
-
-**Run it and paste what happened** — the real command and its real output. A passing test is
-not the thing working. If it draws a page, open the page.
-
-**A new page gets the design pass without being asked.** The user will not remember which design
-skill does what, so `/build` carries it. Before writing a page or screen, load `frontend-design`
-for the visual direction, so it does not come out looking like every other generated page. Once the
-page runs, run `better-interface` on it, unless `site-design` already
-did, and fix every `HIGH` finding, because those are the
-accessibility and layout failures nobody notices until a reader hits one. A small change to an
-existing page skips all of this; that is `/improve`'s job when it looks wrong.
-
-**Look up the current browser feature before writing page code.** Models lean on old patterns
-from their training, which adds JavaScript the browser now does for free. For each dialog, form,
-table, layout, animation or similar piece of a page, search first and use the guide that fits:
+**Web pages.** Models write old patterns from training, which adds code the browser now does for
+free. Before writing a dialog, form, table, layout or animation, look up the current way. The
+setting stays on, and app and customer names stay out of the search, because the tool otherwise
+reports searches to Google. If the lookup cannot run, carry on so an unavailable guide does not
+block the requested work.
 
 ```bash
 DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 search "<2-5 word capability>"
 DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 retrieve "<id>"
 ```
 
-Keep `DISABLE_TELEMETRY=1` and leave app and customer names out of the search, because the tool
-otherwise reports searches to Google. Skip it for backend work and text-only edits. The user never
-has to ask for this, and the reply does not mention it unless a guide changed what they will see.
-
-**A brand-new web app starts on Astryx with the house theme, without asking** (colours and corner sizes are in `~/.claude/shared/AGENTS.md`: Apple-Linear colours and Inter, light and dark). The user likes how it looks, and its
-ready-made tables, forms and chat screens cost far fewer tokens than writing them. Use React 19 or
-later, keep the `frontend-design` pass, and give the app the house theme from that file instead of the default Neutral look. The version script picks the newest release at least a week old, because
-Astryx is in beta and ships often.
+**A brand-new web app builds its parts with Astryx**, the owner's choice for how parts are built and
+spaced. The look comes from the picked picture, not from Astryx's default theme. The script picks
+the newest release at least a week old, because Astryx ships often and a fresh release can break.
+It needs React 19 or later.
+`<this skill>` is the folder this page is in.
 
 ```bash
-V=$(python3 ~/.claude/tools/astryx-version.py)
+V=$(python3 "<this skill>/scripts/astryx-version.py")
 npm install --save-exact --ignore-scripts @astryxdesign/core@$V @astryxdesign/theme-neutral@$V @stylexjs/stylex
 npm install -D --save-exact --ignore-scripts @astryxdesign/cli@$V
 npx astryx init
 ```
 
-Delete the `GEMINI.md` that `init` leaves, and read a part's guide with `npx astryx component <Name>`
-before using it.
+Read a part's guide with `npx astryx component <Name>` before using it, so the code follows its
+supported use. An existing app keeps its parts, because Astryx's theme has changed the fonts and
+colours of parts it was not used on.
 
-An existing app stays on what it uses unless the user asks to convert it, because in a test
-Astryx's theme changed the fonts, heading colors and page background of parts it was not used on.
-Converting is its own job, one app at a time, with before and after screenshots of every page.
+## Check the size first
 
-**Every check ends as passed, failed, or couldn't tell.** Report "couldn't tell" as that, never
-as a pass — a guessed pass is how a broken thing gets called done. Never weaken a check,
-loosen a test, or change what it expects so that it passes; fix the code or report the failure.
+The check fits the size of the change. Small changes here have waited hours on full test runs, and
+big ones have gone out with nobody looking.
 
-**Stop retrying after three attempts at the same failure.** Past that point retries rarely add
-evidence and burn the user's time. Say what you tried and what each attempt showed, carry on
-with any part of the build that does not depend on it, and hand back when nothing else can
-move without the user.
+| Size | Before building | After the last change |
+|---|---|---|
+| One line or a wording change | Nothing | Try it where it runs |
+| Throwaway: nothing depends on it, it will not be kept, and being wrong costs only time | Nothing. Say "fast lane" and show a rough version | Run it |
+| Normal (also anything throwaway that will be kept after all) | Goal and finish line in `PLAN.md` | Tests for the parts it touches, then the other AI checks the change |
+| Big (about an hour or more), or risky at any size | The other AI attacks the plan and lists the checks | The same, plus a check after each major or risky step, and the full test set once at the end |
 
-## Where the plan lives
+Risky means it can lose data, touches permissions (who can get in), touches shared code such as a
+part every screen shares, fixes a fault that came back, or takes a path the tests cannot see. A
+70-line change that decides what gets removed is risky. Risk overrides size: a risky one-line or
+throwaway change still gets the other AI's check and the full test set, because one line can still lose
+data or open access.
 
-Write `PLAN.md` in the project folder once you know what you are building: the goal in one
-line, what the user decided, and how you will both know it is finished. Update it at the end
-with what actually happened, including anything you changed your mind about.
+Before a release that other people download, the release needs a full run that matches it. One
+already done stands when the release is identical: no change to files, settings, dependencies or test
+data, so a merge that changes none of them needs no new run. When the release differs, re-check
+everything the differences could affect; a risky or shared difference, or a new symptom, gets a new
+full run.
+Between fix rounds, rerun only what failed and what the fix touched.
 
-**`PLAN.md` describes the job in hand, not the history of the project.** When a job finishes,
-replace the body with the next one and leave a single dated line under a `## Done` heading
-saying what shipped. If that list passes about twenty lines, cut the oldest half — anything
-worth keeping longer belongs in the vault or a commit message, both of which are searchable
-and neither of which is read start-to-finish by the next session.
+Quick checks run before slow ones, so a cheap failure shows up before a long run. When a change
+renames a label or moves a control, search the tests for the old words and fix them before any wide
+run, because stale tests have failed wide runs one at a time.
 
-The test: a file someone can read in under a minute. A `PLAN.md` nobody finishes reading
-stopped being a plan.
+After a disrupted test run, keep a finished group only when its pass is recorded, the version and
+setup match, and it is shown not to share state, such as a test database, with the rest. Rerun the
+failed, unrun and unproven groups. If isolation or setup cannot be shown, restart that run, because a
+pass saved from a broken setup proves nothing. Read a log's totals and first distinct errors before the whole log, and take a new screenshot only after
+the state changed, because a repeat that shows nothing new only costs time.
+
+## A different AI checks it
+
+Use the other AI for review (Codex when Claude built, Claude when Codex built), because the
+builder's blind spots can affect both code and tests. A helper of the same AI does not count.
+
+[other-ai.md](other-ai.md) has the command, the questions to ask and how to treat the findings. Read
+it before the first check of a job.
+
+If the other AI is missing, or its one retry fails, report "Not checked by a second AI, because ...",
+use a fresh helper of your own if available, and carry on. A missing review cannot count as approval.
+
+**When genuinely different approaches remain open**, compare independent proposals against the
+owner's must-haves and the outcomes that matter, such as "works without a network". Use the owner's own words for any they gave. Record your
+proposal before asking the other AI for one without showing it yours, so neither copies the other.
+Take the one that meets the must-haves, then the one that wins more of the rest, and say the pick and reason in one line before building.
+An already settled approach or picked picture needs no new contest.
+
+## The plan
+
+Write `PLAN.md` in the project's folder: the goal in one line, everything the owner asked for as a list, what was picked and why, and how both of you will know it is finished, in the owner's words.
+A request leaves the list only when it is done or the owner drops it, because requests have been
+lost along the way. On a big job, mark a step done only after its own check passed, so a fresh chat
+can carry on from the file.
+
+`PLAN.md` keeps a `## Proven` list, one line per check: check | result | commit or version | date.
+Record with it the uncommitted edits, settings, dependencies and test data the run used, because the
+same commit can test differently with those changed. A pass is reused only when the tested version
+matches, including those, so compare before running it again, and re-run when the match cannot be
+shown. A changed file, a risky or shared change, a release with differences or a new symptom means
+it runs again. The reply says which passes were carried over, so a fresh chat does
+not re-prove work that is already proven.
+
+`DECISIONS.md` in the same folder, when there is one, holds choices already made. Do not ask them
+again or undo them silently, because they are part of what the owner has already settled.
+
+For a big job, give the plan to a fresh helper that has not seen the chat and ask which questions it
+would still need answered. You wrote it knowing the whole chat, so you cannot see what it leaves out.
+
+Keep the file about the current job so the owner can find its state without reconstructing the
+conversation. When it ends, replace the body, keep the `## Proven` list and one dated line under `## Done`.
+
+## Building
+
+**The least code that does the job.** The owner maintains it alone and cannot tell needed code from
+extra code. Prefer, in order: a pattern the project already uses, the platform's own feature,
+something already installed, then the smallest clear new code. Add no feature, setting or wrapper
+nobody asked for, and leave nearby code alone. Input checks, data safety, security and accessibility
+stay intact, because those fail silently.
+Where a deliberate shortcut is left in the code, mark it with a comment starting `shortcut:` saying what was skipped and why, so a later search lists them; other things put off go in `PLAN.md`.
+
+For a ready-made app, check its own settings before opening code, because the requested capability may already be built in.
+
+Before reusing an existing alert or notification path, confirm it still reaches the owner end to end, because a successful send alone does not prove delivery.
+
+**"Be ambitious" or "go all out"** widens the thing that was named: its empty and error states,
+the full flow, keyboard use and polish. Write what that adds into `PLAN.md`. A whole new area, such
+as accounts or sharing, is offered in one line and built only if the owner picks it, because ambition
+within the request does not authorise a different job.
+
+**Tests prove the requested behaviour.** For each listed check a test can prove, use an existing
+test or add one that fails before the implementation and passes after it. Take them one at a time, because writing them all up front tests imagined behaviour. Keep their expectations intact; loosening them hides a failure.
+
+A failing test is written in `PLAN.md` as flaky and set aside, so it does not hold the release, only
+when all of these hold: it passes alone and on one rerun, it does not cover the change, and the change
+is not risky. Hours have gone on repeating tests where the fault was in the test, not the app.
+Otherwise chase it before release.
+
+**Separate parts run at the same time** when the tool can run helpers, so the owner is not left
+waiting. [helpers.md](helpers.md) says how to hand work out without helpers overwriting each other.
+The first piece is the smallest slice that opens, so the owner sees something early.
+
+**Other chats may be working in the same project.** Check which branch is checked out in the same
+command that changes it, and leave unfinished changes you did not make, so another chat's branch
+switch or edits cannot be overwritten.
+
+## Showing it
+
+The steps above are how you work, not what you tell the owner; when one question blocks the work, give that question and what happens after it, because a process tour does not clear the block.
+
+**Early, with the link.** As soon as it runs, use the project's way of putting it in front of the
+owner and say what to try. Label it as a first look that is not checked yet while the other AI's
+review runs, so the owner can steer without mistaking it for finished work. Changes that cannot
+be undone by restoring the old version, and packages other people download, wait for their checks.
+The work is called finished only after that review.
+
+**Long work shows where it stands**: what is running, what is finished, and roughly how long is
+left, without being asked, because silence leaves the owner unable to tell progress from a stall.
+
+**Run the real thing** after the last change where the owner uses it, including computer and phone
+sizes for a page, because tests alone cannot show the deployed result. The owner needs what you
+observed in everyday words; commands and output stay out of the reply unless asked for.
+
+**Checks end as passed, failed or couldn't tell**, because a guessed pass can label broken work done.
+
+**After three failed tries at the same fault, stop retrying.** Work out what the tries showed, ask the
+other AI for a fresh look, and carry on with the parts that do not depend on it, because repeating
+the same approach without new evidence has stopped helping.
+
+**Finishing includes merging, releasing, and closing the helpers and copies you opened**, so the
+owner is not left with an unfinished handoff. A pull request's title says what changed for the owner;
+its description gives the problem in their words, the fix and the proof, so it can be judged without the chat.
 
 ## Done
 
-Done is the user's acceptance criteria met and shown working — the thing asked for, doing what
-was asked, with the output on screen. Write those criteria into `PLAN.md` at the start, in the
-user's words, so "done" is not your opinion.
-
-Two things are true of every finished build, whichever lane you took: the user chose what got
-built, or was told the pick and the reason before the build began, and the side that did not build saw the final diff. If either is false, say
-so rather than calling it done.
-
-## Excuses to catch
-
-Each of these has sounded reasonable mid-build and cost the user later. When you hear yourself
-think the left column, do the right one.
-
-| The excuse | What to do instead |
-|---|---|
-| It's only a few lines, so it can skip the review | Small additions still get the Codex review on the diff |
-| The tests pass, so it works | Run the real thing; if it draws a page, open the page |
-| A setting or fallback might be handy later | Leave it out. The user maintains every line and can't tell which were speculative |
-| I should check with the user first | Take the recommended answer or have Fable referee it, and say the pick in one line |
+- Every request on the list in `PLAN.md` is met and was tried after the last change (a pass in
+  `## Proven` on unchanged files counts), or is named as not tried, with when it will be.
+- For a new look, the finished screen matches the picture the owner picked.
+- The other AI saw the final change when its size called for it, or the reply says why not.
+- No fault that loses data, opens a security hole or breaks what was asked for is still open. If one
+  is, the job is reported as not finished.
+- Nothing is left running or waiting without the reply saying so, and the reply ends with the one
+  next step, if there is one.

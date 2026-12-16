@@ -1,17 +1,17 @@
 ---
 name: retro
-description: "Use when the user asks for a retro or retrospective, or is frustrated at repeating a correction: I told you that 10 times, how many times do I have to say it, still doing it, again, you keep doing this, why did this take so long, what went wrong. Finds why it happened and the setup change that stops it coming back."
+description: "Use when the user asks for a retro or retrospective, or is frustrated at repeating a correction: I told you that 10 times, how many times do I have to say it, still doing it, you keep doing this, why did this take so long, what went wrong. Finds why it happened and the setup change that stops it coming back."
 ---
 
-<!-- Copied from mattpocock/skills (MIT), skills/engineering/retro, v1.3.2, 2026-11-13. Changed: step 1 points at this setup's `writing` skill; step 2 names where session logs live; step 3 offers git hooks and local scripts, never CI jobs, because GitHub runs no checks here; the description also fires on repeated corrections ("I told you that 10 times") and Claude may start it unprompted, because the user wants a repeat mistake audited rather than only apologised for. -->
+<!-- Adapted from mattpocock/skills (MIT), skills/engineering/retro, v1.3.2, 2026-11-13. Changed: step 1 points at this setup's `writing` skill; step 2 names where Claude Code and Codex keep session logs; step 3 offers git hooks and local scripts, never CI jobs, because GitHub runs no checks here; step 4 shows the change before it goes in, per the owner's rules; the description also fires on repeated corrections ("I told you that 10 times"), and the agent may start it unprompted, because the owner wants a repeat mistake audited rather than only apologised for. -->
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
 ## Steps
 
-1. Call the Skill tool with `writing` for the writing style guide.
+1. Load the `writing` skill for the writing style guide (Claude Code: the Skill tool; Codex: `$writing`, or read its `SKILL.md`).
 
-2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine, which are the `.jsonl` files under `~/.claude/projects/<project-folder>/`, newest last. If the user doesn't specify a session, default to the current one.
+2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine: Claude Code keeps them as `.jsonl` files under `~/.claude/projects/<project-folder>/` (and `~/.claude-work/projects/` for the work setup, if it exists), Codex under `~/.codex/sessions/<year>/<month>/<day>/`. Several chats run at once, so find the right one by session ID when known, else by project folder and time, not by which is newest. If the user doesn't specify a session, default to the current one. Say which evidence could not be found.
 
 3. Look for candidates for improvement in these categories.
 
@@ -23,7 +23,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 - **No-ops**: look for instructions in steering files that don't modify the agent's behavior. _Use when_ the steering files are large and unwieldy.
 - **Information access**: look for opportunities to increase the agent's access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
 
-4. Present these candidates to the user, in order of severity.
+4. Present these candidates to the user, in order of severity. A change to a rule or a skill is shown to the owner before it goes in. Fix the immediate mistake first when the job in hand already allows changes; when the owner only asked for the retro, report it instead.
 
 ## Reference
 
