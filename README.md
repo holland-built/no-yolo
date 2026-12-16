@@ -2,7 +2,7 @@
 
 [![MIT licence](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 ![macOS and Linux](https://img.shields.io/badge/macOS%20%7C%20Linux-supported-green)
-![29 commands](https://img.shields.io/badge/commands-29-8A2BE2)
+![28 commands](https://img.shields.io/badge/commands-28-8A2BE2)
 [![latest release](https://img.shields.io/github/v/release/holland-built/no-yolo)](https://github.com/holland-built/no-yolo/releases)
 ![last commit](https://img.shields.io/github/last-commit/holland-built/no-yolo)
 
@@ -85,16 +85,16 @@ with no command.
 | `/fix the login page throws a 500` | Reproduces the error, shows the cause, fixes it, shows it working |
 | `/build a Save button on the settings page` | Agrees what it should do, has a second AI attack the plan, builds it |
 | `/improve the checkout page feels clunky` | Tests on phone and computer sizes, fixes the worst problems, tests again |
-| `/site-design a landing page for a bakery` | Builds three versions, has a second AI check them, and shows them side by side |
-| `/dashboard-design is the overview clear?` | Gives a verdict, what works, then fixes in order |
-| `/grill-lite should I move my desk upstairs?` | Asks numbered questions, then saves your decisions |
+| `/site-design a landing page for a bakery` | Builds three versions, has a second AI check them, and shows them side by side. Dashboards too |
+| `/better grill me: should I move my desk upstairs?` | Asks numbered questions, then saves your decisions |
 | `/short` | Redoes the last reply shorter, next step first |
 | `/handoff` | Writes down where you got to for the next session |
 | `/retro` | Reviews a session and suggests what to change |
 | `/write-doc a quick start for the new laptop` | Writes a guide, report, email or post |
 | `/github-readme` | Tidies a repo and its README for GitHub |
+| `/research which password manager is best` | Checks your notes first, then the web, and saves a sourced answer |
 | `/last30days Claude Code` | Summarises what people said in the last 30 days |
-| `/claude-video <YouTube link>` | Summarises a video into your notes |
+| `/watch-video <YouTube link>` | Summarises a video into your notes |
 | `/photo-move my Google storage is full` | Moves the photos to your own Immich server and checks that each one arrived before any are deleted from Google |
 | `/skill-audit` | Shows which skills you use and which are out of date |
 | `/writing`, `/humanizer` | Writes rules for an AI, or makes writing sound less like an AI |
@@ -110,7 +110,7 @@ with no command.
 | Path | Holds |
 |---|---|
 | `CLAUDE.md`, `shared/` | The rules Claude follows, and the rules Claude and Codex share |
-| `skills/` | The 16 commands that live in this repo. The other 13 install from their own projects |
+| `skills/` | The 15 commands that live in this repo. The other 13 install from their own projects |
 | `output-styles/` | The Action First reply style |
 | `hooks/` | The secret guard and the Claude Code safety hooks |
 | `tools/` | Risky-change review, session tidy, process cleanup and weekly updaters, Codex included |
@@ -213,8 +213,8 @@ cd ~/no-yolo && ./install.sh --uninstall
 
 Outside projects install from their own source at the commit recorded in
 [`installer/sources.json`](installer/sources.json). Anthropic's official plugin list is the one
-exception, because it follows Anthropic's own branch. The Action First style, `/dashboard-design`,
-`/retro` and `/grill-lite` live in this repo, with credit below.
+exception, because it follows Anthropic's own branch. The Action First style, `/retro`, the
+dashboard rules in `/site-design` and the grill-me questions in `/better` live in this repo, with credit below.
 
 | Project | Used for | Licence |
 |---|---|---|
@@ -229,8 +229,8 @@ exception, because it follows Anthropic's own branch. The Action First style, `/
 | [impeccable](https://github.com/pbakaus/impeccable) | `/impeccable` | Apache-2.0 |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Eight `better-*` checklists | MIT |
 | [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Adapted into the Action First style | MIT |
-| [dashboard-design-skill](https://github.com/abdiraimov-otabek/dashboard-design-skill) | Adapted into `/dashboard-design` | MIT |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | `/retro`, and the idea for `/grill-lite` | MIT |
+| [dashboard-design-skill](https://github.com/abdiraimov-otabek/dashboard-design-skill) | Adapted into the dashboard rules in `/site-design` | MIT |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | `/retro`, and the idea for the grill-me questions in `/better` | MIT |
 
 </details>
 
