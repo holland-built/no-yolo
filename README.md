@@ -83,7 +83,7 @@ with no command.
 | `/better make my dashboard look nicer` | Rewrites your request, hands it to /build, /fix or /improve, and runs it |
 | `/better prompt rewrite the README in my other project` | Writes a prompt to paste into another chat, without running it |
 | `/fix the login page throws a 500` | Reproduces the error, shows the cause, fixes it, shows it working |
-| `/build a Save button on the settings page` | Agrees what it should do, has a second AI attack the plan, builds it |
+| `/build a Save button on the settings page` | Agrees what it should do, builds it, and has a second AI check it |
 | `/improve the checkout page feels clunky` | Tests on phone and computer sizes, fixes the worst problems, tests again |
 | `/site-design a landing page for a bakery` | Builds three versions, has a second AI check them, and shows them side by side. Dashboards too |
 | `/better grill me: should I move my desk upstairs?` | Asks numbered questions, then saves your decisions |
