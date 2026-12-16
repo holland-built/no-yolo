@@ -264,5 +264,44 @@ class Guards(unittest.TestCase):
         self.assertIn("Pruned", out)
 
 
+class MoreGuards(unittest.TestCase):
+    def test_a_topics_list_over_several_lines_is_skipped(self):
+        root = make_vault([("vid-a", OLD, ["tool-mcp"], True, None)])
+        page = os.path.join(root, "wiki/sources/vid-a.md")
+        text = open(page).read().replace("topics: [tool-mcp]", "topics: [tool-mcp,\n  pattern-rag]")
+        open(page, "w").write(text)
+        found, skipped = ps.candidates(root, TODAY)
+        self.assertEqual(found, [])
+        self.assertIn("several lines", skipped[0]["why"])
+
+    def test_a_topics_line_with_a_comment_is_skipped(self):
+        root = make_vault([("vid-a", OLD, ["tool-mcp"], True, None)])
+        page = os.path.join(root, "wiki/sources/vid-a.md")
+        text = open(page).read().replace("topics: [tool-mcp]", "topics: [tool-mcp, # ]\n  pattern-rag]")
+        open(page, "w").write(text)
+        self.assertEqual(ps.candidates(root, TODAY)[0], [])
+
+    def test_a_relative_link_to_its_own_transcript_is_skipped(self):
+        root = make_vault([("vid-a", OLD, ["tool-mcp"], True, None)])
+        page = os.path.join(root, "wiki/sources/vid-a.md")
+        open(page, "a").write("\nSee [t](../../raw/videos/./vid-a.md).\n")
+        self.assertEqual(ps.candidates(root, TODAY)[0], [])
+
+    def test_a_page_that_links_its_own_transcript_in_its_text_is_skipped(self):
+        root = make_vault([("vid-a", OLD, ["tool-mcp"], True, None)])
+        page = os.path.join(root, "wiki/sources/vid-a.md")
+        open(page, "a").write("\nSee [[raw/videos/vid-a]].\n")
+        found, skipped = ps.candidates(root, TODAY)
+        self.assertEqual(found, [])
+
+    def test_a_missing_log_changes_nothing(self):
+        root = make_vault([("vid-a", OLD, ["tool-mcp"], True, None)])
+        os.remove(os.path.join(root, "log.md"))
+        with self.assertRaises(OSError):
+            ps.run(root, TODAY, apply=True)
+        self.assertTrue(os.path.exists(os.path.join(root, "raw/videos/vid-a.md")))
+        self.assertIn("raw_path: raw/videos/vid-a.md", open(os.path.join(root, "wiki/sources/vid-a.md")).read())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,181 +1,222 @@
 ---
 name: site-design
-description: "Use when building or redesigning a page, landing page, dashboard or screen, or when the user asks what something should look like. Builds several variants and judges them side by side."
+description: "Use when the owner asks for a mockup, mock up, mock-ups, options or a redesign, asks what something should look like, or wants a new look or layout for a page, website, app screen, dashboard, status or NOC page. Also loaded by build and improve whenever the look needs a pick. Shows several full-size pictures on one page for the owner to pick from, and builds the pick when a build was asked for. Not for adding a feature, page or number (build), a screen that is cramped, busy or unclear (improve, which comes here if it needs a new layout), PowerPoint slides, or a chart inside a document."
 ---
 
-# Site Design
+# site-design
 
-**Colours, font and corners come from the house style** in `~/.claude/shared/AGENTS.md` (Astryx shapes, Apple-Linear colours, Inter; the owner's pick of 2026-12-10). Every variant uses it unless the project has its own brand; the variants differ in layout and structure, not in palette.
+Give the owner distinct, readable design choices on one page and, when a build is requested, a
+usable screen that matches the pick. The owner decides by looking, not by reading; full-size
+pictures and a comparison with the built screen make that decision visible and checkable.
 
-One design always looks fine on its own. You only see a weak design next to a strong one.
+A build happens only when the owner asked for the thing to be built or changed. "What should it
+look like?", "show me options" and "can we?" end with the pictures and the pick. "Don't code" still
+holds after a pick, because choosing a design is not permission to build it.
 
-So never build one. Build three, and judge them together.
+The look is the owner's pick, not the AI's and not a second model's. Every other choice along the way is yours.
 
-## Build three
+## When pictures come first
 
-Default to **three** variants. Stop at five. Past five they stop being different and become noise.
+Any change to how something looks starts with pictures, within minutes, before the real code. A rough
+picture seen early is worth more than a finished one seen late, because the owner steers by looking.
 
-Make them **radically different**. Three versions of the same idea teach nothing. Vary the thing
-that actually decides the page: the layout, the density, what leads, what is cut.
+Do not ask the owner to pick before the pictures exist, because the owner decides by looking.
 
-When the user gives a screenshot or link as a reference, write one line on what to take from it
-(density, spacing, type) and what to leave (its layout, its brand), and hold every variant to it.
-Never ask for a reference, because that hands the user a chore.
+No round of pictures is needed for a change that only affects behaviour, for putting back a look
+already approved (cut-off text, a broken layout, a missing button), or for a detail inside a pick that
+is already settled. A visual choice the picked picture does not show gets a small picture of its own.
 
-When the visual direction is open and an outside example would help, choose one yourself if the
-user supplied none. Pick a relevant example from
-[Awesome DESIGN.md](https://github.com/VoltAgent/awesome-design-md). Use one idea from it, such as
-spacing, density, or type hierarchy, in exactly one variant. Develop the other variants from the
-project brief so the user can see what the outside reference adds. Follow the project's
-established design rules and any approved mockup.
+The owner's words say what is wrong, not how to fix it. "Too busy" may mean fewer things, not
+smaller ones. Check the real screen for the cause and wherever it recurs, so a literal interpretation
+does not make the page harder to use.
 
-Compare the variants as static layouts. Add decorative animation only after one has been picked,
-because motion hides a weak layout. Keep feedback that a control needs to work, such as a focus
-ring or a pressed state, and build motion early only when it is the point of the page.
+## Where the look comes from
 
-## Build them on the real page
+**An app that already has a look keeps it.** Its own colours, type, controls and design notes win, and
+the choices differ in layout and structure. A new look for an existing app happens only when the
+owner asks for one. A company's brand wins the same way, because one redesigned screen should
+still belong to the app or company.
 
-A blank route is a vacuum. Every variant looks fine in a vacuum.
+**Otherwise the look is open.** There is no default font, palette or theme.
 
-Mount the variants inside the page that will really host them, with its real header, real
-navigation, real data, and real density. Give each one its own `?variant=` URL, then show them
-together on one compare page, because the user compares by reading and loses the thread across tabs
-or sideways scrolling:
+A brand-new page with no app yet gets light mode only unless the owner asks for dark, because there is no existing dark look to preserve.
 
-- The page fills the whole browser width and never scrolls sideways at any window size.
-- The current version comes first, when one exists. The numbered choices sit beside it only while
-  every one stays readable at normal text size. Otherwise they stack underneath it at full width.
-- Each decision is a lettered section with numbered choices, picked by clicking on the page.
-- The page keeps a visible answer in section order, such as `A 1 B 1 C 1`, with a button that copies it.
-  The user can paste that answer into the chat or type the same letters and numbers there.
+- **Ideas:** [Awesome Design](https://github.com/VoltAgent/awesome-design-md), written-up looks of
+  real sites. Its `README.md` lists them. The full notes for one are at
+  `https://raw.githubusercontent.com/VoltAgent/awesome-design-md/main/design-md/<folder>/DESIGN.md`.
+  Choose the examples yourself, a different one behind each choice, for a reason that fits this
+  page's job. Take the idea (spacing, density, type, colour balance), not the company's name, logo
+  or pictures. Many of those sites use styles from the avoid list below; leave those parts behind.
+- **Parts and spacing:** Astryx, Meta's open-source set of screen parts. What to take from it, with
+  or without installing it, is in [references/astryx.md](references/astryx.md).
+- **Charts:** the Big columns style, unless the app has its own approved charts. The question decides the kind of chart. Rules are in
+  [references/dashboards.md](references/dashboards.md#charts), with a working example in
+  [references/big-columns.html](references/big-columns.html). Colours come from the page being designed.
+- **The subject itself:** put in a detail that could appear on this page and no other: its real
+  units, its own words, the way its field draws things. For a home dashboard, show a checked service hostname or VM count in the picture, keeping the privacy rule below. This is what stops a page looking generic.
 
-Only build a new route when the thing genuinely has no page to live inside. Before you do, check
-again — an empty route hides the faults a populated one exposes.
+When the owner gives a screenshot or a link, work out what to take from it and what to leave, and
+say in one line what carries over and what is left. Do not ask for one, because that hands the owner a chore.
 
-## Use real content
+**Clean and readable wins over clever.** The owner picks the calmest choice and turns down busy ones.
+Body text is 16px, or 14px on a dense screen, with 14px as the minimum. Chart labels may be 12px. Little
+scrolling, parts that match each other, nothing extra. One thing may be bold; everything round it stays quiet.
 
-Never lorem ipsum. Never invented sample text.
+## Styles to avoid
 
-Fake content hides that the layout does not fit the real thing. Use the user's own copy, real
-records, longest title and emptiest state.
-
-When the page needs a fact nobody gave you (opening hours, a price, a count, a date), look it up
-first. If it still has to be filled in, mark the element `data-assumed` and list every assumed fact
-in the reply, because a made-up number looks exactly like a real one and the user can't tell which
-to check. (Idea from Leonxlnx/taste-skill.)
-
-## Use current browser features
-
-Models lean on old patterns, so look up each dialog, form, table, layout or animation before
-writing it:
-
-```bash
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 search "<2-5 word capability>"
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@1.0.1 retrieve "<id>"
-```
-
-Keep `DISABLE_TELEMETRY=1` and leave app and customer names out of the search, because the tool
-otherwise reports searches to Google. The reply does not mention this unless a guide changed what
-the user will see.
-
-## A fresh look before the user sees them
-
-Whoever built a design is the worst judge of it, so a different model looks first. Screenshot every
-variant's own `?variant=` URL at 1440 and 390 wide into a temp folder, then send only the
-images to the Codex reviewer. Attach two images per variant. If the user gave a reference, attach
-it too, screenshotting it first if it is a link; otherwise leave out `reference.png`:
-
-```bash
-python3 -I ~/.claude/shared/codex-exec.py --skip-git-repo-check --sandbox read-only \
-  -c model=gpt-6.1-sol -c model_reasoning_effort=medium \
-  --image /abs/reference.png --image /abs/a-desktop.png --image /abs/a-phone.png \
-  --image /abs/b-desktop.png --image /abs/b-phone.png --image /abs/c-desktop.png \
-  --image /abs/c-phone.png -- \
-  "<which images are the reference and options A, B, C>. <one line on what the page is for>. <if there is a reference, the line on what to take from it and what to leave; do not flag what was taken on purpose>. Styles to flag if present: <the list under 'When all three look the same', minus any the brand or owner keeps>. Answer: 1) Are any two options too alike to be a real choice? If so, which, and what do they share? 2) For each option, the one part that looks generated, where on screen, and what to change. 3) Any listed style present, by option and name. None is a valid answer to 1, 2 or 3. Do not pick a winner and give no scores." < /dev/null
-```
-
-Send no code and none of your own opinion, so the review stays independent. Remove any listed style
-it finds. Fix each generated-looking part it names, or say in one line why not. If it names two
-options as too alike, rebuild one around the fix in "When all three look the same". Do this once,
-then retake the screenshots of what changed and look at them yourself, with no second review. It
-never picks a winner; the referee model does, even if it picks the one this review criticised. Say
-in one line what it changed.
-
-If `codex` is missing or fails, or its output is empty, say "fresh look: couldn't tell" and show
-the variants anyway. Skip this step for a fix inside a direction already picked.
-
-These images leave the machine. If any of them, including a reference, would show customer or
-private records, swap those records for made-up ones of the same length in the review screenshots
-only, and keep the real content on the page. If that cannot be done, skip the review and say so.
-
-## Judge, pick, overwrite
-
-Show all three. The referee model picks one, or takes parts from each (`~/.claude/shared/AGENTS.md`
-§7, "Mockup first"), and the pick is written over the real page. Say the pick and the reason in one
-line, so the user can revert it.
-
-Never run a delete command during design work, because each one stops the user with a permission
-prompt. Keep variants in a `mockups/` folder listed in `.git/info/exclude`, with the same file names
-every round, so the next round replaces the last. A file left over from a bigger round stays there,
-unlinked from the compare page. Run a delete only when the user asks for one.
-
-Close your message with the compare page link, the pick and its reason.
-
-A variant is throwaway code that answered a question. It is not a deliverable.
-
-The variant that stays becomes real code the user maintains alone. Write it with the least code
-that does the job: reuse the page's existing components and styles before adding new ones, and
-add no settings or features nobody asked for. Never cut accessibility or input checks to get
-there — those fail silently. Touch only the page being designed, and once the pick is in,
-edit out any code in real files that only the variants used. This is here because evals run without
-`~/.claude/CLAUDE.md`, so the skill has to carry it.
-
-Accessibility here means the page still works for someone who cannot see it or use a mouse:
-every control is a real `<button>` or `<a>` with a visible focus ring, every input and icon-only
-button has a label, images have `alt`, zoom is never disabled, and motion respects
-`prefers-reduced-motion`. These are spelled out because a model trims them first when asked for
-less code, and nobody notices until a reader hits one.
-
-## When all three look the same
-
-This is the failure mode, and it is the one comparison cannot catch. Three generic variants still
-produce a winner, and it is still generic.
-
-The cause is always the same: every variant came from the same defaults, so none of them carries
-anything of the subject. A variant built from these is a default, not a direction, so do not add
-them:
+The owner spots these at once as made by AI. Leave them out unless the app's or company's brand already uses them:
 
 - a cream or off-white background, or a terracotta accent colour
+- a near-black page with one acid-green or bright orange accent
 - one italic or coloured word in a headline
 - "01 / 02 / 03" labels, unless the content really is a sequence
 - small ALL-CAPS labels above headings, or monospace labels
 - pill-shaped buttons, or an arrow (character or icon) in button text
-- identical rounded cards with the same grey shadow
+- identical rounded cards with the same grey shadow, and gradient washes as decoration
 - a side list where the current item is only a slightly lighter rounded row
 - one grey outline on every secondary button, with plain text inside it
 - the same bold heading over a small grey caption on every block
 - a large account or customer name above each item in a list; the item's own title leads, with the name under it at body size
 - a dark label block at the left end of a strip, with the content in plain columns to its right
+- every section fading and sliding up as it scrolls into view
 
-If the brand already uses one, keep it. This list matches the one in `~/.claude/shared/AGENTS.md` §7,
-so change both together.
+The owner adds to this list and will say so; do not ask after a build whether to ban something.
 
-The fix is one move. Name a detail that could appear on **this page and no other** — its real
-units, its real vocabulary, its real numbers, the convention its own field uses. Put that detail
-in, and rebuild the variants around it.
+## Make the choices
 
-## Review the pick
+If the real screen is missing from the given path, search `~/AI` and Obsidian `Home/Apps and servers` before asking for its location, because the pictures need the actual screen rather than a guessed replacement.
 
-Once a variant is picked, run `/better-interface` on it and fix every `HIGH`
-finding. A side-by-side pick judges the look; nobody tried the page with a keyboard, at 320px or
-at 200% zoom, and those are where a reader gets stuck. Fix `MEDIUM` and `LOW` findings only when
-the user asks, because each fix is more code they maintain alone. If the review marks a domain
-`Not reviewed`, say which one; do not call the page checked.
+Three choices is usual, and five is the most, because past that they stop being different. Make them
+differ in what decides the page: the layout, how dense it is, what leads, what is left out. Three
+recolours of one idea are one choice.
+
+Build each in a private copy of the real screen, never on the live one, so previews do not change
+the app the owner uses. Keep its real header and menu, with data as full as the real thing; the
+longest real names and fullest lists expose layouts that do not fit. Anything that leaves this
+Mac or that other people can open replaces customer names and private details with made-up text
+of the same length to avoid disclosing private information.
+Look up missing facts; label invented values "sample numbers" on the picture and in the reply,
+because a made-up number looks real. A finished screen uses "No data" instead of invented numbers.
+
+Motion waits until a choice is picked, because it hides a weak layout. The exception is a page whose point is the motion.
+
+For a dashboard, KPI row, status page or anything made of numbers,
+read [references/dashboards.md](references/dashboards.md) before drawing.
+
+## Show them on one page
+
+Copy [references/compare-page.html](references/compare-page.html) next to the pictures and fill in
+the list at the top of its script. It already does what the owner has asked for:
+
+- All the choices are on one page that fills the window and never scrolls sideways. The pictures sit
+  side by side when each stays at least 1200 wide, and stack at full width otherwise, because small previews cannot be judged.
+- The recommended choice is first, marked, with its reason in one plain sentence. The current version, if there is one, is last.
+- Each decision is a lettered section with numbered choices (A 1, A 2, B 1), picked by clicking. A bar keeps
+  the answer in view, with a box for a comment and a button that copies both. Typing "A 1" in the chat counts too.
+- The same page switches every picture between desktop and phone.
+
+Keep each round to the decisions that matter now, two or three sections at most, so the owner can
+compare them without losing track of what needs a pick.
+
+Take the pictures from the running choices with a browser at 1440 wide and 390 wide, full page, at
+double sharpness. Include dark mode when the app has it, so the owner can judge every supported look.
+Inspect each captured picture before showing it, so a failed capture is not presented as a design.
+
+Keep all of it in the project's `mockups/` folder, with `mockups/` added to the project's
+`.git/info/exclude`, because pictures of real screens can hold customer details and some projects are
+public. Save over the same file names each round instead of deleting, since a delete stops the owner with a pop-up.
+
+### A second look first
+
+Whoever made a design judges it worst, so a different AI sees the pictures before the owner does. It
+gets the pictures and the page's purpose, without the code or your opinion biasing the check:
+
+> Here are options A 1, A 2 and A 3 for <what the page is for>. Are any two too alike to be a real
+> choice? For each, which part looks AI-generated, cluttered or hard to read, and where? Which styles
+> on this list appear? <the avoid list, minus what the brand uses>. "None" is a fine answer. Do not pick a winner.
+
+Put the question in a file and use the `build` skill's command, described in
+[other-ai.md](../build/other-ai.md), with one `--image` for each picture. Use `claude` in place of
+`codex` when you are Codex. `<build skill>` is the `build` skill's folder, beside this one, and `<work>`
+is a new folder for this run, written as a full path:
+
+```bash
+python3 "<build skill>/scripts/other_ai.py" codex "<work>/question.md" --image "/full/path/a1-desktop.png"
+```
+
+Use one round of fixes and retake the affected pictures, so the owner gets an early look instead
+of waiting through repeated design reviews. This picture look is its own stage; the limit in
+[other-ai.md](../build/other-ai.md) applies to the final review of the built screen, not to it.
+When `build` or `improve` loaded this page, this look is the picture look they ask for, so the
+pictures are not reviewed twice. If the other AI is missing or fails, show the choices
+and say nobody else checked them; a missing check is not approval. The pictures leave this Mac, so any that show
+customer or private details are retaken for this step with made-up names of the same length. If that is not possible, skip it and say so.
+
+### Hand it over
+
+The steps above are how you work, not what you tell the owner; before pictures exist, give only the options you can support and any missing prerequisite, because reciting styles, file handling, review or capture steps gives them nothing to judge.
+
+Open the page for the owner, or give its link. The reply is short: the link, the recommended choice and why, and that the next step is their pick. Building waits for that pick so the result
+follows their decision; work that does not depend on it can continue.
+
+## Build the pick
+
+The picked picture is now the specification, and it wins over your later ideas. A pick that mixes
+choices ("A 1 with the top of A 3") gets one combined picture first, so the specification shows
+the actual combination.
+
+- Anyone helping with the build gets the picture and their part of it, so their work matches the
+  same specification.
+- Build with the app's own parts and the least code that does the job, because the owner keeps this
+  code and is not a programmer. Change only the screen being designed, and take out of the real files anything only the other choices used.
+- Write down the colours, type, spacing and corners of a newly picked look in the project's design
+  notes, or a new `DESIGN.md` there if it has none. With no fixed house look, this is what keeps the next screen matching.
+
+The built screen and picked picture go side by side at the same size, because the agreed design
+is the measure of the build. Differences in layout, order, size, spacing, colour or controls are
+faults to fix; real data in place of samples and slight font smoothing are expected.
+
+## Check it works
+
+A picture judges the look. These find what it hides, and they run after the last change, in a real
+browser where the owner uses the screen. After a later small fix, rerun only the checks that fix
+could affect, plus the three-width look, and say which were carried over, because a full walk after
+each small fix finds nothing new. Passes on parts that did not change stand, as the project's
+`## Proven` list records, except that a risky or shared change gets the full run again and a new
+symptom means re-check:
+
+- 1440 and 390 wide, and once at 320: nothing cut off, nothing overlapping, no sideways scroll
+  (`document.documentElement.scrollWidth` is no more than `innerWidth`), in light and dark if the app has both.
+- The longest real content, and the empty, loading and error states. The empty one says what will
+  appear and how to get it. An error says what went wrong and how to fix it.
+- Every link, button and field on the screen does its job by mouse, by tap at phone size and by
+  keyboard alone, and the browser console shows no errors.
+- Everyone can use it: real buttons and links, a visible focus ring, a label on every field and icon-only
+  button, `alt` on pictures, zoom left on, motion that respects `prefers-reduced-motion`, text contrast
+  of at least 4.5 to 1, and 3 to 1 for field edges and chart marks, measured. These get cut first when code is shortened, and nobody notices until someone is stuck.
+- The words are plain and say what happens: "Save changes", not "Submit". One name for each thing.
+
+If `better-interface` is installed, load it through the harness's skill tool or read its `SKILL.md`,
+and fix everything it marks `HIGH` on the finished screen, because a mockup can hide usability faults.
+A fix that changes the picked look needs a changed picture shown to the owner before that part is
+built, so the visual decision stays theirs.
+
+**A different AI checks the finished screen** too, with the picked picture, the finished one and the
+changed code, before it is called done. A fault can come in during the build that no mockup shows. A
+one-line fix does not need it, unless the change can lose data, touches permissions or shared code,
+or fixes a fault that came back; those always get it and a full re-run, whatever the size. This is
+the final review cycle, so the limit in [other-ai.md](../build/other-ai.md) applies here. When
+`build` or `improve` loaded this page, their one final outside check covers the finished screen, with the picked picture added to that same call, so this page does
+not order its own; two reviews of the same screen spend the usage limit twice.
+
+A browser at phone size is not the owner's phone. Say so when something only the real phone can show, such as video or the Home Assistant app, was not tried.
+
+Sources and licences are in [references/credits.md](references/credits.md).
 
 ## Done
 
-The compare page fills the browser with no sideways scroll and can be picked from. The referee has picked a variant and the user has been told which and why, `/better-interface` returns `Approve` on it, and it works on a narrow screen, with the longest real content,
-and in its empty, loading and error states, because those are where a layout that looked fine
-side by side breaks. Its controls pass the accessibility list above. The pick has overwritten
-the real page, no real file still uses a variant, no delete command ran, and nothing outside the designed page changed. No variant
-adds a style from that list.
+- The owner picked from full-size pictures on one page, or the reply says the pick is what it is waiting for.
+- When a build was requested, the built screen was put beside the picked picture and matches it.
+- For a build, the checks above ran after the last change or were carried over for unchanged parts, the reply says which, and any that did not run are named.
+- Nothing on the avoid list was added, and nothing outside the designed screen changed.
+- The reply links to the choices or the live screen and says what changed in a sentence or two. A requested build with an unmet check is reported as unfinished or unverified.

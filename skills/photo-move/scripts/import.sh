@@ -12,7 +12,9 @@
 # Changes: adds photos and videos to the key owner's Immich library (never deletes). Import all parts
 # in ONE run: Google splits a photo and its .json date file across parts.
 # Known result of the real run: immich-go reports "server asset upgraded" for same-name items and can
-# drop some files, and its XMP sidecar dates came out in UTC (4-5 h off). Always run verify.py after.
+# drop some files (an "upgrade" deletes the older same-named asset), and its XMP sidecar dates came out
+# in UTC (4-5 h off). Into a library that already holds photos, use an API key without asset-delete
+# permission so an upgrade cannot remove anything. Always run verify.py after.
 set -euo pipefail
 GO=${IMMICH_GO:-}; ZIPS=${TAKEOUT_ZIPS:-}; EXPECT=${TAKEOUT_PARTS:-}; TZN=${IMMICH_TZ:-}; LOG=${IMPORT_LOG_DIR:-}; DRY=""
 while [ $# -gt 0 ]; do

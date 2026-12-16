@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big columns example</title>
+<!-- Sample numbers. Copy the two functions and the chart styles; take colours and fonts from the page being designed. -->
+<style>
+  :root { color-scheme: light dark; --page: #fff; --text: #17191c; --quiet: #5a6068; --line: #d5d9de; --new: #1a56b8; --older: #5580c4; --ok: #1b7a3d; --warn: #8a6a00; --bad: #c62f3b; }
+  @media (prefers-color-scheme: dark) { :root { --page: #17191c; --text: #f2f3f5; --quiet: #a6adb7; --line: #363b42; --new: #7db2ff; --older: #3d6bae; --ok: #5dbb7b; --warn: #f0c23c; --bad: #ff7a6b; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; background: var(--page); color: var(--text); font: 14px/1.4 system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 24px 48px; }
+  section { min-width: 0; }
+  h2 { font-size: 16px; margin: 0; }
+  .big { font-size: 26px; font-weight: 600; line-height: 1.2; margin: 4px 0 8px; }
+  .big small { display: inline-block; font-size: 14px; line-height: 1.4; font-weight: 400; color: var(--quiet); }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { font-size: 12px; fill: var(--quiet); text-anchor: middle; }
+  svg .number { font-weight: 600; fill: var(--text); }
+  .split { display: flex; gap: 3px; height: 28px; border-radius: 8px; overflow: hidden; }
+  .split i { min-width: 10px; }
+  .parts { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .parts li { border-top: 3px solid; padding-top: 4px; }
+  .parts b { display: block; font-size: 16px; color: var(--text); }
+  .parts span { color: var(--text); }
+</style>
+</head>
+<body>
+<main>
+  <section><h2>DNS queries, last 7 days</h2><div class="big" id="total"></div><div id="columns"></div></section>
+  <section><h2>Hosts</h2><div class="big">337 <small>of 509 need a look</small></div><div id="states"></div></section>
+  <section><h2>Address requests, last 5 days</h2><div class="big">9,120 <small>on Dec 11</small></div><div id="finished"></div></section>
+</main>
+<script>
+const full = n => n.toLocaleString('en-US')
+const short = n => n >= 1e6 ? +(n / 1e6).toFixed(1) + 'M' : n >= 1000 ? Math.round(n / 1000) + 'K' : String(n)
+
+// rows: { name, value } with value null for no reading, and unfinished: true for a period still running.
+function bigColumns(box, label, rows) {
+  const read = rows.filter(r => r.value !== null), max = Math.max(1, ...read.map(r => r.value))
+  const peak = read.find(r => r.value === max), last = read.at(-1)
+  const draw = () => {
+    // The chart scales with its card: the plot is a third of the card's width, between 80px and 240px,
+    // and each column fills 86% of its slot, up to a quarter of the card's width (at least 48px). Text sizes stay fixed so they stay readable.
+    const width = box.clientWidth, top = 20, plot = Math.round(Math.min(240, Math.max(80, width / 3))), slot = width / rows.length, w = Math.min(slot * .86, Math.max(48, width / 4))
+    const fits = text => text.length * 7.5 < slot - 4
+    const print = read.every(r => fits(full(r.value))) ? full : short
+    const all = read.every(r => fits(print(r.value)))
+    const every = Math.ceil((Math.max(...rows.map(r => r.name.length)) * 7 + 8) / slot)
+    box.innerHTML = `<svg height="${top + plot + 24}" role="img"></svg>`
+    const svg = box.firstChild
+    svg.setAttribute('aria-label', !read.length ? `${label}. No data.` : `${label}. Highest ${full(max)}${peak ? ' on ' + peak.name : ''}. Latest ${full(last.value)} on ${last.name}${last.unfinished ? ' so far' : ''}.`)
+    const text = (x, y, words, cls = '') => { const t = document.createElementNS(svg.namespaceURI, 'text'); t.setAttribute('x', x); t.setAttribute('y', y); t.setAttribute('class', cls); t.textContent = words; svg.append(t) }
+    rows.forEach((r, i) => {
+      const mid = slot * (i + .5), base = top + plot
+      if ((rows.length - 1 - i) % every === 0) text(mid, base + 18, r.name)
+      if (r.value === null) { if (fits('No data')) text(mid, base - 6, 'No data'); else text(mid, base - 6, '–'); return }
+      const h = r.value ? Math.max(4, plot * r.value / max) : 2, c = Math.min(8, h, w / 3), y = base - h
+      const bar = document.createElementNS(svg.namespaceURI, 'path'), colour = r === last ? 'var(--new)' : 'var(--older)'
+      bar.setAttribute('d', `M${mid - w / 2} ${base}V${y + c}q0 ${-c} ${c} ${-c}h${w - 2 * c}q${c} 0 ${c} ${c}V${base}z`)
+      bar.setAttribute('style', r.unfinished ? `fill:none;stroke:${colour};stroke-width:1.5;stroke-dasharray:4 3` : `fill:${colour}`)
+      svg.append(bar)
+      if (all || r === last || (r === peak && rows.indexOf(last) - i > 1)) text(mid, y - 6, print(r.value), 'number')
+    })
+  }
+  new ResizeObserver(draw).observe(box)
+}
+
+// parts: { name, value, colour }
+function splitBar(box, parts) {
+  const total = parts.reduce((sum, p) => sum + p.value, 0)
+  if (!total) { box.textContent = 'No data'; return }
+  const bar = document.createElement('div'), list = document.createElement('ul')
+  bar.className = 'split'; bar.ariaHidden = 'true'; list.className = 'parts'
+  for (const p of parts.filter(p => p.value)) {
+    const piece = document.createElement('i'), item = document.createElement('li'), count = document.createElement('b'), name = document.createElement('span')
+    piece.style.cssText = `flex:${p.value} 0 0;background:${p.colour}`
+    item.style.borderColor = p.colour
+    count.textContent = full(p.value)
+    name.textContent = `${p.name}, ${p.value / total < .01 ? 'under 1' : Math.round(p.value / total * 100)}%`
+    item.append(count, name); bar.append(piece); list.append(item)
+  }
+  box.replaceChildren(bar, list)
+}
+
+const days = [['Dec 5', 244545], ['Dec 6', 205860], ['Dec 7', null], ['Dec 8', 287049], ['Dec 9', 332869], ['Dec 10', 277981], ['Dec 11', 125893, true]]
+  .map(([name, value, unfinished]) => ({ name, value, unfinished }))
+document.getElementById('total').innerHTML = `${full(days.reduce((sum, d) => sum + (d.value ?? 0), 0))} <small>queries, one day missing</small>`
+bigColumns(document.getElementById('columns'), 'DNS queries each day', days)
+bigColumns(document.getElementById('finished'), 'Address requests each day', [['Dec 7', 8420], ['Dec 8', 7985], ['Dec 9', 8810], ['Dec 10', 0], ['Dec 11', 9120]].map(([name, value]) => ({ name, value })))
+splitBar(document.getElementById('states'), [{ name: 'Not online', value: 318, colour: 'var(--bad)' }, { name: 'Review', value: 19, colour: 'var(--warn)' }, { name: 'Healthy', value: 172, colour: 'var(--ok)' }])
+</script>
+</body>
+</html>

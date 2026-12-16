@@ -6,25 +6,38 @@ description: "Use when the user says write a README, make the github docs simple
 # github-readme
 
 Make a repo that a stranger can use in five minutes and that gives away nothing about where it
-was built. Follow the shape below before
-inventing a new one, because every departure costs a review round.
+was built. Follow the shape below before inventing a new one, because every departure costs a
+review round.
 
 Many readers are not programmers. Everyday words, short sentences, one idea each. Say who does
-what.
+what so a newcomer can follow the instructions without translating them. Judge the result from
+the rendered README and the privacy checks below. Where it is safe to run here, the quick start
+was tried with sample data; otherwise the report says it was not tried.
+
+Find and read the repo before describing or planning changes to it. If it cannot be found, ask
+for its folder and say its contents are unknown; a README or secret claim needs a read or scan,
+because an assumed problem sends the cleanup after the wrong thing.
+
+The checklist is how you work, not the owner's plan; when the folder is missing, give that one
+blocker and what follows it, because the later checks cannot be scoped yet.
 
 ## README shape
 
 The whole page is built so a reader opens only what they need.
 
 - **Title** is the repo name. Right under it, a row of shields.io badges for the main tools,
-  the platforms it runs on, and how to run the tests. The user calls this the flair.
-- **Two or three plain sentences** next: what it does, how long it takes, what you end up with.
+  the platforms it runs on, and how to run the tests. The user calls this the flair; it gives
+  visitors the project's identity and requirements at a glance.
+- **Two or three plain sentences** next: what it does, how long it takes and what you end up with, so the reader
+  can decide whether to start.
 - **Tables** wherever things are compared or listed: commands (Command | What it does), what you
   need (Where | Needs), repo layout (Path | Holds), options (Flag | Meaning | Default),
-  troubleshooting (Symptom | Cause | Fix). Three or four columns at most, so it reads on a phone.
-- **A numbered quick start** of five steps or fewer. Each step is one action.
+  troubleshooting (Symptom | Cause | Fix). Three or four columns at most, so it reads on a phone, where a reader
+  needs to find one row without scanning a paragraph.
+- **A numbered quick start** of five steps or fewer, one action per step, so the reader can track progress to a
+  working result. Put optional reference material after it so setup remains easy to follow.
 - **Everything past the quick start** goes in `<details>` blocks with a bold `<summary>` title:
-  `<summary><b>Teardown</b></summary>`. This is what keeps the page short.
+  `<summary><b>Teardown</b></summary>`. Readers can reach setup without searching through reference material.
 - **Warnings stay visible.** Anything about deleting, overwriting or publishing data goes in a
   `> [!WARNING]` block that is never inside a folded section. A reader who never opens the
   details still has to see it.
@@ -45,7 +58,7 @@ The whole page is built so a reader opens only what they need.
 - **Markdown tables, not HTML layouts.** Cards and two-column `<table>` blocks are long to read
   in the source and break on a phone. Use a markdown table instead.
 - **Say each thing once.** A command list, credit or explanation appears in one place, and
-  anything else that needs it points there.
+  anything else that needs it points there, so copies do not drift apart as the repo changes.
 
 When tidying an existing README, measure it first: show the user a table of each section's
 lines now, proposed lines, and what goes, and wait for a go before editing. Cutting a public page
@@ -65,11 +78,11 @@ cp config.env.example config.env && nano config.env
 Commands, paths, flags and error text are copied exactly. A reader pastes them, so a typo
 becomes their bug.
 
-Never tell people to use root or a shared account. Show a personal login with `sudo`, and say
-what access it needs (which commands, which folders) rather than locking it down.
+After writing, read every code block again and fix any command that has no comment directly above it; this check most often fails on the first pass.
 
-After writing, read every code block again and fix any command that has no comment directly
-above it. This is the check that most often fails on the first pass.
+Show a personal login with `sudo`, not root or a shared account, so access belongs to an
+identifiable person. Say what access it needs (which commands, which folders) rather than
+locking it down.
 
 ## Nothing personal, anywhere in the repo
 
@@ -121,9 +134,11 @@ gitleaks dir --redact --no-banner .
 
 A hit in the working tree is fixed before the repo goes public. A hit in history is the user's
 call: say which commit and which file, and say plainly that the key must be replaced whether or
-not the history is rewritten, because a published key is already gone.
+not the history is rewritten, because a published key is already gone. Do not make the repo
+public until the owner confirms every leaked key has been replaced; only the owner changes its
+visibility to public, because cleaning today's files does not make old credentials safe.
 
-If `gitleaks` is not installed, say so in one line and carry on with the grep. A scan that did
+If `gitleaks` is not installed, say so and carry on with the grep. A scan that did
 not run is "couldn't tell", never a clean result. It is `brew install gitleaks`.
 
 This does not replace the identity search above: gitleaks looks for keys and knows nothing
@@ -133,7 +148,8 @@ about the user's name, home path, customers or hosts.
 
 Every repo has one. It covers real config files (a `.example` copy is committed instead),
 secrets and tokens, local state, logs, OS junk such as `.DS_Store`, editor and agent folders
-(`.claude/settings.local.json`, `.orca/`), and build or cache output.
+(`.claude/settings.local.json`, `.orca/`), and build or cache output, so local settings
+and generated files do not become published content.
 
 Check with `git status --ignored` that the real config and secrets are ignored, and that nothing
 of that kind is already tracked. If something like that is tracked, tell the user before removing
@@ -159,9 +175,10 @@ still shows up in the docs, so readers set up something that no longer exists.
 
 ## Naming
 
-Do not name a repo after someone else's product. If a rename is needed, offer about ten options
-in a table with the idea behind each, recommend one, and let the user choose. The name is theirs to make,
-and hard to change once it is public.
+Do not name a repo after someone else's product, because visitors could mistake it for that
+product. If a rename is needed, offer about ten options in a table with the idea behind each,
+recommend one, and let the user choose. The name is theirs to make, and hard to change once it
+is public.
 
 ## Look official: badges, topics, releases
 
@@ -174,8 +191,8 @@ than no badge.
   already public in its URL: `https://img.shields.io/github/v/release/<owner>/<repo>` and
   `https://img.shields.io/github/last-commit/<owner>/<repo>`. Add a release badge only once a
   release exists.
-- **Topics and description.** Five to ten lowercase topics that a stranger would search for, and
-  a one-line description in plain words. Set them with `gh repo edit <owner>/<repo>
+- **Topics and description.** Five to ten lowercase topics that a stranger would search for, and a one-line
+  description in plain words, so the repo is findable. Set them with `gh repo edit <owner>/<repo>
   --description "..." --add-topic a,b,c`, then check them with
   `gh repo view <owner>/<repo> --json description,repositoryTopics`.
 - **A dated release** (`vYYYY-MM-DD`) when something a user installs or runs has changed since the
@@ -192,12 +209,12 @@ than no badge.
 
 Run the `humanizer` skill on all the prose, because a README that reads like a chatbot loses the
 non-programmer reader in the first paragraph. Em dashes are the tell the user notices first, so
-none survive.
+none survive. (Claude: Skill tool; Codex: open its `SKILL.md`).
 
-Ask Codex to review the README and the diff before the final push, using the reviewer command in
-`~/.claude/shared/codex.md`. A model is a poor judge of its own work, and a public repo is expensive
-to fix after the fact. If `codex` is not installed, skip it and say so once. If you are Codex, skip
-it too and say so once, because reviewing your own work is the thing this step exists to avoid.
+Ask the other AI (Codex from Claude, Claude from Codex) to review the README and the diff before the
+final push, using the `build` skill's [other-ai.md](../build/other-ai.md). A model is a poor judge of its own work, and a public repo is expensive
+to fix after the fact. If the other AI is missing, skip it and say so once, because
+reviewing your own work is the thing this step exists to avoid.
 
 GitHub shows only what is pushed. When the user is reviewing on GitHub, or asked for the repo to
 be published, commit, push, and give them the link to the repo or the README. Otherwise leave
@@ -205,23 +222,20 @@ the commit local and say so.
 
 ## Done
 
-- Nothing retired or parked is still installed, listed or counted.
-- The README has badges, two or three sentences, tables, a quick start of five steps or fewer,
-  and everything after the quick start folded into `<details>` blocks, with warnings left
-  visible.
-- Real use cases are in a table, and anything visual has a checked screenshot, or the report
-  says why there is none.
-- No HTML layout blocks remain, and nothing is listed twice.
-- The repo page shows true badges, topics and a description, and a release exists for any
-  change to what users install or run since the last one.
-- Every copy-paste command has a plain-words comment on the line above it.
-- The identifying-detail search over tracked files, staged diff and commit message was shown
-  to the user and returns nothing real.
-- `git status --ignored` shows real config and secrets ignored and none of them tracked.
-- `gitleaks` ran over both the history and the working tree, its output was shown, and any hit
-  in history was named to the user with the advice to replace the key.
-- The root folder holds only README, entry command, config example, LICENSE and dotfiles, and
-  the tests pass after any move.
-- The prose has been through the `humanizer` skill and has no em dashes.
-- Codex reviewed the README and diff, or the skip was stated once.
-- If the user is reviewing on GitHub, the work is pushed and they have the link.
+- The rendered README matches the approved shape: badges, an opening that explains the result,
+  readable tables and real use cases, a numbered quick start, folded reference material and
+  visible warnings. Screenshots were opened and checked, their metadata was stripped, and each
+  copyable command has its comment. There are no HTML layouts, duplicate explanations or em dashes.
+- Where it is safe to run here, the quick start was tried with sample data; otherwise the report
+  says it was not tried. The root matches the layout above; searches find no retired references, and tests pass
+  after any file moves.
+- Identity searches cover tracked files, the staged diff and the commit message; their shown
+  results contain no real identifying details. `git status --ignored` confirms config and secrets
+  are ignored and untracked. Both `gitleaks` scans have shown results or an explicit missing-scan
+  report; history hits are named with the need to replace the key.
+- The repo page shows accurate badges, topics and a description. Any release follows the
+  behaviour-change rule above. The prose went through `humanizer`; the other AI reviewed the
+  README and diff, or its absence was reported.
+- The requested delivery is verifiable: a pushed repo or README link for review or publication
+  on GitHub, or a reported local commit otherwise. Any unavailable screenshot or other unmet
+  check is named in the report.

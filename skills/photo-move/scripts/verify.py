@@ -2,8 +2,8 @@
 """verify.py - prove every Takeout file reached Immich, upload any that did not, and check the stored files.
 
   verify.py zips --zips 'GLOB' --expect N --out missing.tsv
-      Read-only. SHA-1 of every non-.json file inside the zips, compared with the owner's Immich
-      checksums. Writes missing.tsv (sha1, size, zip name, path inside zip) and prints the counts.
+      Read-only. SHA-1 of every non-.json file inside the zips, compared with the owner's live (not trashed)
+      Immich checksums. Writes missing.tsv (sha1, size, zip name, path inside zip) and prints the counts.
   verify.py fill --zips 'GLOB' --expect N --missing missing.tsv --log fill.log [--limit N] [--go]
       Uploads the missing files straight from the zips. Adds only, never deletes. Date comes from
       Google's .json sidecar (photoTakenTime), else from a date in the file name, else the
@@ -14,7 +14,7 @@
   verify.py disk --log disk.out
       Read-only. SHA-1 of every stored original of the owner, compared with Immich's checksum.
       A file that cannot be opened is looked up again at its current path and re-hashed once,
-      because Immich moves files while its storage-template job runs.
+      because Immich moves files while its storage-template job runs. Exits 1 if any file is BAD.
 Needs IMMICH_KEY_FILE, IMMICH_USER, IMMICH_LIBRARY (see common.py). Run on the Immich host.
 """
 import argparse
@@ -43,8 +43,12 @@ def zip_list(pattern, expect):
 
 
 def cmd_zips(a):
-    have = {r[0]: r[1:] for r in C.q(f'select encode(a.checksum,\'hex\'),a.status,a."deletedAt" is not null '
-                                      f'from asset a where {C.mine()}')}
+    allrows = {r[0]: r[1:] for r in C.q(f'select encode(a.checksum,\'hex\'),a.status,a."deletedAt" is not null '
+                                         f'from asset a where {C.mine()}')}
+    # Only a live asset counts as proof. A match that sits in Immich's trash would vanish when the
+    # trash is emptied, so it is listed as missing and counted separately.
+    have = {d: v for d, v in allrows.items() if v[0] == "active" and v[1] == "f"}
+    in_trash = 0
     seen, n = {}, 0
     with open(a.out, "w") as miss:
         for p in zip_list(a.zips, a.expect):
@@ -58,13 +62,16 @@ def cmd_zips(a):
                             h.update(b)
                     d = h.hexdigest(); n += 1
                     if d not in have and d not in seen:
+                        in_trash += d in allrows
                         miss.write(f"{d}\t{i.file_size}\t{os.path.basename(p)}\t{i.filename!r}\n")
                     seen[d] = seen.get(d, 0) + 1
             print(os.path.basename(p), "read", n, flush=True)
     print("files", n, "unique", len(seen), "in Immich", sum(d in have for d in seen),
           "NOT in Immich", sum(d not in have for d in seen),
           "Immich items not in zips", sum(d not in seen for d in have), "Immich total", len(have))
-    print("status", collections.Counter(tuple(v) for v in have.values()))
+    print("status", collections.Counter(tuple(v) for v in allrows.values()))
+    if in_trash:
+        print("of the missing,", in_trash, "match only an item that is trashed or deleted in Immich: restore those, do not empty the trash")
 
 
 def cmd_fill(a):
@@ -172,6 +179,8 @@ def cmd_disk(a):
         else:
             bad += 1; out.write(f"BAD\t{i}\t{p}\t{h}\n")
     print("OK", ok, "BAD", bad, "re-read after move", len(retry), "details in", a.log)
+    if bad:
+        sys.exit(1)
 
 
 def main():
