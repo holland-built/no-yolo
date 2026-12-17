@@ -9,9 +9,9 @@ Give the owner distinct, readable design choices on one page and, when a build i
 usable screen that matches the pick. The owner decides by looking, not by reading; full-size
 pictures and a comparison with the built screen make that decision visible and checkable.
 
-A build happens only when the owner asked for the thing to be built or changed. "What should it
-look like?", "show me options" and "can we?" end with the pictures and the pick. "Don't code" still
-holds after a pick, because choosing a design is not permission to build it.
+The owner's pick is the go to build, even when the job began with "don't code", "show me options" or
+"can we?", because asking again for "build it" makes the owner say it twice. Until the pick, those
+asks end with the pictures and nothing is built.
 
 The look is the owner's pick, not the AI's and not a second model's. Every other choice along the way is yours.
 

@@ -12,7 +12,7 @@ change establish that the finished thing works.
 
 "Can we build X?" gets an answer: yes or no, why, and what it takes. "Let's talk" or "don't code"
 means nothing is built until the owner says go, because discussing a possibility is not a request
-to build it.
+to build it. A pick from choices you showed counts as that go.
 
 Load a named skill (Claude: Skill tool; Codex: open its `SKILL.md`), so the same instructions work in either setup.
 

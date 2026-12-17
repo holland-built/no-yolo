@@ -45,14 +45,21 @@ not cover: video source pages are slugged `vid-<kebab-case>`, max 5 words.
 
 ## Metadata and transcript
 
-Prefer real captions. Only fall back to Whisper if there are none — it is slow and the
-log records which was used. Needs `yt-dlp` (`brew install yt-dlp`).
+Everything here runs from the command line. No browser is opened at any step, the owner's Chrome
+included, because a window popping up interrupts the owner; when captions fail, transcribing the
+audio on this Mac takes their place. Needs `yt-dlp` (`brew install yt-dlp`).
 
 ```bash
 cd "<work>"   # a new folder for this run: the session's scratchpad when there is one
 yt-dlp --no-playlist --skip-download --print "%(description)s" "<URL>"
-yt-dlp --no-playlist --skip-download --write-auto-subs --write-subs --sub-lang "en.*" --sub-format vtt -o "%(id)s" "<URL>"
+# captions, best first; run the next line only when the one before left no .vtt
+yt-dlp --no-playlist --skip-download --write-subs --sub-lang "en.*" --sub-format vtt -o "%(id)s" "<URL>"
+yt-dlp --no-playlist --skip-download --write-auto-subs --sub-lang "en-orig" --sub-format vtt -o "%(id)s" "<URL>"
+yt-dlp --no-playlist --skip-download --write-auto-subs --sub-lang "en" --sub-format vtt -o "%(id)s" "<URL>"
 ```
+
+The automatic tracks are asked for one at a time because YouTube often answers the plain `en` one with
+`HTTP 429` while `en-orig` downloads fine, and one refused track fails a request for both.
 
 Read the description before the transcript. It often names the hosts and links every repo,
 tool and sponsor, while the captions garble names ("Sub Box" for Subvox, "Monet" for Monid).
@@ -62,26 +69,17 @@ same show, because hosts and linked projects change between episodes.
 If a `.vtt` appeared, `transcript_source: captions`. Strip the VTT timing/markup to plain
 text with timestamps at paragraph starts.
 
-If the caption download fails with `HTTP 429`, wait a minute and retry once. If it still fails,
-read the transcript from the YouTube page in the owner's Chrome (Claude: Claude in Chrome; Codex:
-its own Chrome control, or hand this step back to Claude when it has none). Do not add
-`--cookies-from-browser` unless the user approved it in this session, because it gives the
-downloader access to the owner's signed-in session. The tool names below are Claude in Chrome's;
-use the matching read-page and run-script tools in Codex, or the available browser's equivalents.
+Do not add `--cookies-from-browser` unless the user approved it in this session, because it gives the
+downloader access to the owner's signed-in session.
 
-1. Open the watch page in a new tab, click "...more" under the video, then "Show transcript", and
-   wait about 4 seconds.
-2. Read it with `get_page_text`, which returns every line with its timestamp in one call.
-   `javascript_tool` cuts its output at about 1,000 characters and blocks text with a query string.
-3. Join the lines into paragraphs of about 30 seconds and close the tab. In a full ingest, write
-   the raw file as usual with `transcript_source: captions`; in "just watch", keep it in the chat.
-
-If no captions exist (needs `whisper`, `pip install openai-whisper`, and `ffmpeg`, `brew install ffmpeg`):
+If there is still no `.vtt`, whether the captions are missing or refused, transcribe the audio (needs
+`whisper`, `pip install openai-whisper`, and `ffmpeg`, `brew install ffmpeg`). It takes about 3 minutes
+for a 15-minute video, so run it in the background for anything longer and tell the owner it is running:
 ```bash
 yt-dlp --no-playlist -f bestaudio -x --audio-format mp3 -o "%(id)s.%(ext)s" "<URL>"
 whisper "<id>.mp3" --model small --output_format vtt
 ```
-Then `transcript_source: whisper`, and strip the `.vtt` the same way as captions, keeping the timestamps.
+If the audio is refused too, stop and report that. Otherwise `transcript_source: whisper`, and strip the `.vtt` the same way as captions, keeping the timestamps.
 
 ## Raw transcript — `raw/videos/vid-<slug>.md`
 
