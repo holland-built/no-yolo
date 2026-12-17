@@ -49,6 +49,19 @@ def take_slot():
     give_up(f"{SLOTS} other calls stayed busy for {SLOT_WAIT_SECONDS // 60} minutes")
 
 
+def show_usage_pick():
+    """Print who should build and who should check, from both AIs' weekly use, so the caller sees it."""
+    script = pathlib.Path.home() / "AI/AI Setup/Scripts/usage-check.py"
+    if not script.exists():
+        return
+    try:
+        line = subprocess.run([sys.executable, "-I", str(script), "--pick"], capture_output=True,
+                              text=True, timeout=40).stdout.strip()
+    except (OSError, subprocess.TimeoutExpired):
+        line = ""
+    sys.stderr.write((line or "USAGE UNKNOWN: run usage-check.py --pick again before picking") + "\n")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("who", choices=["codex", "claude"])
@@ -58,6 +71,7 @@ def main():
     parser.add_argument("--minutes", type=float, default=15)
     parser.add_argument("--effort", default="medium", choices=["low", "medium", "high"])
     options = parser.parse_args()
+    show_usage_pick()
 
     program = shutil.which(options.who)
     if not program:
