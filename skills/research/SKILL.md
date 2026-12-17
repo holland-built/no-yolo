@@ -17,10 +17,11 @@ so the owner can correct it.
 
 For the owner's own setup, also read Obsidian `Home/Apps and servers` and the project's page before comparing options, because what already runs may settle the question or change the recommendation.
 
-The knowledge base is an Obsidian vault. Its `AGENTS.md` and
-`CLAUDE.md` hold its rules and page layouts; read both, and follow them where they differ from this
-page. If the vault has moved, look for the folder that holds both `.obsidian` and `wiki/topics/ai`.
-A copy without `.obsidian` is one-way, so anything saved there is lost.
+The knowledge base is the `Knowledge Base/` folder of the Obsidian vault. Read and write it only
+through the `obsidian` MCP server, so every page lands in that one copy. Its `Knowledge Base/AGENTS.md`
+and `Knowledge Base/CLAUDE.md` hold its rules and page layouts; read both, and follow them where they
+differ from this page. Any folder named Knowledge Base on this computer is an old copy: do not read or
+write it, because pages saved there never reach the vault.
 
 Search `wiki/` for the topic, its other names and its rivals, and read the pages that match. Then
 sort what they say:
@@ -167,12 +168,10 @@ Checked YYYY-MM-DD.
 - Notable: <the finding or change worth recording>
 ```
 
-Link only to pages that exist. The vault has no online copy
-and other chats write to it, so saving an answer includes a local commit of the files this run
-changed, by name. Leave other people's edits alone. If a page you need already has someone
-else's unsaved changes, leave that page and say so.
+Link only to pages that exist. Other chats write to the vault too, so read a page again just
+before changing it and change only your part of it.
 
-When the vault cannot be reached, give the answer anyway and say it was not saved.
+When the `obsidian` server is not connected, give the answer anyway and say it was not saved.
 
 ## Reply
 
@@ -199,6 +198,6 @@ Example of the shape:
 - Every claim in the reply has a source and a date, or is marked as unchecked.
 - The vault was read first, and nothing in it that still holds was researched again.
 - When there are new findings, the answer page opens in Obsidian, its links work, `index.md`
-  and `log.md` mention it, and `git status` shows none of this run's files, or the reply says
-  why saving failed.
+  and `log.md` mention it, all read back through the `obsidian` server, or the reply says why
+  saving failed.
 - Each route that failed is named.

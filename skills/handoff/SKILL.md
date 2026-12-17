@@ -78,11 +78,6 @@ other's handoff. Some projects are public, so check that git ignores the file (`
 before writing it there, and if it does not, put it in the project's notes folder outside git. Include at the top: the date, what was being attempted, and where it
 stopped.
 
-**Then save a copy in Obsidian.** Write the same text to `Memory/Handoffs/<topic>-<YYYY-MM-DD>.md`
-through the `obsidian` MCP server, because the user reads notes from the phone and the browser, where
-a file on the Mac is out of reach. The file above stays the one the paste block points at. If the
-`obsidian` server is not connected, report that in one short clause and carry on; the handoff is still complete.
-
 ## Then print the paste block
 
 The chat reply is the file path, any one-line flag and the paste block; do not repeat the file or the saving process, because the next session gets the detail from the file.
