@@ -19,6 +19,10 @@ leave out a skill that would not change the work.
 | guide, report, email, summary for people | `write-doc`, `humanizer` | writes it, then strips AI tells |
 | README, get the repo ready for GitHub | `github-readme`, `humanizer` | short README and a clean repo, then strips AI tells |
 | a YouTube link | `watch-video` | watches and summarises it |
+| a demo video, walkthrough, tutorial, in my voice | `demo-voiceover`, with `ui-demo` for pages with no sign-in | records the screen and narrates it in the owner's voice |
+| a diagram, flowchart, architecture picture | `diagram-design` | branded diagrams as a picture or page |
+| a chart, graph, dashboard numbers | `dataviz` | charts that read clearly in light and dark |
+| split this across agents, have Codex do it, run it in parallel | `orchestration` | Orca workers for each part, results back here |
 | research X, which is best, what's new in X, what do people say | `research` | a current answer with sources, saved to the notes |
 | grill me, ask me your questions first, stress-test this | none: follow [questions.md](questions.md) | rounds of questions, then a decision note |
 | what's on my list | none: open `~/AI/tasks.md` if it is there | the saved task list |
