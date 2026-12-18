@@ -70,12 +70,15 @@ When the ask is handed to `build`, `fix`, `improve` or `site-design`, leave out 
 limit, and questions to the owner, because that skill has its own review rounds and its own way of
 asking, and two sets of rounds spend the usage limit twice. The rewrite then carries what the skill
 cannot work out alone: the goal, the owner's idea as one option, the other skills and saved lessons
-that fit, and the finish line.
+that fit, and the finish line. The same goes for any skill with its own rules, such as the deck skill: name the
+skill and leave its rules to it, because restating them made a trial deck prompt half again as long and
+read as over-prescribed to a blind judge.
 
 **Use every skill and lesson that fits.** Read the skill list this session shows (names
 and descriptions), and pick every skill whose description fits the job, not only the first one.
-Then read the project's own page, its `DECISIONS.md` and the saved memory notes where they exist, and
-pull in the corrections that apply as must-haves, because a fresh run otherwise repeats old mistakes.
+Then read the project's own page, its `DECISIONS.md`, the saved memory notes, and the Obsidian notes in
+`Memory/Lessons` whose names start with "better -", and pull in the corrections that apply as must-haves,
+because a fresh run otherwise repeats old mistakes.
 Name each skill in the rewrite with the part of the job it does, such as "`site-design` makes the
 pictures to pick from, `better-interface` reviews the built screen". Pick from the live list, never from
 memory, because a list from memory once left the main design skill out of a full app redesign.
@@ -114,6 +117,12 @@ names the outcome beyond it and asks for that too: "what changed, why, and what 
 with the two or three most urgent decisions and the case for and against each. A refreshed template is
 the smaller job; the decision is what the meeting is for. Skip it for creative or one-off work, where
 there is no next step to aim at.
+
+**Test it from the other side.** When the work will face someone who can say no (a customer deck,
+a business case, a plan, a pitch), the rewrite asks for a check from that side: do what a skeptical buyer,
+a competitor or the person signing off would do to find the weak point, then fix what it finds. Ask
+for what they would do, not for writing in their voice, because a voice adds role play and finds nothing.
+Skip it for internal tools and quick jobs, where nobody pushes back.
 
 **Aim visual asks.** When the ask is about how a page or screen looks, name the skill that fits:
 `site-design` for a new or unsettled look, `improve` for an existing page that feels wrong,
@@ -159,6 +168,14 @@ decide.
 Every rewrite ends with how both sides will know the work is finished, in terms that can be
 checked: a page that loads, a test that passes, a file that exists. Without it, the AI decides
 for itself when to stop.
+
+## Learning from corrections
+
+When the owner corrects a /better result (a wrong skill, a missed lesson, a prompt that went too far or
+not far enough), save it the same day as one short note in Obsidian `Memory/Lessons`, named
+"better - <what to do>", saying when it applies and why. The next run reads those notes, so the owner
+says each correction once. The notes live in Obsidian rather than in this folder because this skill is
+published, and a correction can name a customer or a private detail.
 
 ## Missing information
 
