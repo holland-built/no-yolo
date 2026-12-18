@@ -108,6 +108,13 @@ the owner's proposed fix missed while giving them a way to judge it beyond the A
 A source comparison, a reproduced finding or a test can establish quality; an expert persona cannot.
 Skip it for quick fixes, where it only adds length.
 
+**Aim past the task when the ask is a step toward something.** When the owner asks for an artifact that
+exists to drive a decision (a QBR or customer deck, a status report, a leadership summary), the rewrite
+names the outcome beyond it and asks for that too: "what changed, why, and what should we decide",
+with the two or three most urgent decisions and the case for and against each. A refreshed template is
+the smaller job; the decision is what the meeting is for. Skip it for creative or one-off work, where
+there is no next step to aim at.
+
 **Aim visual asks.** When the ask is about how a page or screen looks, name the skill that fits:
 `site-design` for a new or unsettled look, `improve` for an existing page that feels wrong,
 `better-interface` for a ranked review of a whole screen, and `better-ui` when only surfaces and icons
