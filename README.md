@@ -109,9 +109,8 @@ with no command.
 
 | Path | Holds |
 |---|---|
-| `CLAUDE.md`, `shared/` | The rules Claude follows, and the rules Claude and Codex share |
+| `CLAUDE.md`, `shared/` | The rules and reply style that Claude and Codex share. `CLAUDE.md` only points to them |
 | `skills/` | The 15 commands that live in this repo. The other 13 install from their own projects |
-| `output-styles/` | The Action First reply style |
 | `hooks/` | The secret guard and the Claude Code safety hooks |
 | `tools/` | Risky-change review, session tidy, process cleanup and weekly updaters, Codex included |
 | Codex helpers in `shared/` | A watchdog every 5 minutes and a weekly clean-up of old Codex reviews. `--full` schedules them on macOS |
@@ -213,7 +212,7 @@ cd ~/no-yolo && ./install.sh --uninstall
 
 Outside projects install from their own source at the commit recorded in
 [`installer/sources.json`](installer/sources.json). Anthropic's official plugin list is the one
-exception, because it follows Anthropic's own branch. The Action First style, `/retro`, the
+exception, because it follows Anthropic's own branch. The reply style, `/retro`, the
 dashboard rules in `/site-design` and the grill-me questions in `/better` live in this repo, with credit below.
 
 | Project | Used for | Licence |
@@ -228,7 +227,7 @@ dashboard rules in `/site-design` and the grill-me questions in `/better` live i
 | [anthropics/skills](https://github.com/anthropics/skills) | `/frontend-design` | Apache-2.0 |
 | [impeccable](https://github.com/pbakaus/impeccable) | `/impeccable` | Apache-2.0 |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | Eight `better-*` checklists | MIT |
-| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Adapted into the Action First style | MIT |
+| [i-have-adhd](https://github.com/ayghri/i-have-adhd) | Adapted into the reply style | MIT |
 | [dashboard-design-skill](https://github.com/abdiraimov-otabek/dashboard-design-skill) | Adapted into the dashboard rules in `/site-design` | MIT |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | `/retro`, and the idea for the grill-me questions in `/better` | MIT |
 

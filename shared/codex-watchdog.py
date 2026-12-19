@@ -51,7 +51,7 @@ STOP_GATE_MARKER = "Run a stop-gate review of the previous Claude turn."
 # helper; its brief's "Time limit: N minutes" line sets the limit, DEFAULT_HELPER_MINUTES otherwise.
 # These are in-process Agent tasks, not separate PIDs. Claude's TaskStop uses its live task
 # registry; `claude stop` stops a whole background session, not one of these helpers. Keep the
-# watchdog advisory and require the self-stop deadline in helpers.md instead of killing the chat.
+# watchdog advisory and require a self-stop deadline in each brief instead of killing the chat.
 HELPER_DIR = os.path.join(HOME, ".claude/state/helpers")
 DEFAULT_HELPER_MINUTES = 20
 HELPER_FORGET_HOURS = 24

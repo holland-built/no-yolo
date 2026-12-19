@@ -33,5 +33,5 @@ if any(re.search(p, prompt, re.I) for p in PHRASES):
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "UserPromptSubmit",
         "additionalContext": "The user sounds frustrated about something repeating. Fix the thing first, "
-                             "then run the retro skill on this chat (CLAUDE.md: a repeated correction gets a retro).",
+                             "then run the retro skill on this chat (a repeated correction gets a retro).",
     }}))

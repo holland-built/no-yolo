@@ -18,7 +18,7 @@ from pathlib import Path
 PACKAGE = "modern-web-guidance"
 ROOT = Path.home() / ".claude"
 SKILLS = ["skills/build/SKILL.md", "skills/improve/SKILL.md", "skills/site-design/SKILL.md",
-          "skills/fix/SKILL.md", "CLAUDE.md"]
+          "skills/fix/SKILL.md"]
 LOG = ROOT / "state/web-guidance-update.log"
 MIN_AGE_DAYS = 7
 PIN = re.compile(re.escape(PACKAGE) + r"@\d+\.\d+\.\d+")

@@ -30,7 +30,7 @@ LABELS = ["local.no-yolo.ocr-update", "local.no-yolo.web-guidance-update",
           "local.no-yolo.codex-update"]
 STAMP = time.strftime("%Y%m%d-%H%M%S")
 
-COPY_DIRS = ["skills", "output-styles", "shared"]
+COPY_DIRS = ["skills", "shared"]
 HOOKS = ["require-pr.py", "ssh-delete-guard.py", "orca-waiting.py"]
 SAFE_TOOLS = ["astryx-version.py", "ocr-review.py"]
 FULL_TOOLS = ["orca-sweep.py", "session-tidy.py", "test_session_tidy.py", "reap-codex-orphans.sh",
@@ -131,9 +131,8 @@ def prune_empty(path, stop):
 
 # ---------- files ----------
 
-def safe_claude_md(text):
-    """Take the merge-without-asking rule out and add the safe-mode rule last."""
-    text = re.sub(r"\*\*Merge and release are part of the job.*?\n\n", "", text, count=1, flags=re.S)
+def with_safe_rule(text):
+    """Add the safe-mode rule last, because the shared rules let the AI merge and release."""
     return text.rstrip() + SAFE_RULE
 
 
@@ -145,13 +144,17 @@ def wanted_files(full):
         files[name] = (source.read_bytes(), 0o755 if os.access(source, os.X_OK) else 0o644)
 
     rules = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
-    files["CLAUDE.md"] = ((rules if full else safe_claude_md(rules)).encode(), 0o644)
+    files["CLAUDE.md"] = ((rules if full else with_safe_rule(rules)).encode(), 0o644)
     add(REPO / "statusline.sh", "statusline.sh")
     files["statusline.sh"] = (files["statusline.sh"][0], 0o755)
     for folder in COPY_DIRS:
         for source in sorted((REPO / folder).rglob("*")):
             if source.is_file() and not LEFT_OUT & set(source.parts):
                 add(source, source.relative_to(REPO).as_posix())
+    if not full:
+        # Codex reads the shared rules but never CLAUDE.md, so the limit has to be in both.
+        shared, mode = files["shared/AGENTS.md"]
+        files["shared/AGENTS.md"] = (with_safe_rule(shared.decode()).encode(), mode)
     for name in HOOKS:
         add(REPO / "hooks" / name, f"hooks/{name}")
     for name in SAFE_TOOLS + (FULL_TOOLS if full else []):
@@ -447,7 +450,8 @@ def set_secret_guard(manifest):
 
 
 def build_codex_rules(manifest):
-    if not shutil.which("codex"):
+    # Rules built earlier are rebuilt even if codex is gone now, or a switch to safe would leave the full rules behind.
+    if not shutil.which("codex") and "codex_rules" not in manifest:
         return
     before = CODEX_RULES.read_bytes() if CODEX_RULES.exists() else None
     if before is not None and digest(before) != manifest.get("codex_rules"):

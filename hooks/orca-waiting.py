@@ -4,7 +4,7 @@
 The chat's tab name gets a red dot in front, and a chime plays once. When the user replies, the
 tab goes back to Orca's automatic name (a name the user typed is not kept, by the user's choice:
 Orca does not let a script read it). Runs on Stop, UserPromptSubmit and SessionEnd. A chat counts
-as waiting when its last reply opens with the Action First "Waiting on you" question block or
+as waiting when its last reply opens with the "Waiting on you" question block or
 ends with the "Not done yet" banner line "Waiting on you: see the questions above". Helpers never print either, so they never get a dot.
 Never blocks a chat: every failure is ignored.
 """
