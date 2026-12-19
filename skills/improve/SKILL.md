@@ -56,9 +56,10 @@ problem. Use the harness's skill tool, or read its `SKILL.md` when no such tool 
 Whatever the checklist, clean and readable wins here: normal-size text, little scrolling, parts
 that match each other, and nothing extra.
 
-Before writing custom code for something browsers may now do themselves, check the current
-browser documentation, because models lean on old patterns. Searches leave out app and customer
-names, because the tool reports searches to Google.
+Before writing custom code for something browsers may now do themselves, look up the
+current way with the search command under "Web pages" in the [build skill](../build/SKILL.md), because
+models lean on old patterns. Keep its `DISABLE_TELEMETRY=1` setting, and leave app and customer names out
+of the search, because the tool otherwise reports searches to Google.
 
 ## Pictures first when the look changes
 
@@ -164,8 +165,9 @@ After each change, confirm the page is showing the new version before retesting,
 old copy makes the test prove nothing. If the live page cannot be reached, call the change
 untested.
 
-After three failed attempts at the same fault, stop and report what each showed, because repeating
-an approach without new evidence has stopped helping.
+After three failed attempts at the same fault, stop retrying. Work out what each showed, ask the other AI
+for a fresh look, and carry on with the parts that do not depend on it, because repeating an approach
+without new evidence has stopped helping.
 
 During long work, the owner needs what is finished, what is running and roughly how long is left,
 because silence looks like a stall.
@@ -179,5 +181,5 @@ because silence looks like a stall.
 - The same fault was looked for on the rest of the page and wherever the same part is used.
 - If the look changed, the owner picked it and the finished screen matches the pick.
 - A different AI checked it, or the reply says that did not happen.
-- The reply is short, in everyday words: what is different now, the link, before and after pictures, anything
+- The reply is short: what is different now, the link, before and after pictures, anything
   left over and the next step if there is one, in everyday words a non-programmer can act on.
