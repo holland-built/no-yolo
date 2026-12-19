@@ -1,6 +1,6 @@
 ---
 name: skill-audit
-description: "Use when the owner says skill audit, clean up my skills, which skills do I use, too many skills, is there an update for any of my skills, run my update skill, or check the rules aren't too long; also when a new Claude or ChatGPT model is out, or the owner says model update or new model. Suggest it monthly. Counts what is used, looks for waiting updates, checks the rules against the current models, and shows every proposed change in plain words. Nothing is changed without a yes. Not for installing a new skill (find-skills) or writing one (writing)."
+description: "Use when the owner says skill audit, clean up my skills, which skills do I use, too many skills, is there an update for any of my skills, run my update skill, or check the rules aren't too long; also when a new Claude or ChatGPT model is out, or the owner says model update or new model. Suggest it monthly. Counts what is used, looks for waiting updates, checks the rules against the current models, and shows every proposed change in plain words. Bigger changes wait for a yes. Not for installing a new skill (find-skills) or writing one (writing)."
 ---
 
 # skill-audit
@@ -9,11 +9,11 @@ Help the owner keep a useful, current set of shared skills and rules. Unused, du
 instructions compete with the ones that matter. The result is a set of proposals supported by
 usage, dependencies and source comparisons; any approved change is tried and can be put back.
 
-## The owner says yes before anything changes
+## What waits for a yes
 
-Looking is free: reading, counting, fetching a copy into a temporary folder, comparing. Any change
-to a skill or a rule waits for a yes, updates from outside included. The owner wants to decide
-these one by one, and an outside update is new instructions written by a stranger.
+Looking is free: reading, counting, fetching a copy into a temporary folder, comparing. Removing a
+skill, an update from outside, and anything the global rules leave to the owner wait for a yes; a small
+wording change goes in and is reported. The owner wants to decide the ones that wait one by one, and an outside update is new instructions written by a stranger.
 
 The owner is not a programmer and skims proposals to decide what changes. Show what each does
 today, what it would do after, why, and what could get worse. Letter the items and number the
@@ -236,5 +236,5 @@ Example of one proposal:
 - Typed and AI-started uses are reported separately, with their dates.
 - Every outside skill is marked up to date, update waiting, or could not be checked.
 - If the rules were checked, the reply names the model and the guidance used.
-- Nothing changed without a yes to that item. What was agreed is in, tried after the change, and
+- Nothing that waits for a yes changed without one, and small edits were reported. What was agreed is in, tried after the change, and
   can be put back. What was declined is noted.

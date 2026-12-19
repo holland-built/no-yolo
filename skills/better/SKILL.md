@@ -55,9 +55,9 @@ holds two of these is split, each under its own skill, and run in order only whe
 skill or none, and the sections below pick it. A question ("can we do this?") is rewritten as a
 question and answered; it is not permission to build or change anything.
 
-**A change to the owner's own setup is shown first.** Rules, skills, folders, hooks and what gets
-deleted belong to the owner, so the rewrite asks for the plan or the exact new wording, shows it, and
-stops there until the owner agrees. Memory notes are the exception: those are just saved.
+**A big change to the owner's own setup is shown first.** The global rules say which setup changes wait
+for the owner's yes. For those, the rewrite asks for the plan or the exact new wording, shows it, and
+stops there until the owner agrees. A small change to a rule or a skill goes in and is reported. Memory notes are the exception: those are just saved.
 
 ## What the rewrite carries
 
@@ -139,9 +139,8 @@ deck or piece of writing), add both to the rewrite yourself, because the owner h
 tell how long a job should run. In each round, a different AI (Codex when Claude did the work, Claude
 when Codex did) scores the work out of 10 and names the weakest part, then the one that did the work
 fixes that part. The other one scores because whoever built the work is a poor judge of it. The work
-stops at 8 or when the rounds run out, and the owner gets the final score, so a page that fell short
-never reads as finished. Allow 1 round for a small fix, up to 3 for a normal page or document, and up
-to 5 only when the owner says "go all out", because rounds spend their usage limit. Skip this for asks
+stops at 8 or at the round limit in the `build` skill's [other-ai.md](../build/other-ai.md), and the
+owner gets the final score, so a page that fell short never reads as finished. Skip this for asks
 with a plain right answer, such as a bug fix or a lookup, where a test already says whether it worked.
 The `build` skill's [other-ai.md](../build/other-ai.md) has the command. If the other AI is missing or
 fails, say once that the work was not scored, and carry on. When the job compares pictures to pick
