@@ -167,8 +167,8 @@ page is.
 Run this part every time. Read `Memory/Lessons` in Obsidian (the `obsidian`
 connection) and list each note that is wrong now, finished, or contradicted by a newer note,
 because an old note reads as confidently as a true one and sends the next chat after the wrong
-thing. Propose a fix or a move to the Trash for each, as numbered items; change nothing without a
-yes.
+thing. Fix each one or move it to the Trash, then report what changed as numbered
+items. When it is not clear that a note is wrong or finished, leave it and say so.
 
 ## Making the agreed changes
 
