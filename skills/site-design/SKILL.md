@@ -1,11 +1,11 @@
 ---
 name: site-design
-description: "Use when the owner asks for a mockup, mock up, mock-ups, options or a redesign, asks what something should look like, or wants a new look or layout for a page, website, app screen, dashboard, status or NOC page. Also loaded by build and improve whenever the look needs a pick. Shows several full-size pictures on one page for the owner to pick from, and builds the pick when a build was asked for. Not for adding a feature, page or number (build), a screen that is cramped, busy or unclear (improve, which comes here if it needs a new layout), PowerPoint slides, or a chart inside a document."
+description: "Use when the owner asks for a mockup, mock up, mock-ups, options or a redesign, asks what something should look like, or wants a new look or layout for a page, website, app screen, dashboard, status or NOC page. Also loaded by build and improve whenever the look needs a pick. Shows several full-size pictures on one page for the owner to pick from, and builds the one the owner picks. Not for adding a feature, page or number (build), a screen that is cramped, busy or unclear (improve, which comes here if it needs a new layout), PowerPoint slides, or a chart inside a document."
 ---
 
 # site-design
 
-Give the owner distinct, readable design choices on one page and, when a build is requested, a
+Give the owner distinct, readable design choices on one page and, once the owner picks, a
 usable screen that matches the pick. The owner decides by looking, not by reading; full-size
 pictures and a comparison with the built screen make that decision visible and checkable.
 
@@ -216,7 +216,7 @@ Sources and licences are in [references/credits.md](references/credits.md).
 ## Done
 
 - The owner picked from full-size pictures on one page, or the reply says the pick is what it is waiting for.
-- When a build was requested, the built screen was put beside the picked picture and matches it.
+- Once the owner picked, the built screen was put beside the picked picture and matches it.
 - For a build, the checks above ran after the last change or were carried over for unchanged parts, the reply says which, and any that did not run are named.
 - Nothing on the avoid list was added, and nothing outside the designed screen changed.
 - The reply links to the choices or the live screen and says what changed in a sentence or two. A requested build with an unmet check is reported as unfinished or unverified.

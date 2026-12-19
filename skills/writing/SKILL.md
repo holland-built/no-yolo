@@ -107,6 +107,6 @@ The steps above are how you work, not what you tell the owner; report the change
 Compare the edited file with the original: the audience, environment, safety boundaries, owner's
 decisions and tool mechanics remain intact. Rules have supported reasons or are reported as gaps;
 the opening names the goal and the final section names observable completion checks. For skills,
-validate the frontmatter and reference paths against the setup's skill standard (`STANDARD.md` beside the skill folders), if present. Record what the
+validate the frontmatter and reference paths. Record what the
 before-and-after prompt trials and relevant routing checks showed, or name any checks not run and
 why. A cleaner-looking file alone does not establish better behaviour.

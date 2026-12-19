@@ -3,7 +3,7 @@ name: retro
 description: "Use when the user asks for a retro or retrospective, or is frustrated at repeating a correction: I told you that 10 times, how many times do I have to say it, still doing it, you keep doing this, why did this take so long, what went wrong. Finds why it happened and the setup change that stops it coming back."
 ---
 
-<!-- Adapted from mattpocock/skills (MIT), skills/engineering/retro, v1.3.2, 2026-11-13. Changed: step 1 points at this setup's `writing` skill; step 2 names where Claude Code and Codex keep session logs; step 3 offers git hooks and local scripts, never CI jobs, because GitHub runs no checks here; step 4 shows the change before it goes in, per the owner's rules; the description also fires on repeated corrections ("I told you that 10 times"), and the agent may start it unprompted, because the owner wants a repeat mistake audited rather than only apologised for. -->
+<!-- Adapted from mattpocock/skills (MIT), skills/engineering/retro, v1.3.2, 2026-11-13. Changed: step 1 points at this setup's `writing` skill; step 2 names where Claude Code and Codex keep session logs; step 3 offers git hooks and local scripts, never CI jobs, because GitHub runs no checks here; step 4 follows the owner's rules on which changes go straight in; the description also fires on repeated corrections ("I told you that 10 times"), and the agent may start it unprompted, because the owner wants a repeat mistake audited rather than only apologised for. -->
 
 The user has asked for a **retrospective**. You are suggesting improvements to the coding agent's **environment** to improve future runs.
 
@@ -39,7 +39,7 @@ This means that the review agent should be responsible for imposing coding stand
 
 You have access to several files in the repo:
 
-- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
+- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. Keep what only the owner knows (audience, decisions, limits, the reasons behind rules) and **navigation pointers**; move the rest to skills, docs or checks.
 - `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
 - Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
 - Skills: use skills for docs (since their description goes into the agent's context window), or for user-invoked commands. Follow the advice in the `writing` skill.
