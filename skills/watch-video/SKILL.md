@@ -196,4 +196,4 @@ Leave the vtt, mp3 and txt files in `<work>`; they need no delete step.
 - The report identifies the useful idea, topic changes and conflicts. A list video has a
   numbered row for every item, with its use and whether it works on this setup.
 - The pruner's output and log agree with any reported removals. A missing connection, transcript,
-  or blocked prune is reported as incomplete; the frozen Mac copy and skipped files are untouched.
+  or blocked prune is reported as incomplete; skipped files are untouched.
