@@ -44,8 +44,8 @@ Before each build, fix or hand-off, run `python3 -I ~/.claude/shared/usage-pick.
 | Job | Agent and model | Effort |
 |---|---|---|
 | Quick checks, lookups | Claude `claude-haiku-5-5` | low |
-| Everyday work | Claude `claude-opus-5-5` | medium |
-| Build, fix | Claude `claude-opus-5-5` | high |
+| Everyday work | Claude `claude-opus-5-6` | medium |
+| Build, fix | Claude `claude-opus-5-6` | high |
 | Long, hard jobs | Claude `claude-fable-5-2` | high |
 | Second-opinion review | Codex `gpt-6.2-sol` | medium |
 | Hard Codex work | Codex `gpt-6.3-astra` | low first |
