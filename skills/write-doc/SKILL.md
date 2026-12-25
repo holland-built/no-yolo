@@ -19,6 +19,12 @@ The readers are colleagues, leadership, customers, and whoever maintains a tool 
 the document once, in a hurry, often on a phone or printed, and decide from the first screen
 whether it is worth their time. Everything below follows from that reader.
 
+Before drafting, settle who this reader is, what they last saw or were told about the subject, and what
+the draft would assume they know. Take it from the request, the notes or the earlier thread, start from
+there, and explain only what is new to them, because a draft aimed at the wrong reader repeats old news
+or uses terms they do not have. Say the three answers in one line with the draft, marking a guess as a
+guess, and ask only when the answer would change the document.
+
 ## The first screen
 
 The title says what the thing is and who it is for ("Pipeline agent: quick start"). The next
@@ -129,8 +135,8 @@ Use the available Word or PowerPoint skill (`docx` or `pptx` where those are the
 those formats, and `github-readme` for READMEs in a repo, because they hold the format's own checks.
 A deck keeps its company template, and gets a dated backup before any edit so a bad edit can
 be undone: a copy named
-`<Deck> - backup YYYY-MM-DD <reason>.pptx` in a `backup/` folder beside the deck. Keep the newest 5 and
-move older ones to the Trash.
+`<Deck> - backup YYYY-MM-DD <reason>.pptx` in a `backup/` folder beside the deck. Older backups go
+only through the deck skill's clean-up, which asks first.
 
 The checks above are how you work, not a to-do list to append to the draft; report only a real
 blocker or unchecked part, because the owner needs the document rather than its production plan.

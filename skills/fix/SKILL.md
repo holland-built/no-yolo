@@ -121,7 +121,8 @@ For a scheduled job, run it by hand once now after the change and name the next 
 
 **Put it live as soon as the reproduction goes green**, so the owner can try it while the review runs,
 and call it "not checked yet" until the review is in. A change that putting the old version back would
-not undo, such as one that moves data, waits for the review. Deleting data for good, and anything else
+not undo, such as one that moves data, waits for the review. So does a release of a public project, because
+other people get it. Deleting data for good, and anything else
 the global rules reserve, also waits for the owner's yes.
 
 **One fault reported means looking for the same fault elsewhere.** Once the cause is known, search for

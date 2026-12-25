@@ -18,7 +18,7 @@ The checks at the end use this list.
 
 - The answer and the problems fit on one laptop screen (1440 × 900) without scrolling. Details may be lower down.
 - Most important top left. A usual order: title with time range and "updated", key numbers, the view where problems show, breakdowns, recent activity.
-- Key numbers: three to six, in one strip or a matching row. Each has a short label, a big number with its unit, and one comparison. Clicking one goes to its details.
+- Key numbers: no strip or row of big numbers, because the owner never likes large summaries (2026-12-21). Put a number that matters at normal size beside the thing it describes, with its unit and one comparison. Clicking it goes to its details.
 - Cards in a row are the same height and hold a similar amount. A half-empty card is merged or moved, not stretched.
 - A problem shows where its data is, with the action beside it, not in a sentence somewhere else.
 - Clicking a row opens its details beside the list, so the reader can go down a list of problems without losing their place. On a phone the details fill the screen with a Back button.

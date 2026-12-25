@@ -79,6 +79,8 @@ The owner spots these at once as made by AI. Leave them out unless the app's or 
 - a large account or customer name above each item in a list; the item's own title leads, with the name under it at body size
 - a dark label block at the left end of a strip, with the content in plain columns to its right
 - every section fading and sliding up as it scrolls into view
+- a different colour for each topic, card or section title ("froot loops", 2026-12-21); one colour, with sections told apart by space and light against dark
+- a large summary: a strip or row of big numbers, stat tiles or a KPI banner, even as one choice among several. The owner never likes them ("never again", 2026-12-21), because they repeat the page and take its space; a number stays at normal size beside its own label
 
 The owner adds to this list and will say so; do not ask after a build whether to ban something.
 
@@ -175,6 +177,11 @@ the actual combination.
 The built screen and picked picture go side by side at the same size, because the agreed design
 is the measure of the build. Differences in layout, order, size, spacing, colour or controls are
 faults to fix; real data in place of samples and slight font smoothing are expected.
+
+To put a number on versions, run `python3 scripts/score.py "<what the screen is for>" today=/full/a.png new=/full/b.png`
+(beside this file). Codex and Claude each score them twice without knowing which is which. Use pictures of the same size and
+content. A gap under 0.5 is a tie, and the number only ranks versions; the owner's pick decides. The pictures leave this Mac, so
+the privacy rule for the second look applies.
 
 ## Check it works
 

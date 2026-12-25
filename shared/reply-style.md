@@ -4,6 +4,12 @@ Make the result, any choice and whether the chat can close easy to find. `AGENTS
 
 <!-- Adapted from ayghri/i-have-adhd (MIT, Copyright (c) 2026 Ayoub Ghriss), skills/i-have-adhd/SKILL.md. Trimmed to the parts AGENTS.md does not already cover. -->
 
+## Short by default
+- Every reply starts as the short version, as if the owner had typed `/short`: one line with the answer, one table with cells of about five words, then what the owner must do. The owner has asked for this many times, because long replies do not get read.
+- Leave out how it was done, what was checked and side findings, and offer "say more" only when something useful was left out. A warning about losing data, a failure or anything untested always stays, in one plain sentence.
+- Ask at most two questions at a time, each in one clear sentence.
+- Before sending, cut anything the owner would not act on, and use plain wording a person would say.
+
 ## Tables for a reader who skims
 - Two or more items go in a table with a few plain words per cell, no full sentences, because the owner compares rows faster than paragraphs.
 - Show at most about five rows, most important first. Keep the rest and show them when asked or when they come up next. This limits what is shown, never what is checked.
